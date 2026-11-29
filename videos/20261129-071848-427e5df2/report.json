@@ -1,0 +1,56 @@
+{
+  "ok": true,
+  "engine": "blocks",
+  "problems": [],
+  "notes": [],
+  "total": 29.27,
+  "timeline": [
+    {
+      "type": "hook",
+      "start": 0,
+      "dur": 4.58
+    },
+    {
+      "type": "scene",
+      "start": 4.16,
+      "dur": 5.62
+    },
+    {
+      "type": "scene",
+      "start": 9.36,
+      "dur": 3.95
+    },
+    {
+      "type": "scene",
+      "start": 12.89,
+      "dur": 5.85
+    },
+    {
+      "type": "scene",
+      "start": 18.32,
+      "dur": 6.72
+    },
+    {
+      "type": "cta",
+      "start": 24.62,
+      "dur": 4.6
+    }
+  ],
+  "music": {
+    "track": "playful-puzzle",
+    "title": "Playful Puzzle Bounce",
+    "credit": "Music: \"Playful Puzzle Bounce\" by BudgetPixel AI (https://budgetpixel.com/background-music/playful-puzzle-bounce-17dddc66), CC BY 4.0"
+  },
+  "music_credit": "Music: \"Playful Puzzle Bounce\" by BudgetPixel AI (https://budgetpixel.com/background-music/playful-puzzle-bounce-17dddc66), CC BY 4.0",
+  "files": [
+    "video.mp4",
+    "video_4x5.mp4",
+    "video_hook2.mp4",
+    "video_hook2_4x5.mp4",
+    "video_hook3.mp4",
+    "video_hook3_4x5.mp4",
+    "video_short.mp4",
+    "video_short_4x5.mp4"
+  ],
+  "bytes": 14082999
+}
