@@ -340,7 +340,7 @@ B.app={build(L,b){const box=el('div','phone',L);const w=(b.w||66)/100*W;box.styl
  async prep(o,b){await new Promise(r=>{if(o.fr.contentWindow&&o.fr.contentWindow.init)r();else o.fr.onload=r;});const cw=o.fr.contentWindow;const scene=Object.assign({type:'app',caption:[' ',' ']},APP_SAMPLE[b.screen]||{},b);delete scene.at;delete scene.w;delete scene.in;delete scene.id;delete scene.until;delete scene.kind;
   const meta=await cw.init({scenes:[scene]});o.cw=cw;o.meta=meta;const sc=meta.timeline[0].screens[0];o.t0=sc.start;o.dur=sc.dur;o.cues=meta.cues.filter(c=>c.t>=sc.start-.1).map(c=>({t:c.t-sc.start,type:c.type}));
   // crop to the app window of the v1 layout (left 100, top 400, 880 x 1138)
-  const s=o.w/880;o.fr.style.transform=`scale(${s}) translate(-100px,-400px)`;const d=cw.document;const st=d.createElement('style');st.textContent='.cap,.note,.dsub{display:none!important}.win{box-shadow:none!important;border-radius:0!important}';d.head.appendChild(st);},
+  const s=(o.w-44)/880;o.fr.style.transform=`scale(${s}) translate(-100px,-400px)`;const d=cw.document;const st=d.createElement('style');st.textContent='.cap,.note,.dsub{display:none!important}.win{box-shadow:none!important;border-radius:0!important}';d.head.appendChild(st);},
  cues(b,t0,o){(o&&o.cues||[]).forEach(c=>cue(t0+c.t,c.type));},
  update(o,b,lt){if(o.cw)o.cw.setTime(o.t0+Math.min(lt,o.dur-.05));const a=animIn(b.in||'rise',seg(lt,0,.5));o.nt.style.opacity=a.o;o.e.style.transform=`translate(-50%,-50%) translate(${a.x}px,${a.y}px) scale(${a.s})`;o.e.style.opacity=a.o;return null;}};
 
@@ -379,7 +379,7 @@ async function init(spec,voice){const stage=document.getElementById('stage');sta
     if(tr.top<pr.top){x.capGap=tr.bottom+14;let top=tr.bottom+30+(VOICE?190:0),h=pr.bottom-pr.top;const maxBottom=0.95*H;let sc=1;if(top+h>maxBottom)sc=Math.max(.55,(maxBottom-top)/h);
      const w=pb.b.w||(pb.kind==='app'?66:62);pb.b.w=w*sc;const nh=h*sc;const cy=top+nh/2;pb.b.at=[(pb.b.at||[50,50])[0],cy/H*100];
      const e=pb.o.e;e.style.left=(pb.b.at[0]/100*W)+'px';e.style.top=cy+'px';const nw=pb.b.w/100*W;e.style.width=nw+'px';e.style.height=(nh)+'px';
-     if(pb.kind==='app'){pb.o.w=nw;pb.o.fr.style.transform=`scale(${nw/880}) translate(-100px,-400px)`;if(pb.o.nt){pb.o.nt.style.top=(cy+nh/2+18)+'px';}}}});});
+     if(pb.kind==='app'){pb.o.w=nw;pb.o.fr.style.transform=`scale(${(nw-44)/880}) translate(-100px,-400px)`;if(pb.o.nt){pb.o.nt.style.top=(cy+nh/2+18)+'px';}}}});});
   x.L.style.display='none';});
  // captions go where they cover the least: try bands low, middle-low, then high
  SC.forEach(x=>{x.L.style.display='block';const rs=[];x.blocks.forEach(bl=>{if(!bl.o.e||['burst','arrow','circle'].includes(bl.kind)||(bl.kind==='image'&&bl.b.frame==='full'))return;applyBlock(bl,(bl.b.t||0)+3,x,{wait:[]});let r=bl.o.e.getBoundingClientRect();

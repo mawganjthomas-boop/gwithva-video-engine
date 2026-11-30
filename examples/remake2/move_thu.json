@@ -87,7 +87,8 @@
     "scene": 3,
     "at": 0.2,
     "emotion": "reassuring",
-    "text": "Here's how Gwithva makes that an easy answer."
+    "text": "Here's how Gwithva makes that an easy answer.",
+    "caption": false
    },
    {
     "scene": 4,

@@ -99,7 +99,8 @@
     "scene": 3,
     "at": 0.2,
     "emotion": "reassuring",
-    "text": "Here's how Gwithva changes that."
+    "text": "Here's how Gwithva changes that.",
+    "caption": false
    },
    {
     "scene": 4,

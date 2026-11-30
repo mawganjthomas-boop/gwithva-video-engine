@@ -93,7 +93,8 @@
     "scene": 3,
     "at": 0.2,
     "emotion": "reassuring",
-    "text": "Here's how Gwithva makes it easy."
+    "text": "Here's how Gwithva makes it easy.",
+    "caption": false
    },
    {
     "scene": 4,
@@ -381,31 +382,31 @@
       50,
       57
      ],
-     "w": 64,
+     "w": 60,
      "label": "Past jobs",
-     "total": "£2,140.00",
+     "total": "£256.00",
      "items": [
       {
-       "title": "Regular clean · Sam O.",
+       "title": "Sam O.",
        "sub": "Mon 3 · imported",
        "amount": "£45.00",
        "external": true
       },
       {
-       "title": "Deep clean · Priya K.",
+       "title": "Priya K.",
        "sub": "Wed 5 · imported",
        "amount": "£96.00",
        "external": true
       },
       {
-       "title": "Oven clean · Grace H.",
+       "title": "Grace H.",
        "sub": "Fri 7 · imported",
        "amount": "£55.00",
        "external": true
       }
      ],
      "added": {
-      "title": "Airbnb turnover · Tom H.",
+      "title": "Tom H.",
       "sub": "Sat 8 · imported",
       "amount": "£60.00"
      }

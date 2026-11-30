@@ -93,7 +93,8 @@
     "scene": 3,
     "at": 0.2,
     "emotion": "reassuring",
-    "text": "Here's how Gwithva gives you the answer."
+    "text": "Here's how Gwithva gives you the answer.",
+    "caption": false
    },
    {
     "scene": 4,
