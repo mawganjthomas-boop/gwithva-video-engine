@@ -1,0 +1,66 @@
+{
+  "ok": true,
+  "engine": "blocks",
+  "problems": [],
+  "notes": [],
+  "total": 35.22,
+  "timeline": [
+    {
+      "type": "hook",
+      "start": 0,
+      "dur": 4.02
+    },
+    {
+      "type": "scene",
+      "start": 4.02,
+      "dur": 3.41
+    },
+    {
+      "type": "reveal",
+      "start": 7.01,
+      "dur": 3.18
+    },
+    {
+      "type": "scene",
+      "start": 9.77,
+      "dur": 7.14
+    },
+    {
+      "type": "scene",
+      "start": 16.49,
+      "dur": 6.66
+    },
+    {
+      "type": "scene",
+      "start": 22.73,
+      "dur": 5.09
+    },
+    {
+      "type": "scene",
+      "start": 27.4,
+      "dur": 3
+    },
+    {
+      "type": "cta",
+      "start": 29.98,
+      "dur": 5.19
+    }
+  ],
+  "music": {
+    "track": "finance-groove",
+    "title": "Corporate Finance Groove",
+    "credit": "Music: \"Corporate Finance Groove\" by BudgetPixel AI (https://budgetpixel.com/background-music/corporate-finance-groove-0fa46928), CC BY 4.0"
+  },
+  "music_credit": "Music: \"Corporate Finance Groove\" by BudgetPixel AI (https://budgetpixel.com/background-music/corporate-finance-groove-0fa46928), CC BY 4.0",
+  "files": [
+    "video.mp4",
+    "video_4x5.mp4",
+    "video_hook2.mp4",
+    "video_hook2_4x5.mp4",
+    "video_hook3.mp4",
+    "video_hook3_4x5.mp4",
+    "video_short.mp4",
+    "video_short_4x5.mp4"
+  ],
+  "bytes": 18945066
+}
