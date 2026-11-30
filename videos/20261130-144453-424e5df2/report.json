@@ -1,0 +1,66 @@
+{
+  "ok": true,
+  "engine": "blocks",
+  "problems": [],
+  "notes": [],
+  "total": 29.94,
+  "timeline": [
+    {
+      "type": "hook",
+      "start": 0,
+      "dur": 4.8
+    },
+    {
+      "type": "scene",
+      "start": 4.8,
+      "dur": 3.43
+    },
+    {
+      "type": "reveal",
+      "start": 7.81,
+      "dur": 3.21
+    },
+    {
+      "type": "scene",
+      "start": 10.6,
+      "dur": 4.74
+    },
+    {
+      "type": "scene",
+      "start": 14.92,
+      "dur": 4.39
+    },
+    {
+      "type": "scene",
+      "start": 18.89,
+      "dur": 3.8
+    },
+    {
+      "type": "scene",
+      "start": 22.27,
+      "dur": 3.2
+    },
+    {
+      "type": "cta",
+      "start": 25.05,
+      "dur": 4.84
+    }
+  ],
+  "music": {
+    "track": "sunday-rhodes",
+    "title": "Lazy Sunday Rhodes",
+    "credit": "Music: \"Lazy Sunday Rhodes\" by BudgetPixel AI (https://budgetpixel.com/background-music/lazy-sunday-rhodes-14f2a914), CC BY 4.0"
+  },
+  "music_credit": "Music: \"Lazy Sunday Rhodes\" by BudgetPixel AI (https://budgetpixel.com/background-music/lazy-sunday-rhodes-14f2a914), CC BY 4.0",
+  "files": [
+    "video.mp4",
+    "video_4x5.mp4",
+    "video_hook2.mp4",
+    "video_hook2_4x5.mp4",
+    "video_hook3.mp4",
+    "video_hook3_4x5.mp4",
+    "video_short.mp4",
+    "video_short_4x5.mp4"
+  ],
+  "bytes": 16913816
+}
