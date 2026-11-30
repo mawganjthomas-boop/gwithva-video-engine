@@ -1,0 +1,66 @@
+{
+  "ok": true,
+  "engine": "blocks",
+  "problems": [],
+  "notes": [],
+  "total": 31.19,
+  "timeline": [
+    {
+      "type": "hook",
+      "start": 0,
+      "dur": 4.8
+    },
+    {
+      "type": "scene",
+      "start": 4.8,
+      "dur": 3.43
+    },
+    {
+      "type": "reveal",
+      "start": 7.81,
+      "dur": 3.66
+    },
+    {
+      "type": "scene",
+      "start": 11.05,
+      "dur": 4.88
+    },
+    {
+      "type": "scene",
+      "start": 15.51,
+      "dur": 4.69
+    },
+    {
+      "type": "scene",
+      "start": 19.78,
+      "dur": 4.16
+    },
+    {
+      "type": "scene",
+      "start": 23.52,
+      "dur": 3.2
+    },
+    {
+      "type": "cta",
+      "start": 26.3,
+      "dur": 4.84
+    }
+  ],
+  "music": {
+    "track": "ukulele-bounce",
+    "title": "Cheerful Ukulele Bounce",
+    "credit": "Music: \"Cheerful Ukulele Bounce\" by BudgetPixel AI (https://budgetpixel.com/background-music/cheerful-ukulele-bounce-c7ba13c8), CC BY 4.0"
+  },
+  "music_credit": "Music: \"Cheerful Ukulele Bounce\" by BudgetPixel AI (https://budgetpixel.com/background-music/cheerful-ukulele-bounce-c7ba13c8), CC BY 4.0",
+  "files": [
+    "video.mp4",
+    "video_4x5.mp4",
+    "video_hook2.mp4",
+    "video_hook2_4x5.mp4",
+    "video_hook3.mp4",
+    "video_hook3_4x5.mp4",
+    "video_short.mp4",
+    "video_short_4x5.mp4"
+  ],
+  "bytes": 17348043
+}
