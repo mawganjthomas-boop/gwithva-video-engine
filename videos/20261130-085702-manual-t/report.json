@@ -1,0 +1,57 @@
+{
+  "ok": true,
+  "engine": "blocks",
+  "problems": [],
+  "notes": [],
+  "total": 36.38,
+  "timeline": [
+    {
+      "type": "hook",
+      "start": 0,
+      "dur": 4.96
+    },
+    {
+      "type": "scene",
+      "start": 4.54,
+      "dur": 4.15
+    },
+    {
+      "type": "scene",
+      "start": 8.27,
+      "dur": 7.45
+    },
+    {
+      "type": "scene",
+      "start": 15.3,
+      "dur": 6.02
+    },
+    {
+      "type": "scene",
+      "start": 20.9,
+      "dur": 5.44
+    },
+    {
+      "type": "scene",
+      "start": 25.92,
+      "dur": 6.03
+    },
+    {
+      "type": "cta",
+      "start": 31.53,
+      "dur": 4.8
+    }
+  ],
+  "music": {
+    "track": "motivational-build",
+    "title": "Rising Motivational Build",
+    "credit": "Music: \"Rising Motivational Build\" by BudgetPixel AI (https://budgetpixel.com/background-music/rising-motivational-build-594310f8), CC BY 4.0"
+  },
+  "music_credit": "Music: \"Rising Motivational Build\" by BudgetPixel AI (https://budgetpixel.com/background-music/rising-motivational-build-594310f8), CC BY 4.0",
+  "files": [
+    "video.mp4",
+    "video_4x5.mp4",
+    "video_short.mp4",
+    "video_short_4x5.mp4"
+  ],
+  "bytes": 18705099
+}
