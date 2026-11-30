@@ -1,0 +1,66 @@
+{
+  "ok": true,
+  "engine": "blocks",
+  "problems": [],
+  "notes": [],
+  "total": 32.94,
+  "timeline": [
+    {
+      "type": "hook",
+      "start": 0,
+      "dur": 4.34
+    },
+    {
+      "type": "scene",
+      "start": 4.34,
+      "dur": 3.48
+    },
+    {
+      "type": "reveal",
+      "start": 7.4,
+      "dur": 2.8
+    },
+    {
+      "type": "scene",
+      "start": 9.78,
+      "dur": 6.23
+    },
+    {
+      "type": "scene",
+      "start": 15.59,
+      "dur": 6.39
+    },
+    {
+      "type": "scene",
+      "start": 21.56,
+      "dur": 4.19
+    },
+    {
+      "type": "scene",
+      "start": 25.33,
+      "dur": 3
+    },
+    {
+      "type": "cta",
+      "start": 27.91,
+      "dur": 4.98
+    }
+  ],
+  "music": {
+    "track": "sunny-afro-bounce",
+    "title": "Sunny Afro Bounce",
+    "credit": "Music: \"Sunny Afro Bounce\" by BudgetPixel AI (https://budgetpixel.com/background-music/sunny-afro-bounce-3693bd88), CC BY 4.0"
+  },
+  "music_credit": "Music: \"Sunny Afro Bounce\" by BudgetPixel AI (https://budgetpixel.com/background-music/sunny-afro-bounce-3693bd88), CC BY 4.0",
+  "files": [
+    "video.mp4",
+    "video_4x5.mp4",
+    "video_hook2.mp4",
+    "video_hook2_4x5.mp4",
+    "video_hook3.mp4",
+    "video_hook3_4x5.mp4",
+    "video_short.mp4",
+    "video_short_4x5.mp4"
+  ],
+  "bytes": 18173517
+}
