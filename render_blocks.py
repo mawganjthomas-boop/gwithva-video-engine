@@ -136,23 +136,136 @@ def envelope(x):
     return [round(float(v), 3) for v in e]
 
 
+# ---------------- expressive voice (Chatterbox), 30 Nov 2026 ----------------
+# Mawgan: the Kokoro voice had no emotion. Chatterbox (free, MIT) copies our British Kokoro voice from a short clip and
+# adds feeling. Each voice line can carry an "emotion" (or start with an ElevenLabs-style tag such as "[warm] ...").
+# exaggeration = how much feeling (0.25 calm to 0.9 very animated); cfg = how tightly it sticks to the reference pace
+# (lower is looser and more expressive, like ElevenLabs' low stability). Kokoro stays as the automatic fallback.
+EMOTIONS = {
+    'neutral': (.45, .5), 'calm': (.4, .5), 'warm': (.55, .45), 'friendly': (.6, .45), 'reassuring': (.5, .4),
+    'curious': (.6, .4), 'confident': (.6, .5), 'upbeat': (.7, .4), 'excited': (.8, .35), 'playful': (.72, .38),
+    'surprised': (.78, .35), 'relieved': (.62, .38), 'proud': (.65, .45), 'happy': (.7, .4), 'sympathetic': (.55, .38),
+    'frustrated': (.75, .35), 'stressed': (.8, .32), 'tired': (.55, .32), 'annoyed': (.72, .35), 'thoughtful': (.45, .38),
+}
+EMO_TAG = re.compile(r'^\s*\[(' + '|'.join(EMOTIONS) + r')\]\s*', re.I)
+SOUND_TAG = re.compile(r'\[(sigh|sighs|laugh|laughs|chuckle|chuckles|gasp|gasps|cough|clears throat|breath|breathes|groan|hmm)\]\s*', re.I)
+CB_PY = os.environ.get('CHATTERBOX_PY', '/opt/cb/bin/python')
+REF_TEXT = ("Hiya, I'm really glad you're here. Honestly, it's so simple, you'll be sorted in no time. "
+            "Right, let me show you how it all works, step by step.")
+_VCACHE = {}
+
+
+def clean_caption(t):
+    t = re.sub(r'\[([^\]]+)\]\(/[^)]*\)', r'\1', t)       # [Gwithva](/ipa/) -> Gwithva
+    t = SOUND_TAG.sub('', EMO_TAG.sub('', t))
+    return re.sub(r'\s+', ' ', t).strip()
+
+
+def cb_text(t):
+    """How Chatterbox should read a line (it has no phoneme input, so tricky words are spelled how they sound)."""
+    t = re.sub(r'\[([^\]]+)\]\(/[^)]*\)', r'\1', EMO_TAG.sub('', t))
+    t = re.sub(r'\bgwithva(\.| dot )app\b', 'Gwith-vah dot app', t, flags=re.I)
+    t = re.sub(r'\bGwithva\b', 'Gwith-vah', t, flags=re.I)
+    for pat, rep in list(PRONOUNCE.items())[3:]: t = re.sub(pat, rep, t, flags=re.I)
+    return t
+
+
+def ref_clip(voice, work):
+    """A 10-second clip of the British Kokoro voice for Chatterbox to copy (made once per voice, kept in voices/)."""
+    name = voice.split(':', 1)[-1]
+    os.makedirs(VOICE_DIR, exist_ok=True)
+    path = VOICE_DIR / f'ref_{name}.wav'
+    if path.exists(): return str(path)
+    r = synth_kokoro(REF_TEXT, name, None, .95) if voice.startswith('kokoro:') else None
+    if r is None: return None
+    x = (np.clip(r[0], -1, 1) * 32767).astype('<i2')
+    w = wave.open(str(path), 'wb'); w.setnchannels(1); w.setsampwidth(2); w.setframerate(SR); w.writeframes(x.tobytes()); w.close()
+    return str(path)
+
+
+def read_wav(path):
+    w = wave.open(path); n = w.getnframes(); sr = w.getframerate(); ch = w.getnchannels(); sw = w.getsampwidth()
+    raw = w.readframes(n); w.close()
+    x = np.frombuffer(raw, dtype='<i2').astype(np.float32) / 32768 if sw == 2 else np.frombuffer(raw, dtype='<f4').astype(np.float32)
+    if ch == 2: x = x.reshape(-1, 2).mean(1)
+    if sr != SR: x = np.interp(np.linspace(0, len(x) - 1, int(len(x) * SR / sr)), np.arange(len(x)), x).astype(np.float32)
+    return x
+
+
+def level(x):
+    """Every line at the same loudness, whichever voice engine made it."""
+    rms = float(np.sqrt(np.mean(x ** 2))) if len(x) else 0
+    if rms > 1e-5: x = x * (.11 / rms)
+    pk = float(np.abs(x).max()) if len(x) else 0
+    return (x / pk * .95).astype(np.float32) if pk > .95 else x.astype(np.float32)
+
+
+def line_style(ln):
+    emo = (ln.get('emotion') or '').lower().strip()
+    m = EMO_TAG.match(ln.get('text') or '')
+    if m and not emo: emo = m.group(1).lower()
+    return emo if emo in EMOTIONS else 'warm'
+
+
+def chatterbox_batch(jobs, work, probs):
+    """Synthesise all lines in one Chatterbox run (the model loads once). Returns {out_path: True/False}."""
+    if not jobs or not os.path.exists(CB_PY): return {}
+    jp = os.path.join(work, 'cb_jobs.json'); json.dump(jobs, open(jp, 'w'))
+    try:
+        r = subprocess.run([CB_PY, str(HERE / 'tts_chatterbox.py'), jp], capture_output=True, text=True, timeout=1200)
+    except Exception as e:
+        probs.append(f'note: expressive voice did not run ({e}); used the standard voice'); return {}
+    done = {}
+    for l in r.stdout.splitlines():
+        if l.startswith('CBJSON '):
+            try: d = json.loads(l[7:]); done[d['out']] = bool(d.get('ok'))
+            except Exception: pass
+            if not d.get('ok'): probs.append(f'note: expressive voice skipped a line ({d.get("why")}); used the standard voice for it')
+    if not done: probs.append('note: expressive voice failed (' + (r.stderr or '')[-300:].replace('\n', ' ') + '); used the standard voice')
+    return done
+
+
 def build_voice(spec, work, probs):
     """Synthesise every voice line, stretch scenes that are too short for their lines, and return the timing."""
     vs = spec.get('voice') or {}
     lines = vs.get('lines') or []
     if not lines: return None, None
+    os.makedirs(work, exist_ok=True)
     narrator = vs.get('narrator', 'kokoro:bf_emma')
+    expressive = vs.get('engine', 'chatterbox') != 'kokoro'
     speakers = {b.get('id'): b.get('who') for s in spec['scenes'] for b in s.get('blocks') or [] if b.get('kind') == 'character' and b.get('id')}
-    audio, real = [], True
+    plan = []
     for k, ln in enumerate(lines):
         sp = ln.get('speaker', 'narrator')
         voice = ln.get('voice') or (CAST_VOICE.get(speakers.get(sp), 'kokoro:bf_isabella') if sp != 'narrator' else narrator)
-        r = synth(ln['text'], voice, os.path.join(work, f'line{k}.wav'), max(.8, min(1.2, float(ln.get('speed') or 1.0))))
-        if r is None:  # no voice models here (e.g. a local test): timed placeholder so captions and lip-sync still work
-            real = False; dur = max(.8, len(ln['text'].split()) * .36)
-            tt = np.arange(int(dur * SR)) / SR; x = (np.sin(2 * np.pi * 3.2 * tt) ** 2 * .3).astype(np.float32)
-        else: x, dur = r
-        audio.append((x, dur))
+        emo = line_style(ln)
+        speed = max(.8, min(1.2, float(ln.get('speed') or 1.0)))
+        key = hashlib.md5(json.dumps([ln['text'], voice, emo, speed, expressive]).encode()).hexdigest()[:12]
+        plan.append((ln, voice, emo, speed, key))
+    # 1. expressive voice for every line not already made (hook versions and the short cut reuse the same takes)
+    if expressive:
+        jobs = []
+        for ln, voice, emo, speed, key in plan:
+            if key in _VCACHE: continue
+            ref = ref_clip(voice, work)
+            if not ref: continue
+            ex, cfg = EMOTIONS[emo]
+            jobs.append({'text': cb_text(ln['text']), 'ref': ref, 'out': os.path.join(work, f'cb_{key}.wav'),
+                         'exaggeration': ex, 'cfg': cfg, 'speed': speed, 'turbo': True, 'key': key})
+        ok = chatterbox_batch(jobs, work, probs)
+        for j in jobs:
+            if ok.get(j['out']) and os.path.exists(j['out']):
+                x = level(read_wav(j['out'])); _VCACHE[j['key']] = (x, len(x) / SR)
+    # 2. anything left: the standard Kokoro voice (tags and emotion words removed)
+    audio, real = [], True
+    for k, (ln, voice, emo, speed, key) in enumerate(plan):
+        if key not in _VCACHE:
+            r = synth(clean_caption(ln['text']), voice, os.path.join(work, f'line_{key}.wav'), speed)
+            if r is None:  # no voice models here (e.g. a local test): timed placeholder so captions and lip-sync still work
+                real = False; dur = max(.8, len(clean_caption(ln['text']).split()) * .36)
+                tt = np.arange(int(dur * SR)) / SR; audio.append(((np.sin(2 * np.pi * 3.2 * tt) ** 2 * .3).astype(np.float32), dur)); continue
+            x = level(r[0]); _VCACHE[key] = (x, len(x) / SR)
+        audio.append(_VCACHE[key])
     # make each scene long enough for the lines spoken in it
     for _ in range(3):
         starts = scene_starts(spec); changed = False
@@ -164,7 +277,7 @@ def build_voice(spec, work, probs):
     starts = scene_starts(spec); out = []
     for k, ln in enumerate(lines):
         st = starts[ln['scene'] - 1] + float(ln.get('at') or 0)
-        out.append({'text': re.sub(r'\[([^\]]+)\]\([^)]*\)', r'\1', ln['text']), 'speaker': ln.get('speaker', 'narrator'), 'start': round(st, 3), 'end': round(st + audio[k][1], 3),
+        out.append({'text': clean_caption(ln['text']), 'speaker': ln.get('speaker', 'narrator'), 'start': round(st, 3), 'end': round(st + audio[k][1], 3),
                     'env': envelope(audio[k][0]), 'caption': ln.get('caption', True)})
     if not real: probs.append('note: voice models not installed here, so the voiceover is a silent placeholder (fine for a layout test)')
     return {'lines': out}, (audio, real)

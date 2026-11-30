@@ -19,12 +19,17 @@ for a quick contact sheet, `python render.py storyboard.json out` for the full v
 - `hooks`: extra versions with a different first scene, for ad testing (video_hook2.mp4, video_hook3.mp4).
 - `short`: scene numbers for an 8 to 12 second cut (video_short.mp4).
 - `loop`: the last moment fades back into the first frame so the video replays smoothly.
-- `voice`: free Piper voices. `speaker` is `narrator` or a character block's `id` (its mouth moves with the voice).
-  Voices: narrator `jenny` (default), `alba`, `alan`, `northern`, `cori`; each character has its own voice.
-  Captions are burned in automatically. Set `"story": true` on a line that is a character talking in the story
-  (not a claim about Gwithva). Scenes stretch automatically if a line is longer than the scene.
-  Optional `"speed"` per line (0.8 to 1.2): slower for tired or stressed, faster for excited. Voices are Kokoro
-  (British): narrator `kokoro:bf_emma`; characters each have their own. Write Gwithva normally; it is said Gwith-vah.
+- `voice`: the voiceover. `speaker` is `narrator` or a character block's `id` (its mouth moves with the voice).
+  Each line: `scene`, `at` (second in the scene), `text`, `emotion`, optional `speed` (0.8 to 1.2), `"story": true` for a
+  character talking in the story (not a claim about Gwithva). Captions are burned in automatically and scenes stretch if a
+  line is longer than the scene.
+  `emotion` (how the line is performed): neutral, calm, warm, friendly, reassuring, curious, confident, upbeat, excited,
+  playful, surprised, relieved, proud, happy, sympathetic, frustrated, stressed, tired, annoyed, thoughtful.
+  Non-speech sounds may be written in the text in square brackets: `[sigh]`, `[chuckle]`, `[laugh]`, `[gasp]` (they are
+  performed, not shown in captions). Voices are British: narrator `kokoro:bf_emma` (default); each character has its own.
+  The engine performs every line with the Chatterbox expressive voice (copying the British voice) and falls back to the
+  plain Kokoro voice if that fails. Write Gwithva normally; it is said Gwith-vah. Always call the product Gwithva,
+  never "new app".
 
 ## Scene
 
@@ -47,7 +52,7 @@ for a quick contact sheet, `python render.py storyboard.json out` for the full v
 | `notifs` | `items` `[{"kind": "msg/call/bell/cal/note/email", "title", "body"}]`, `gap`, `w` | stacks phone notifications |
 | `checklist` | `items` (max 28 characters each), `gap` | ticks each item |
 | `counter` | `from`, `to`, `prefix`, `suffix`, `dur` | big number counting |
-| `app` | `screen` (bookings, diary, messages, share, expenses, overview, invoice, export, jobs) + that screen's sample data (same fields as the v1 engine; always fill it in, or the engine uses its own sample), `w` | the real app, animated, in a phone frame |
+| `app` | `screen` (bookings, diary, messages, share, expenses, overview, invoice, export, jobs, setup, import) + that screen's sample data (same fields as the v1 engine; always fill it in, or the engine uses its own sample), `w` | the real app, animated, in a phone frame |
 | `image` | `src` (`screen:bookings`, or a photo/clip URL from the Photo library), `frame` `phone`/`card`/`circle`/`full`, `zoom` `{"at", "dur", "from": [x, y, scale], "to": [x, y, scale]}` (x and y are 0 to 1, not percent), `clip` `{"start": 2}` | zoom into the part that matters |
 | `logo` | `size`, `color` | draws the house-and-arrow mark and the wordmark. Never in the same scene as `cta` (the end card already has the logo; the engine drops it). Use at most once per video, outside the end card |
 | `cta` | `button`, `sub`, `y` | the end card; must be in the last scene |
@@ -58,6 +63,8 @@ for a quick contact sheet, `python render.py storyboard.json out` for the full v
 Poses: idle, wave, point, pointL, phone, shrug, cheer, facepalm, think, carry, type, stressed, thumbs, present, hips.
 Moods: happy, neutral, sad, stressed, shocked, proud, annoyed, thinking, tired.
 
+App screens `setup` (first-time set-up: working hours, then your price; fields `days` [["Mon","08:00 – 15:00"], ...], `service`, `rate`, `unit`, `done`) and `import` (bring past jobs and clients across from a spreadsheet, Excel or calendar file; web app only, so say "in the web app"; fields `file`, `jobs`, `clients`).
+
 ## Rules the engine checks before rendering
 
 - Every word about Gwithva follows the Fact Sheet (the same banned list as v1). Story lines can be marked `"story": true`.
@@ -65,3 +72,4 @@ Moods: happy, neutral, sad, stressed, shocked, proud, annoyed, thinking, tired.
 - Text, bubbles and the end card sit in the safe zone (x 4-88 %, y 10-80 %) so TikTok and Reels buttons never cover them.
 - The last scene holds the `cta` end card. No exclamation marks in on-screen text.
 - 3 to 14 scenes, 6 to 45 seconds.
+- The product is always called Gwithva: never "new app" or "this app".

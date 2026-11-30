@@ -137,6 +137,21 @@ html,body{width:1080px;height:1920px;overflow:hidden;background:var(--cream)}
 .pbtn{position:absolute;left:18px;width:544px;height:60px;border-radius:999px;background:#C46A3C;color:#fff;font-weight:900;font-size:19px;display:flex;align-items:center;justify-content:center}
 .okchip{position:absolute;left:0;width:580px;text-align:center;font-weight:900;font-size:18px}
 .okchip span{display:inline-block;padding:10px 20px;border-radius:999px;background:#e7f8f2;color:#0e9f6e}
+.srow{position:absolute;left:18px;width:544px;height:58px;background:#fff;border:1.5px solid #e2ddd2;border-radius:14px}
+.srow .d{position:absolute;left:18px;top:16px;font-weight:900;font-size:19px;color:#0d3b4c;width:70px}
+.srow .h{position:absolute;left:100px;top:16px;font-weight:800;font-size:18px;color:#3a6070;white-space:nowrap}
+.srow .tg{position:absolute;right:16px;top:14px;width:54px;height:30px;border-radius:15px;background:#d9d3c7}
+.srow .tg i{position:absolute;left:3px;top:3px;width:24px;height:24px;border-radius:12px;background:#fff;box-shadow:0 2px 4px rgba(0,0,0,.2)}
+.stitle{position:absolute;left:24px;white-space:nowrap;font-family:Play;font-weight:700;font-size:24px;color:#0d3b4c}
+.rate{position:absolute;left:18px;width:544px;height:120px;background:#fff;border:2px solid #C46A3C;border-radius:18px;padding:16px 20px}
+.rate i{display:block;font-style:normal;font-weight:800;font-size:14px;color:#6b8790}
+.rate b{display:block;margin-top:6px;font-weight:900;font-size:38px;color:#0d3b4c;white-space:nowrap}
+.rate span{position:absolute;right:18px;top:16px;padding:4px 12px;border-radius:999px;background:#F7EDE5;color:#A0522A;font-weight:800;font-size:14px}
+.tile{position:absolute;top:200px;width:166px;height:150px;background:#fff;border:1.5px solid #e2ddd2;border-radius:18px;text-align:center}
+.tile .fi{margin:22px auto 10px;width:58px;height:60px;border-radius:12px;color:#fff;font-weight:900;font-size:15px;display:flex;align-items:center;justify-content:center}
+.tile b{font-weight:800;font-size:16px;color:#0d3b4c}
+.pbar{position:absolute;left:18px;width:544px;height:14px;border-radius:7px;background:#e2ddd2;overflow:hidden}
+.pbar i{display:block;height:100%;width:100%;background:#0e9f6e;transform-origin:0 0}
 .exh{position:absolute;left:24px;top:130px;white-space:nowrap;font-family:Play;font-weight:700;font-size:26px;color:#0d3b4c}
 .exy{position:absolute;left:24px;top:178px;white-space:nowrap;padding:6px 14px;border-radius:999px;background:#F7EDE5;color:#A0522A;font-weight:800;font-size:15px}
 .file{position:absolute;left:50px;top:560px;width:480px;height:84px;background:#fff;border-radius:16px;box-shadow:0 10px 30px rgba(0,0,0,.18);padding:14px 16px 0 86px}
@@ -376,7 +391,36 @@ Object.assign(SCREENS,{
   fitAll(o){o.rows.concat([o.newr]).forEach(r=>fit(r.querySelector('.a'),12));},
   cues(st){cue(st+.6,'tap');cue(st+.95,'pop');cue(st+1.3,'success');},
   update(o,t){tapFx(o.tap,t,.6);const nr=seg(t,.95,1.3);o.newr.style.opacity=cl(nr*2);o.newr.style.transform=`translateY(${(1-eb(nr))*-40}px) scale(${lerp(.9,1,eb(nr))})`;
-   countTo(o.v,o.v.dataset.t,lerp(.85,1,eo(seg(t,1.1,1.8))));}}
+   countTo(o.v,o.v.dataset.t,lerp(.85,1,eo(seg(t,1.1,1.8))));}},
+ // first-time set-up: working hours, then your price (Fact Sheet: availability calendar + set your own prices)
+ setup:{dur:4.2,build(scr,s,o){el('div','fbody',scr);o.hd=el('div','fhead',scr,`<div class="ft">${esc(s.title||'Set up your work')}</div><div class="ftabs"><span class="on">Working hours</span><span>Prices</span><span>Clients</span></div>`);o.tabs=[...o.hd.querySelectorAll('.ftabs span')];
+   const days=s.days||[['Mon','08:00 – 15:00'],['Tue','08:00 – 15:00'],['Wed','08:00 – 15:00'],['Thu','08:00 – 15:00'],['Fri','08:00 – 13:00']];
+   o.ht=el('div','stitle',scr,'When do you work?','top:122px');
+   o.rows=days.slice(0,5).map((d,i)=>{const r=el('div','srow',scr,`<div class="d">${esc(d[0])}</div><div class="h">${esc(d[1])}</div><div class="tg"><i></i></div>`,`top:${166+i*64}px`);return {r,tg:r.querySelector('.tg'),k:r.querySelector('.tg i')};});
+   o.pt=el('div','stitle',scr,'Your price','top:488px');o.rate=el('div','rate',scr,`<i>${esc(s.service||'Regular clean')}</i><b></b><span>${esc(s.unit||'Hourly')}</span>`,'top:530px');o.rv=o.rate.querySelector('b');o.rtext=s.rate||'£18.00 an hour';
+   o.ok=el('div','okchip',scr,`<span>${esc(s.done||'Saved. Customers only see your free slots')}</span>`,'top:672px');o.tap=el('div','tap',scr,null,'left:520px;top:195px');},
+  cues(st){[.3,.5,.7,.9,1.1].forEach(x=>cue(st+x,'tap'));cue(st+1.6,'pop');for(let k=0;k<12;k++)cue(st+2.0+k*.06,'key');cue(st+3.1,'success');},
+  update(o,t){o.rows.forEach((x,i)=>{const on=t>=.3+i*.2;x.tg.style.background=on?'#0e9f6e':'#d9d3c7';x.k.style.transform=`translateX(${on?24:0}px)`;const q=seg(t,.05+i*.08,.35+i*.08);x.r.style.opacity=cl(q*2);x.r.style.transform=`translateY(${(1-eo(q))*20}px)`;});
+   o.tap.style.top=(195+Math.min(4,Math.floor(Math.max(0,t-.3)/.2))*64)+'px';const tp=((t-.3)%.2)/.2;o.tap.style.opacity=t>.3&&t<1.3?1-tp:0;
+   o.tabs.forEach((x,i)=>x.className=(i===(t>1.6?1:0))?'on':'');
+   const pr=eb(seg(t,1.5,1.9));o.pt.style.opacity=cl(pr*2);o.rate.style.opacity=cl(pr*2);o.rate.style.transform=`translateY(${(1-pr)*40}px)`;
+   const n=Math.round(seg(t,2.0,2.7)*o.rtext.length);o.rv.textContent=o.rtext.slice(0,n)||' ';
+   const k=eb(seg(t,3.1,3.45));o.ok.style.opacity=t>3.1?1:0;o.ok.style.transform=`scale(${k})`;}},
+ // bring your work across (web app): import past jobs and clients from a spreadsheet; any import can be undone
+ import:{dur:4.2,build(scr,s,o){el('div','fbody',scr);el('div','fhead',scr,`<div class="ft">${esc(s.title||'Bring your work across')}</div><div class="ftabs"><span class="on">Import</span><span>Past jobs</span><span>Clients</span></div>`);
+   el('div','stitle',scr,'Where is your work now?','top:130px');
+   o.tiles=[['CSV','Spreadsheet','#0e9f6e'],['XLS','Excel','#2a8c6a'],['ICS','Calendar','#3b6fd8']].map((x,i)=>el('div','tile',scr,`<div class="fi" style="background:${x[2]}">${x[0]}</div><b>${x[1]}</b>`,`left:${18+i*189}px`));
+   o.tap=el('div','tap',scr,null,'left:101px;top:275px');
+   o.file=el('div','file',scr,`<div class="fi">CSV</div><b>${esc(s.file||'my-jobs-and-clients.csv')}</b><span>Reading your rows</span>`,'top:380px');o.fs=o.file.querySelector('span');
+   o.bar=el('div','pbar',scr,'<i></i>','top:488px');o.bi=o.bar.querySelector('i');
+   o.res=[{title:s.jobs||'Past jobs',sub:'Added to Finance',category:'Other'},{title:s.clients||'Your clients',sub:'Added to My Clients',category:'Supplies'}].map((r,i)=>frow(scr,r,520+i*88,'cg','Imported'));
+   o.ok=el('div','okchip',scr,'<span>Any import can be undone</span>','top:700px');},
+  fitAll(o){o.res.forEach(r=>fit(r.querySelector('.a'),12));},
+  cues(st){cue(st+.6,'tap');cue(st+.8,'pop');cue(st+2.0,'flick');cue(st+2.3,'flick');cue(st+2.7,'success');},
+  update(o,t){tapFx(o.tap,t,.6);o.tiles.forEach((x,i)=>{const q=seg(t,.05+i*.1,.35+i*.1);x.style.opacity=cl(q*2);x.style.transform=`translateY(${(1-eo(q))*30}px)`;x.style.borderColor=(i===0&&t>.7)?'#C46A3C':'#e2ddd2';});
+   const f=eb(seg(t,.8,1.1));o.file.style.opacity=t>.8?1:0;o.file.style.transform=`scale(${lerp(.9,1,f)})`;o.bar.style.opacity=t>.9?1:0;const p=eio(seg(t,1.0,1.9));o.bi.style.transform=`scaleX(${p})`;o.fs.textContent=p>=1?'Done':'Reading your rows';
+   o.res.forEach((r,i)=>{const q=seg(t,2.0+i*.3,2.3+i*.3);r.style.opacity=cl(q*2);r.style.transform=`translateY(${(1-eb(q))*30}px)`;});
+   const k=eb(seg(t,2.9,3.2));o.ok.style.opacity=t>2.9?1:0;o.ok.style.transform=`scale(${k})`;}}
 });
 
 /* ===================== fact scenes ===================== */

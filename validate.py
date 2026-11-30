@@ -2,7 +2,7 @@
 and the reason goes back to Notion, so nothing off-brand or off-fact reaches the queue."""
 import re
 
-SCREENS = {'bookings', 'diary', 'messages', 'share', 'expenses', 'overview', 'invoice', 'export', 'jobs'}
+SCREENS = {'bookings', 'diary', 'messages', 'share', 'expenses', 'overview', 'invoice', 'export', 'jobs', 'setup', 'import'}
 FACT_SCENES = {'number', 'compare', 'timeline', 'checklist', 'countdown', 'scam', 'mythfact', 'qa'}
 NOTIF_KINDS = {'msg', 'call', 'bell', 'cal', 'note', 'email'}
 
@@ -24,6 +24,7 @@ BANNED_CLAIMS = [
     (r'gwithva\.com', 'wrong web address'),
     (r'\brevolution|\bgame[- ]chang|\bseamless\b|\bgroundbreaking\b', 'hype words'),
     (r'\bsocial (platform|network)\b', 'social platform'),
+    (r'\b(a |the |this |our )?(brand[- ])?new (cleaning |cleaner )?app\b', 'call it Gwithva, never "new app"'),
 ]
 # "free" is only a problem when it is about money (free bookings, free trial, totally free...).
 # Diary talk ("Friday morning is free", "free days") is fine.
@@ -200,7 +201,7 @@ def _block_texts(b):
     return []
 
 
-APP_SCREENS = {'bookings', 'diary', 'messages', 'share', 'expenses', 'overview', 'invoice', 'export', 'jobs'}
+APP_SCREENS = {'bookings', 'diary', 'messages', 'share', 'expenses', 'overview', 'invoice', 'export', 'jobs', 'setup', 'import'}
 BUBBLE_ALIASES = {'think': 'think', 'thought': 'think', 'speech': 'speech', 'say': 'speech', 'talk': 'speech', 'message': 'text', 'sms': 'text'}
 
 

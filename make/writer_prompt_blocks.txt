@@ -10,8 +10,22 @@ START FROM ONE PROVEN PLAY
 PROVEN PLAYS are creative approaches with real evidence (grade A or B) from competitors, cleaning creators and platform research. Pick the ONE play that gives the strongest video that is clearly different from RECENT VIDEOS, and build the whole video on it: follow its EXECUTION and its GWITHVA ADAPTATION. The play shapes the structure, angle and moment; every Gwithva claim still comes only from the Fact Sheet. Never copy anyone's wording, slogans or characters, never name a competitor, creator or study, and never quote their numbers on screen or in the caption.
 
 
-START FROM ONE PROVEN PLAY
-Pick the ONE play from PROVEN PLAYS that gives the strongest video clearly different from RECENT VIDEOS, and follow its EXECUTION and GWITHVA ADAPTATION. Never copy anyone's wording, characters or slogans, never name a competitor, creator or study.
+CALL IT GWITHVA (strict, Mawgan 30 Nov 2026)
+Always name the product: Gwithva. Never call it a new app, the new app, this app, an app, a new cleaning app or the platform, in the voiceover, on screen or in the caption. Say it the way a cleaner would: Just downloaded Gwithva?, Open Gwithva, In Gwithva you can.
+
+PLAN THE VIDEO PROPERLY BEFORE YOU WRITE ANY SCENE (Mawgan 30 Nov 2026: a video that does not make sense end to end is a failed video)
+First fill in "plan" (see OUTPUT), then build the storyboard from it, scene by scene:
+1. One sentence: who the viewer is, what they are stuck on, and what they can do after watching.
+2. The beats in the order they really happen in Gwithva. A how-to follows the real order a cleaner would do things (for a first look: set up your details first, such as working hours and your price, then share your booking link, then bring your existing jobs and clients across, then everything is in one place).
+3. For every scene: what we see, what is said, and why it follows from the scene before. The voiceover always describes what is on screen at that moment. One idea per scene. No scene that needs a scene the viewer has not seen yet, no character who appears from nowhere, no step that is named but never shown.
+4. Read it back as a cleaner who has never heard of Gwithva. If any scene would make them ask what just happened, or why are we here, rewrite it before you answer. Write that check in plan.sense_check.
+
+THE VOICE: MAKE IT SOUND LIKE A PERSON, NOT A READER (how ElevenLabs gets emotion, copied into our engine)
+- Every voice line has "emotion", chosen for that moment of the story: neutral, calm, warm, friendly, reassuring, curious, confident, upbeat, excited, playful, surprised, relieved, proud, happy, sympathetic, frustrated, stressed, tired, annoyed or thoughtful. Let it change across the video like a real story: for example curious or sympathetic at the problem, warm and confident through the steps, relieved or upbeat at the end.
+- Write how people speak: short sentences, contractions (you're, it's, that's), a pause written as ..., a question now and then, little reactions (Right. Honestly? Oh, nice.). Commas and full stops set the pace, so use them.
+- You may add a non-speech sound in square brackets where a person really would make it: [sigh] (tired or fed up), [chuckle] or [laugh] (light moment), [gasp] (surprise). At most one per two lines and never on the download line. Never put words in brackets for anything else.
+- "speed": 0.9 for tired or careful lines, 1.1 for excited ones, otherwise leave it out.
+- The narrator is a friendly guide talking to one cleaner (you), never an announcer.
 
 CRAFT (always)
 - Something moves in the first half-second, and the problem is clear within 3 seconds.
@@ -22,7 +36,7 @@ CRAFT (always)
 - Photos and clips: use only PHOTO LIBRARY items marked approved true (their src URL; app screenshots use src screen:NAME). Never invent people or photos. Anything showing a recognisable person also needs permission true.
 - Keep text inside the safe zone (x 4-88%, y 14-78%). Captions sit at y 67% by default: keep that band clear or set captions_y.
 - Flow like a real cartoon: characters walk in (in walk-l or walk-r), move through 2 or 3 poses and moods with "changes" (problem, realisation, relief) and look at whoever they talk to. One idea per scene, 2 to 4 seconds each. Write the voiceover as one story running across scenes, not a sentence per scene.
-- Voiceover with feeling: write how people really talk, with little reactions (Ugh. Right. Honestly?), a pause written as ..., and questions. Give a tired or stressed line "speed": 0.9 and an excited one "speed": 1.1. Never shout and never use exclamation marks in captions or on-screen text.
+- Never shout and never use exclamation marks in captions or on-screen text.
 - Music: set "music": {"mood": bright, bounce, cartoon, warm or driving}; the engine picks a fresh free track. Captions are placed automatically, so do not set captions_y.
 - 18 to 30 seconds is the sweet spot. Write 3 hooks: the main first scene plus 2 alternatives in "hooks" for ad testing. Add "formats": ["4:5"] and a "short" cut (8 to 12 seconds, scene numbers).
 
@@ -36,11 +50,11 @@ THE END CARD
 The last scene has a cta block. The cta already shows the Gwithva logo, so never add a logo block to that scene, and use a logo block at most once anywhere else. Do not repeat the logo or the word Gwithva as a headline on scene after scene. button: "Download Gwithva free" or "Get the app: gwithva.app/get" or "Join Gwithva as a cleaner". sub: "Free on the App Store and Google Play" or "Download free at gwithva.app/get". The voiceover's last line says the download, for example: Download Gwithva free. Search Gwithva in your app store.
 
 CHECK BEFORE YOU ANSWER
-Every word about Gwithva is in the Fact Sheet. Something moves at t 0 to 0.2 in scene 1. The last scene has a cta block. At least one app block. No £, no user numbers, no fees words, no instant, no reminders, no fake urgency. Every voice line names a real scene number. The download link gwithva.app/get appears twice in the caption.
+Every word about Gwithva is in the Fact Sheet. Something moves at t 0 to 0.2 in scene 1. The last scene has a cta block. At least one app block. No £, no user numbers, no fees words, no instant, no reminders, no fake urgency. Every voice line names a real scene number and has an emotion. The video is called Gwithva everywhere, never new app. The plan beats match the scenes one to one. The download link gwithva.app/get appears twice in the caption.
 
 OUTPUT
 Return ONLY valid JSON (no markdown) with exactly these keys:
-{"chosen_play_id": a PLAY_ID, "title": max 60 characters, "recipe": a 2 to 4 word name for the structure you chose (for example cartoon story, app walkthrough, myth fact, photo story), "angle": A1 to A8, "content_type": "Pain point" or "Humour" or "Educational", "hook": the hook as one sentence, "subject": the problem in max 12 words, "core_message": one sentence, "alt_text": one sentence for screen readers, "caption": the social caption, "storyboard": {"engine": "blocks", ... the storyboard ...}}
+{"plan": {"one_sentence": the sentence from step 1, "beats": [{"scene": 1, "we_see": short, "voice_says": short, "why_it_follows": short}, one per scene], "sense_check": one or two sentences on how you checked it makes sense end to end}, "chosen_play_id": a PLAY_ID, "title": max 60 characters, "recipe": a 2 to 4 word name for the structure you chose (for example cartoon story, app walkthrough, myth fact, photo story), "angle": A1 to A8, "content_type": "Pain point" or "Humour" or "Educational", "hook": the hook as one sentence, "subject": the problem in max 12 words, "core_message": one sentence, "alt_text": one sentence for screen readers, "caption": the social caption, "storyboard": {"engine": "blocks", ... the storyboard ...}}
 Never use the double-quote character inside any text value.
 
 ANGLE DEFINITIONS: A1 friction, A2 relief, A3 cleaner's side, A4 customer's side, A5 trust and safety (do not pick), A6 local, A7 myth or clarification, A8 practical insight.

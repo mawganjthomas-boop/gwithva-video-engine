@@ -24,7 +24,7 @@ concurrency:
 jobs:
   render:
     runs-on: ubuntu-latest
-    timeout-minutes: 25
+    timeout-minutes: 45
     env:
       PAGE_ID: ${{ github.event.client_payload.page_id || 'manual-test' }}
       CALLBACK: ${{ github.event.client_payload.callback }}
@@ -52,11 +52,28 @@ jobs:
           path: voices
           key: piper-voices-v2
 
-      - name: Cache Kokoro voice model
+      - name: Cache voice models (Kokoro + Chatterbox)
         uses: actions/cache@v4
         with:
           path: ~/.cache/huggingface
-          key: kokoro-v1
+          key: hf-kokoro-chatterbox-v1
+          restore-keys: kokoro-
+
+      - name: Cache expressive voice tools (Chatterbox)
+        id: cbcache
+        uses: actions/cache@v4
+        with:
+          path: ~/cb
+          key: chatterbox-0.1.7-py312-v1
+
+      - name: Install expressive voice (Chatterbox, free, MIT) in its own environment
+        if: steps.cbcache.outputs.cache-hit != 'true'
+        continue-on-error: true
+        run: |
+          python -m venv ~/cb
+          ~/cb/bin/pip install -q torch==2.6.0 torchaudio==2.6.0 --index-url https://download.pytorch.org/whl/cpu
+          ~/cb/bin/pip install -q chatterbox-tts==0.1.7 soundfile
+          ~/cb/bin/python -c "import chatterbox; print('chatterbox ok')"
 
       - name: Download free voices (Piper, UK English)
         run: |
@@ -93,6 +110,8 @@ jobs:
 
       - name: Render
         id: render
+        env:
+          CHATTERBOX_PY: /home/runner/cb/bin/python
         run: python render.py spec.json out 2>&1 | tee /tmp/render.log || true
 
       - name: Publish files
