@@ -126,7 +126,7 @@ jobs:
           import json, os, shutil, time
           rep = json.load(open('out/report.json'))
           ok = rep.get('ok')
-          dest = f"videos/{time.strftime('%Y%m%d-%H%M%S')}-{os.environ['PAGE_ID'][:8]}"
+          dest = f"videos/{time.strftime('%Y%m%d-%H%M%S')}-{os.environ['PAGE_ID'][:8]}-{os.environ['PAGE_ID'].replace('-', '')[-6:]}-{os.environ.get('GITHUB_RUN_ID', '0')[-4:]}"  # unique per page and run (many pages share the first 8 characters)
           if ok:
               os.makedirs(f'pub/{dest}', exist_ok=True)
               for f in set(['video.mp4', 'cover.jpg', 'sheet.jpg', 'report.json'] + (rep.get('files') or [])):
