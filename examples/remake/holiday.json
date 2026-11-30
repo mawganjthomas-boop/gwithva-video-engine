@@ -1,0 +1,412 @@
+{
+ "engine": "blocks",
+ "seed": 428903,
+ "music": {
+  "mood": "cartoon"
+ },
+ "formats": [
+  "4:5"
+ ],
+ "short": [
+  1,
+  3,
+  4,
+  6
+ ],
+ "plan": {
+  "one_sentence": "A cleaner taking a week off sees how blocking the holiday once in Gwithva stops clients being offered those days.",
+  "hook_type": "question",
+  "hook": "Off next week? Your clients don't know that yet.",
+  "body_shape": "problem then solution",
+  "proof": "diary screen with the holiday blocked, then share link screen",
+  "close": "Holiday booked off, properly. Download Gwithva free.",
+  "beats": [
+   {
+    "scene": 1,
+    "we_see": "Kerra waving, client bubbles asking for days",
+    "voice_says": "off next week, clients don't know",
+    "why_it_follows": "the moment"
+   },
+   {
+    "scene": 2,
+    "we_see": "repeat questions as notifications",
+    "voice_says": "same question again and again",
+    "why_it_follows": "the pain"
+   },
+   {
+    "scene": 3,
+    "we_see": "diary with holiday blocked",
+    "voice_says": "block it once in Gwithva",
+    "why_it_follows": "the fix"
+   },
+   {
+    "scene": 4,
+    "we_see": "share link",
+    "voice_says": "clients only see free slots",
+    "why_it_follows": "why the fix works"
+   },
+   {
+    "scene": 5,
+    "we_see": "Kerra cheering with keys",
+    "voice_says": "holiday booked off properly",
+    "why_it_follows": "payoff"
+   },
+   {
+    "scene": 6,
+    "we_see": "end card",
+    "voice_says": "download",
+    "why_it_follows": "next step"
+   }
+  ],
+  "sense_check": "One holiday, one cleaner; the blocked week shown in the diary is the same week clients were asking about."
+ },
+ "voice": {
+  "narrator": "kokoro:bf_emma",
+  "lines": [
+   {
+    "scene": 1,
+    "at": 0.4,
+    "emotion": "curious",
+    "text": "Off next week? Your clients don't know that yet."
+   },
+   {
+    "scene": 2,
+    "at": 0.3,
+    "emotion": "frustrated",
+    "speed": 0.94,
+    "text": "[sigh] So the same question comes in... again and again."
+   },
+   {
+    "scene": 3,
+    "at": 0.3,
+    "emotion": "reassuring",
+    "text": "In Gwithva, you block your holiday out once, in your diary."
+   },
+   {
+    "scene": 4,
+    "at": 0.3,
+    "emotion": "confident",
+    "text": "Then clients only see your free slots, so that week's never on offer."
+   },
+   {
+    "scene": 5,
+    "at": 0.3,
+    "speaker": "kerra2",
+    "story": true,
+    "emotion": "happy",
+    "text": "Right. Holiday's booked off. Properly."
+   },
+   {
+    "scene": 6,
+    "at": 0.3,
+    "emotion": "warm",
+    "text": "Download Gwithva free. Just search Gwithva in your app store."
+   }
+  ]
+ },
+ "hooks": [
+  {
+   "dur": 3.4,
+   "bg": "street",
+   "voice": [
+    {
+     "at": 0.4,
+     "emotion": "playful",
+     "text": "POV: you're finally on holiday... and the booking texts keep coming."
+    }
+   ],
+   "blocks": [
+    {
+     "kind": "text",
+     "t": 0.1,
+     "text": "POV: you're on holiday\nand the *texts* keep coming",
+     "style": "headline",
+     "at": [
+      50,
+      16
+     ],
+     "size": 68
+    },
+    {
+     "kind": "character",
+     "id": "kerra",
+     "who": "kerra",
+     "pose": "phone",
+     "mood": "annoyed",
+     "at": [
+      34,
+      92
+     ],
+     "size": 40,
+     "t": 0,
+     "holds": "phone",
+     "look": "down",
+     "in": "rise"
+    }
+   ]
+  },
+  {
+   "dur": 3.4,
+   "bg": "cream",
+   "voice": [
+    {
+     "at": 0.4,
+     "emotion": "upbeat",
+     "text": "Here's how to take a week off in Gwithva, without the booking texts."
+    }
+   ],
+   "blocks": [
+    {
+     "kind": "text",
+     "t": 0.1,
+     "text": "Take a week off\n*without the texts*",
+     "style": "headline",
+     "at": [
+      50,
+      16
+     ],
+     "size": 76
+    },
+    {
+     "kind": "prop",
+     "name": "calendar",
+     "t": 0.3,
+     "at": [
+      50,
+      50
+     ],
+     "size": 24,
+     "loop": "bob"
+    }
+   ]
+  }
+ ],
+ "scenes": [
+  {
+   "dur": 3.4,
+   "bg": "cream",
+   "blocks": [
+    {
+     "kind": "text",
+     "t": 0.1,
+     "text": "Off next *week*?",
+     "style": "headline",
+     "at": [
+      50,
+      16
+     ],
+     "size": 92
+    },
+    {
+     "kind": "character",
+     "id": "kerra",
+     "who": "kerra",
+     "pose": "wave",
+     "mood": "happy",
+     "at": [
+      28,
+      92
+     ],
+     "size": 40,
+     "t": 0,
+     "in": "walk-l"
+    },
+    {
+     "kind": "bubble",
+     "t": 0.8,
+     "text": "Are you free Wednesday?",
+     "at": [
+      66,
+      38
+     ],
+     "w": 50,
+     "tail": "down-l",
+     "style": "text",
+     "story": true
+    },
+    {
+     "kind": "bubble",
+     "t": 1.6,
+     "text": "And Thursday?",
+     "at": [
+      70,
+      54
+     ],
+     "w": 40,
+     "tail": "down-l",
+     "style": "text",
+     "story": true
+    }
+   ]
+  },
+  {
+   "dur": 3.0,
+   "bg": "peach",
+   "transition": "slide",
+   "blocks": [
+    {
+     "kind": "text",
+     "t": 0,
+     "text": "Same question.\n*Again.*",
+     "style": "headline",
+     "at": [
+      50,
+      16
+     ],
+     "size": 84
+    },
+    {
+     "kind": "notifs",
+     "story": true,
+     "t": 0.3,
+     "gap": 0.4,
+     "at": [
+      50,
+      50
+     ],
+     "w": 66,
+     "items": [
+      {
+       "kind": "msg",
+       "title": "Messages",
+       "body": "Free next Tuesday?"
+      },
+      {
+       "kind": "msg",
+       "title": "Messages",
+       "body": "Can you do Wednesday?"
+      },
+      {
+       "kind": "msg",
+       "title": "Messages",
+       "body": "Any chance of Friday?"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "dur": 3.8,
+   "bg": "white",
+   "transition": "slide",
+   "blocks": [
+    {
+     "kind": "text",
+     "t": 0,
+     "text": "Block it *once*\nin Gwithva",
+     "style": "headline",
+     "at": [
+      50,
+      16
+     ],
+     "size": 76
+    },
+    {
+     "kind": "app",
+     "t": 0.1,
+     "screen": "diary",
+     "at": [
+      50,
+      57
+     ],
+     "w": 64,
+     "entry": {
+      "title": "Holiday",
+      "who": "Blocked",
+      "time": "All week"
+     }
+    }
+   ]
+  },
+  {
+   "dur": 3.8,
+   "bg": "warm",
+   "transition": "slide",
+   "blocks": [
+    {
+     "kind": "text",
+     "t": 0,
+     "text": "Clients only see\n*your free slots*",
+     "style": "headline",
+     "at": [
+      50,
+      16
+     ],
+     "size": 76
+    },
+    {
+     "kind": "app",
+     "t": 0.1,
+     "screen": "share",
+     "at": [
+      50,
+      57
+     ],
+     "w": 64,
+     "recent": {
+      "day": "MON",
+      "date": "22",
+      "title": "Regular clean",
+      "who": "Sam O.",
+      "time": "09:00 – 11:00"
+     }
+    }
+   ]
+  },
+  {
+   "dur": 3.2,
+   "bg": "street",
+   "transition": "slide",
+   "blocks": [
+    {
+     "kind": "character",
+     "id": "kerra2",
+     "who": "kerra",
+     "pose": "cheer",
+     "mood": "proud",
+     "at": [
+      32,
+      90
+     ],
+     "size": 44,
+     "t": 0
+    },
+    {
+     "kind": "prop",
+     "name": "keys",
+     "t": 0.4,
+     "at": [
+      66,
+      50
+     ],
+     "size": 14,
+     "loop": "spin"
+    },
+    {
+     "kind": "text",
+     "t": 0.5,
+     "text": "Holiday\n*booked off.*",
+     "style": "headline",
+     "at": [
+      50,
+      16
+     ],
+     "size": 84
+    }
+   ]
+  },
+  {
+   "dur": 3.6,
+   "bg": "teal",
+   "transition": "zoom",
+   "blocks": [
+    {
+     "kind": "cta",
+     "t": 0,
+     "button": "Download Gwithva free",
+     "sub": "Free on the App Store and Google Play"
+    }
+   ]
+  }
+ ]
+}

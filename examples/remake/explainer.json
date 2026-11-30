@@ -1,0 +1,450 @@
+{
+ "engine": "blocks",
+ "seed": 428906,
+ "music": {
+  "mood": "warm"
+ },
+ "formats": [
+  "4:5"
+ ],
+ "short": [
+  1,
+  2,
+  3,
+  7
+ ],
+ "plan": {
+  "one_sentence": "A self-employed cleaner meets Gwithva and sees what it does for them in four quick proofs, ending on staying independent.",
+  "hook_type": "bold statement",
+  "hook": "You're great at cleaning. Your admin should be just as good.",
+  "body_shape": "statement then proof (explainer)",
+  "proof": "share, bookings and invoice screens",
+  "close": "You stay independent. Download Gwithva free.",
+  "beats": [
+   {
+    "scene": 1,
+    "we_see": "Amira proud",
+    "voice_says": "great at cleaning, admin should be too",
+    "why_it_follows": "the hook"
+   },
+   {
+    "scene": 2,
+    "we_see": "Gwithva logo",
+    "voice_says": "meet Gwithva, free app for UK cleaners",
+    "why_it_follows": "introduces the product"
+   },
+   {
+    "scene": 3,
+    "we_see": "share link",
+    "voice_says": "your own booking link",
+    "why_it_follows": "proof 1"
+   },
+   {
+    "scene": 4,
+    "we_see": "bookings",
+    "voice_says": "bookings and diary in one place",
+    "why_it_follows": "proof 2"
+   },
+   {
+    "scene": 5,
+    "we_see": "invoice",
+    "voice_says": "get paid through Gwithva, invoices in the app",
+    "why_it_follows": "proof 3"
+   },
+   {
+    "scene": 6,
+    "we_see": "Amira thumbs up",
+    "voice_says": "you stay independent",
+    "why_it_follows": "the reassurance and payoff"
+   },
+   {
+    "scene": 7,
+    "we_see": "end card",
+    "voice_says": "download",
+    "why_it_follows": "next step"
+   }
+  ],
+  "sense_check": "Each proof scene shows the exact feature the voice names; nothing promises customers or demand."
+ },
+ "voice": {
+  "narrator": "kokoro:bf_emma",
+  "lines": [
+   {
+    "scene": 1,
+    "at": 0.4,
+    "emotion": "confident",
+    "text": "You're great at cleaning. Your admin should be just as good."
+   },
+   {
+    "scene": 2,
+    "at": 0.3,
+    "emotion": "warm",
+    "text": "Meet Gwithva. The free app for self-employed cleaners across the UK."
+   },
+   {
+    "scene": 3,
+    "at": 0.3,
+    "emotion": "upbeat",
+    "text": "Share your own booking link, so clients pick your free slots."
+   },
+   {
+    "scene": 4,
+    "at": 0.3,
+    "emotion": "warm",
+    "text": "See every booking, and your whole diary, in one place."
+   },
+   {
+    "scene": 5,
+    "at": 0.3,
+    "emotion": "confident",
+    "text": "Get paid through Gwithva, and make your invoices right in the app."
+   },
+   {
+    "scene": 6,
+    "at": 0.3,
+    "emotion": "reassuring",
+    "text": "And you stay independent. Your clients. Your prices. Your way."
+   },
+   {
+    "scene": 7,
+    "at": 0.3,
+    "emotion": "warm",
+    "text": "Download Gwithva free. Just search Gwithva in your app store."
+   }
+  ]
+ },
+ "hooks": [
+  {
+   "dur": 3.4,
+   "bg": "kitchen",
+   "voice": [
+    {
+     "at": 0.4,
+     "emotion": "curious",
+     "text": "Still running your whole cleaning business from texts and a notebook?"
+    }
+   ],
+   "blocks": [
+    {
+     "kind": "text",
+     "t": 0.1,
+     "text": "Still running it all\nfrom *texts*?",
+     "style": "headline",
+     "at": [
+      50,
+      16
+     ],
+     "size": 80
+    },
+    {
+     "kind": "character",
+     "id": "amira",
+     "who": "amira",
+     "pose": "phone",
+     "mood": "thinking",
+     "at": [
+      32,
+      92
+     ],
+     "size": 40,
+     "t": 0,
+     "holds": "phone",
+     "look": "down",
+     "in": "rise"
+    },
+    {
+     "kind": "prop",
+     "name": "diary",
+     "t": 0.6,
+     "at": [
+      70,
+      52
+     ],
+     "size": 16,
+     "loop": "bob"
+    }
+   ]
+  },
+  {
+   "dur": 3.4,
+   "bg": "peach",
+   "voice": [
+    {
+     "at": 0.4,
+     "emotion": "upbeat",
+     "text": "Your bookings, your diary and your invoices... all in one app."
+    }
+   ],
+   "blocks": [
+    {
+     "kind": "text",
+     "t": 0.1,
+     "text": "Bookings, diary,\ninvoices. *One app.*",
+     "style": "headline",
+     "at": [
+      50,
+      16
+     ],
+     "size": 78
+    },
+    {
+     "kind": "checklist",
+     "t": 0.5,
+     "gap": 0.35,
+     "at": [
+      56,
+      48
+     ],
+     "items": [
+      "Bookings",
+      "Diary",
+      "Invoices"
+     ]
+    }
+   ]
+  }
+ ],
+ "scenes": [
+  {
+   "dur": 3.4,
+   "bg": "cream",
+   "blocks": [
+    {
+     "kind": "text",
+     "t": 0.1,
+     "text": "Great cleaner?\nYour admin should be *too*.",
+     "style": "headline",
+     "at": [
+      50,
+      16
+     ],
+     "size": 72
+    },
+    {
+     "kind": "character",
+     "id": "amira",
+     "who": "amira",
+     "pose": "present",
+     "mood": "proud",
+     "at": [
+      32,
+      92
+     ],
+     "size": 42,
+     "t": 0,
+     "in": "walk-l"
+    },
+    {
+     "kind": "burst",
+     "style": "sparkles",
+     "t": 0.8,
+     "at": [
+      32,
+      50
+     ]
+    }
+   ]
+  },
+  {
+   "dur": 3.0,
+   "bg": "teal",
+   "transition": "zoom",
+   "blocks": [
+    {
+     "kind": "logo",
+     "t": 0,
+     "at": [
+      50,
+      38
+     ],
+     "size": 30,
+     "color": "cream"
+    },
+    {
+     "kind": "text",
+     "t": 0.7,
+     "text": "The free app for UK\nself-employed cleaners",
+     "style": "body",
+     "color": "peach",
+     "at": [
+      50,
+      60
+     ]
+    }
+   ]
+  },
+  {
+   "dur": 3.8,
+   "bg": "warm",
+   "transition": "slide",
+   "blocks": [
+    {
+     "kind": "text",
+     "t": 0,
+     "text": "Your own\n*booking link*",
+     "style": "headline",
+     "at": [
+      50,
+      16
+     ],
+     "size": 80
+    },
+    {
+     "kind": "app",
+     "t": 0.1,
+     "screen": "share",
+     "at": [
+      50,
+      57
+     ],
+     "w": 64,
+     "recent": {
+      "day": "TUE",
+      "date": "9",
+      "title": "Regular clean",
+      "who": "Grace H.",
+      "time": "10:00 – 12:00"
+     }
+    }
+   ]
+  },
+  {
+   "dur": 3.8,
+   "bg": "cream",
+   "transition": "slide",
+   "blocks": [
+    {
+     "kind": "text",
+     "t": 0,
+     "text": "Bookings and diary,\n*one place*",
+     "style": "headline",
+     "at": [
+      50,
+      16
+     ],
+     "size": 76
+    },
+    {
+     "kind": "app",
+     "t": 0.1,
+     "screen": "bookings",
+     "at": [
+      50,
+      57
+     ],
+     "w": 64,
+     "cards": [
+      {
+       "day": "MON",
+       "date": "8",
+       "title": "Regular clean",
+       "who": "Sam O.",
+       "time": "09:00 – 11:00",
+       "status": "confirmed"
+      },
+      {
+       "day": "WED",
+       "date": "10",
+       "title": "Airbnb turnover",
+       "who": "Priya K.",
+       "time": "11:30 – 14:00",
+       "status": "confirmed"
+      },
+      {
+       "day": "THU",
+       "date": "11",
+       "title": "Regular clean",
+       "who": "Tamsin R.",
+       "time": "09:00 – 11:00",
+       "status": "request"
+      },
+      {
+       "day": "SAT",
+       "date": "13",
+       "title": "Oven clean",
+       "who": "Dan W.",
+       "time": "10:00 – 11:30",
+       "status": "confirmed"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "dur": 3.8,
+   "bg": "warm",
+   "transition": "slide",
+   "blocks": [
+    {
+     "kind": "text",
+     "t": 0,
+     "text": "Paid through Gwithva.\n*Invoices in the app.*",
+     "style": "headline",
+     "at": [
+      50,
+      16
+     ],
+     "size": 70
+    },
+    {
+     "kind": "app",
+     "t": 0.1,
+     "screen": "invoice",
+     "at": [
+      50,
+      57
+     ],
+     "w": 64,
+     "number": "INV-0014",
+     "client": "Grace H.",
+     "item": "Regular clean",
+     "amount": "£45.00"
+    }
+   ]
+  },
+  {
+   "dur": 3.2,
+   "bg": "kitchen",
+   "transition": "slide",
+   "blocks": [
+    {
+     "kind": "character",
+     "id": "amira2",
+     "who": "amira",
+     "pose": "thumbs",
+     "mood": "proud",
+     "at": [
+      32,
+      90
+     ],
+     "size": 44,
+     "t": 0
+    },
+    {
+     "kind": "text",
+     "t": 0.4,
+     "text": "You stay\n*independent.*",
+     "style": "headline",
+     "at": [
+      50,
+      16
+     ],
+     "size": 84
+    }
+   ]
+  },
+  {
+   "dur": 3.6,
+   "bg": "teal",
+   "transition": "zoom",
+   "blocks": [
+    {
+     "kind": "cta",
+     "t": 0,
+     "button": "Download Gwithva free",
+     "sub": "Free on the App Store and Google Play"
+    }
+   ]
+  }
+ ]
+}

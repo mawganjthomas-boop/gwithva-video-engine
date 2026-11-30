@@ -1,0 +1,537 @@
+{
+ "engine": "blocks",
+ "seed": 428901,
+ "music": {
+  "mood": "warm"
+ },
+ "formats": [
+  "4:5"
+ ],
+ "short": [
+  1,
+  4,
+  5,
+  7
+ ],
+ "plan": {
+  "one_sentence": "A cleaner whose client texts pile up in the evening sees Gwithva keep client messages and bookings together, so they can check a change and put the phone down.",
+  "hook_type": "POV or relatable moment",
+  "hook": "Nine at night, and your phone's still going.",
+  "body_shape": "problem then solution",
+  "proof": "messages screen, then bookings screen with the Thursday request",
+  "close": "Phone down. Tea on. Then download Gwithva free.",
+  "beats": [
+   {
+    "scene": 1,
+    "we_see": "Kerra at night, phone buzzing with client texts",
+    "voice_says": "nine at night, phone still going",
+    "why_it_follows": "the moment the viewer knows"
+   },
+   {
+    "scene": 2,
+    "we_see": "Kerra trying to work out which client asked",
+    "voice_says": "which client was that",
+    "why_it_follows": "the real pain: messages get lost"
+   },
+   {
+    "scene": 3,
+    "we_see": "Gwithva logo",
+    "voice_says": "here's how Gwithva sorts that",
+    "why_it_follows": "the turn to the fix"
+   },
+   {
+    "scene": 4,
+    "we_see": "messages screen",
+    "voice_says": "client messages in one place",
+    "why_it_follows": "fixes the lost message"
+   },
+   {
+    "scene": 5,
+    "we_see": "bookings with Thursday",
+    "voice_says": "the booking is right there",
+    "why_it_follows": "answers the Thursday question"
+   },
+   {
+    "scene": 6,
+    "we_see": "Kerra relaxed",
+    "voice_says": "phone down, tea on",
+    "why_it_follows": "payoff"
+   },
+   {
+    "scene": 7,
+    "we_see": "end card",
+    "voice_says": "download",
+    "why_it_follows": "next step"
+   }
+  ],
+  "sense_check": "Same cleaner and same Thursday question run through every scene; each screen shown is the one the voice names."
+ },
+ "voice": {
+  "narrator": "kokoro:bf_emma",
+  "lines": [
+   {
+    "scene": 1,
+    "at": 0.4,
+    "emotion": "tired",
+    "speed": 0.92,
+    "text": "Nine at night... and your phone's still going."
+   },
+   {
+    "scene": 2,
+    "at": 0.2,
+    "speaker": "kerra2",
+    "story": true,
+    "emotion": "frustrated",
+    "text": "[sigh] Thursday instead? Hang on, which client was that?"
+   },
+   {
+    "scene": 3,
+    "at": 0.2,
+    "emotion": "reassuring",
+    "text": "Here's how Gwithva sorts that."
+   },
+   {
+    "scene": 4,
+    "at": 0.3,
+    "emotion": "warm",
+    "text": "Your client messages sit in Gwithva, all in one place, away from your personal texts."
+   },
+   {
+    "scene": 5,
+    "at": 0.3,
+    "emotion": "confident",
+    "text": "And the booking's right there too, so you can check Thursday straight away."
+   },
+   {
+    "scene": 6,
+    "at": 0.3,
+    "speaker": "kerra3",
+    "story": true,
+    "emotion": "relieved",
+    "text": "Right. Phone down. Tea on."
+   },
+   {
+    "scene": 7,
+    "at": 0.3,
+    "emotion": "warm",
+    "text": "Download Gwithva free. Just search Gwithva in your app store."
+   }
+  ]
+ },
+ "hooks": [
+  {
+   "dur": 3.4,
+   "bg": "terra",
+   "voice": [
+    {
+     "at": 0.4,
+     "emotion": "frustrated",
+     "text": "Client texts buried between the group chat and your mum's photos? Again?"
+    }
+   ],
+   "blocks": [
+    {
+     "kind": "text",
+     "t": 0.1,
+     "text": "Client texts\n*buried* again?",
+     "style": "headline",
+     "at": [
+      50,
+      16
+     ],
+     "size": 84,
+     "color": "cream",
+     "accent": "peach"
+    },
+    {
+     "kind": "notifs",
+     "story": true,
+     "t": 0.3,
+     "gap": 0.45,
+     "at": [
+      52,
+      52
+     ],
+     "w": 66,
+     "items": [
+      {
+       "kind": "msg",
+       "title": "Family chat",
+       "body": "Mum sent a photo"
+      },
+      {
+       "kind": "msg",
+       "title": "Messages",
+       "body": "Is next week still on?"
+      },
+      {
+       "kind": "msg",
+       "title": "Group chat",
+       "body": "Who is bringing what Saturday"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "dur": 3.4,
+   "bg": "night",
+   "voice": [
+    {
+     "at": 0.4,
+     "emotion": "curious",
+     "text": "Ever wonder why your evenings never seem to end? It's the messages."
+    }
+   ],
+   "blocks": [
+    {
+     "kind": "text",
+     "t": 0.1,
+     "text": "Why your evenings\n*never end*",
+     "style": "headline",
+     "at": [
+      50,
+      16
+     ],
+     "size": 84,
+     "color": "cream",
+     "accent": "peach"
+    },
+    {
+     "kind": "character",
+     "id": "kerra",
+     "who": "kerra",
+     "pose": "phone",
+     "mood": "tired",
+     "at": [
+      36,
+      90
+     ],
+     "size": 42,
+     "t": 0,
+     "holds": "phone",
+     "look": "down",
+     "in": "rise"
+    }
+   ]
+  }
+ ],
+ "scenes": [
+  {
+   "dur": 3.2,
+   "bg": "night",
+   "camera": {
+    "zoom": [
+     1.08,
+     1
+    ]
+   },
+   "blocks": [
+    {
+     "kind": "text",
+     "t": 0.1,
+     "text": "9pm.\n*Still replying.*",
+     "style": "headline",
+     "at": [
+      50,
+      16
+     ],
+     "size": 84,
+     "color": "cream",
+     "accent": "peach"
+    },
+    {
+     "kind": "character",
+     "id": "kerra",
+     "who": "kerra",
+     "pose": "phone",
+     "mood": "tired",
+     "at": [
+      26,
+      93
+     ],
+     "size": 40,
+     "t": 0,
+     "holds": "phone",
+     "look": "down",
+     "in": "rise"
+    },
+    {
+     "kind": "notifs",
+     "story": true,
+     "t": 0.5,
+     "gap": 0.45,
+     "at": [
+      64,
+      47
+     ],
+     "w": 54,
+     "items": [
+      {
+       "kind": "msg",
+       "title": "Messages",
+       "body": "Can we do Thursday instead?"
+      },
+      {
+       "kind": "msg",
+       "title": "Messages",
+       "body": "Is next week still on?"
+      },
+      {
+       "kind": "msg",
+       "title": "Messages",
+       "body": "What time are you coming?"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "dur": 3.0,
+   "bg": "living",
+   "transition": "whip",
+   "blocks": [
+    {
+     "kind": "character",
+     "id": "kerra2",
+     "who": "kerra",
+     "pose": "facepalm",
+     "mood": "stressed",
+     "at": [
+      32,
+      90
+     ],
+     "size": 42,
+     "t": 0,
+     "changes": [
+      {
+       "at": 1.4,
+       "pose": "think",
+       "mood": "thinking"
+      }
+     ]
+    },
+    {
+     "kind": "bubble",
+     "t": 0.6,
+     "text": "Which client was that?",
+     "at": [
+      64,
+      34
+     ],
+     "w": 56,
+     "tail": "down-l",
+     "style": "think",
+     "story": true
+    },
+    {
+     "kind": "prop",
+     "name": "question",
+     "t": 1.2,
+     "at": [
+      74,
+      54
+     ],
+     "size": 14,
+     "loop": "bob"
+    }
+   ]
+  },
+  {
+   "dur": 2.4,
+   "bg": "teal",
+   "transition": "zoom",
+   "blocks": [
+    {
+     "kind": "logo",
+     "t": 0,
+     "at": [
+      50,
+      40
+     ],
+     "size": 28,
+     "color": "cream"
+    },
+    {
+     "kind": "text",
+     "t": 0.6,
+     "text": "Here's how it *sorts that*",
+     "style": "body",
+     "color": "cream",
+     "accent": "peach",
+     "at": [
+      50,
+      62
+     ]
+    }
+   ]
+  },
+  {
+   "dur": 3.8,
+   "bg": "cream",
+   "transition": "slide",
+   "blocks": [
+    {
+     "kind": "text",
+     "t": 0,
+     "text": "Client messages,\n*in one place*",
+     "style": "headline",
+     "at": [
+      50,
+      16
+     ],
+     "size": 76
+    },
+    {
+     "kind": "app",
+     "t": 0.1,
+     "screen": "messages",
+     "at": [
+      50,
+      57
+     ],
+     "w": 64,
+     "client": "Tamsin R.",
+     "messages": [
+      {
+       "from": "them",
+       "text": "Hi, can we do Thursday instead of Wednesday?"
+      },
+      {
+       "from": "me",
+       "text": "Yes, Thursday 9 till 11 works. I will move it now."
+      },
+      {
+       "from": "them",
+       "text": "Lovely, thank you."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "dur": 3.6,
+   "bg": "warm",
+   "transition": "slide",
+   "blocks": [
+    {
+     "kind": "text",
+     "t": 0,
+     "text": "The booking's\n*right there*",
+     "style": "headline",
+     "at": [
+      50,
+      16
+     ],
+     "size": 76
+    },
+    {
+     "kind": "app",
+     "t": 0.1,
+     "screen": "bookings",
+     "at": [
+      50,
+      57
+     ],
+     "w": 64,
+     "cards": [
+      {
+       "day": "MON",
+       "date": "8",
+       "title": "Regular clean",
+       "who": "Sam O.",
+       "time": "09:00 – 11:00",
+       "status": "confirmed"
+      },
+      {
+       "day": "WED",
+       "date": "10",
+       "title": "Airbnb turnover",
+       "who": "Priya K.",
+       "time": "11:30 – 14:00",
+       "status": "confirmed"
+      },
+      {
+       "day": "THU",
+       "date": "11",
+       "title": "Regular clean",
+       "who": "Tamsin R.",
+       "time": "09:00 – 11:00",
+       "status": "request"
+      },
+      {
+       "day": "SAT",
+       "date": "13",
+       "title": "Oven clean",
+       "who": "Dan W.",
+       "time": "10:00 – 11:30",
+       "status": "confirmed"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "dur": 3.2,
+   "bg": "living",
+   "transition": "slide",
+   "blocks": [
+    {
+     "kind": "character",
+     "id": "kerra3",
+     "who": "kerra",
+     "pose": "idle",
+     "mood": "happy",
+     "at": [
+      30,
+      90
+     ],
+     "size": 42,
+     "t": 0,
+     "changes": [
+      {
+       "at": 1.0,
+       "pose": "thumbs",
+       "mood": "proud"
+      }
+     ]
+    },
+    {
+     "kind": "prop",
+     "name": "coffee",
+     "t": 0.4,
+     "at": [
+      66,
+      62
+     ],
+     "size": 16,
+     "loop": "float"
+    },
+    {
+     "kind": "text",
+     "t": 0.8,
+     "text": "Phone down.\n*Tea on.*",
+     "style": "headline",
+     "at": [
+      50,
+      16
+     ],
+     "size": 84
+    }
+   ]
+  },
+  {
+   "dur": 3.6,
+   "bg": "teal",
+   "transition": "zoom",
+   "blocks": [
+    {
+     "kind": "cta",
+     "t": 0,
+     "button": "Download Gwithva free",
+     "sub": "Free on the App Store and Google Play"
+    }
+   ]
+  }
+ ]
+}
