@@ -1,0 +1,71 @@
+{
+  "ok": true,
+  "engine": "blocks",
+  "problems": [],
+  "notes": [],
+  "total": 33.09,
+  "timeline": [
+    {
+      "type": "hook",
+      "start": 0,
+      "dur": 5.63
+    },
+    {
+      "type": "scene",
+      "start": 5.21,
+      "dur": 3.2
+    },
+    {
+      "type": "reveal",
+      "start": 7.99,
+      "dur": 2.8
+    },
+    {
+      "type": "scene",
+      "start": 10.37,
+      "dur": 4
+    },
+    {
+      "type": "scene",
+      "start": 13.95,
+      "dur": 4.2
+    },
+    {
+      "type": "scene",
+      "start": 17.73,
+      "dur": 4.59
+    },
+    {
+      "type": "scene",
+      "start": 21.9,
+      "dur": 3.8
+    },
+    {
+      "type": "scene",
+      "start": 25.28,
+      "dur": 3.2
+    },
+    {
+      "type": "cta",
+      "start": 28.06,
+      "dur": 4.98
+    }
+  ],
+  "music": {
+    "track": "puzzle-marimba",
+    "title": "Puzzle Focus Marimba",
+    "credit": "Music: \"Puzzle Focus Marimba\" by BudgetPixel AI (https://budgetpixel.com/background-music/puzzle-focus-marimba-ca2833c6), CC BY 4.0"
+  },
+  "music_credit": "Music: \"Puzzle Focus Marimba\" by BudgetPixel AI (https://budgetpixel.com/background-music/puzzle-focus-marimba-ca2833c6), CC BY 4.0",
+  "files": [
+    "video.mp4",
+    "video_4x5.mp4",
+    "video_hook2.mp4",
+    "video_hook2_4x5.mp4",
+    "video_hook3.mp4",
+    "video_hook3_4x5.mp4",
+    "video_short.mp4",
+    "video_short_4x5.mp4"
+  ],
+  "bytes": 17481867
+}
