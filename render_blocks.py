@@ -375,7 +375,11 @@ def main_blocks(spec, out):
         json.dump(report, open(f'{out}/report.json', 'w'), indent=2); print('\n'.join(report['problems'])); return 3
     variants = [('video', spec)]
     for k, hook in enumerate(spec.get('hooks') or [], start=2):  # extra opening scenes for ad testing
-        alt = json.loads(json.dumps(spec)); alt['scenes'][0] = hook; alt.pop('hooks', None); variants.append((f'video_hook{k}', alt))
+        alt = json.loads(json.dumps(spec)); hook = json.loads(json.dumps(hook)); own = hook.pop('voice', None)
+        alt['scenes'][0] = hook; alt.pop('hooks', None)
+        if own and alt.get('voice'):  # this hook has its own opening line(s), spoken over scene 1 instead
+            alt['voice']['lines'] = [dict(l, scene=1) for l in own] + [l for l in alt['voice']['lines'] if l['scene'] != 1]
+        variants.append((f'video_hook{k}', alt))
     if spec.get('short'):  # a short cut: the scene numbers to keep (8 to 12 seconds)
         alt = json.loads(json.dumps(spec)); keep = [i - 1 for i in spec['short']]
         alt['scenes'] = [alt['scenes'][i] for i in keep]; alt.pop('hooks', None)

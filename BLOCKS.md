@@ -16,7 +16,7 @@ for a quick contact sheet, `python render.py storyboard.json out` for the full v
 ```
 
 - `formats`: extra crops of the same video (`4:5` for feeds, `1:1`). The 9:16 is always made.
-- `hooks`: extra versions with a different first scene, for ad testing (video_hook2.mp4, video_hook3.mp4).
+- `hooks`: extra versions with a different first scene, for ad testing (video_hook2.mp4, video_hook3.mp4). A hook can carry its own opening voice line(s) in `"voice": [{"at", "text", "emotion"}]`, spoken over scene 1 instead of the main opening line, so each hook can be a different hook type.
 - `short`: scene numbers for an 8 to 12 second cut (video_short.mp4).
 - `loop`: the last moment fades back into the first frame so the video replays smoothly.
 - `voice`: the voiceover. `speaker` is `narrator` or a character block's `id` (its mouth moves with the voice).

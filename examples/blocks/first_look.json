@@ -428,5 +428,121 @@
     }
    ]
   }
+ ],
+ "hooks": [
+  {
+   "dur": 3.4,
+   "bg": "night",
+   "camera": {
+    "zoom": [
+     1.06,
+     1
+    ]
+   },
+   "voice": [
+    {
+     "at": 0.4,
+     "emotion": "sympathetic",
+     "text": "Still keeping your week in your head, your texts and a paper diary? Let's get it into Gwithva."
+    }
+   ],
+   "blocks": [
+    {
+     "kind": "character",
+     "id": "kerra",
+     "who": "kerra",
+     "pose": "stressed",
+     "mood": "stressed",
+     "at": [
+      36,
+      88
+     ],
+     "size": 44,
+     "t": 0,
+     "in": "rise",
+     "changes": [
+      {
+       "at": 2.2,
+       "pose": "think",
+       "mood": "thinking"
+      }
+     ]
+    },
+    {
+     "kind": "text",
+     "t": 0.1,
+     "text": "Week all over\n*the place*?",
+     "style": "headline",
+     "color": "cream",
+     "accent": "peach",
+     "at": [
+      50,
+      18
+     ],
+     "size": 92
+    },
+    {
+     "kind": "prop",
+     "name": "papers",
+     "t": 0.6,
+     "at": [
+      72,
+      44
+     ],
+     "size": 18,
+     "loop": "shake"
+    }
+   ]
+  },
+  {
+   "dur": 3.2,
+   "bg": "cream",
+   "voice": [
+    {
+     "at": 0.3,
+     "emotion": "upbeat",
+     "text": "Just downloaded Gwithva? Here's how to get your whole cleaning business into it."
+    }
+   ],
+   "blocks": [
+    {
+     "kind": "counter",
+     "t": 0,
+     "from": 0,
+     "to": 3,
+     "suffix": " steps",
+     "dur": 0.8,
+     "at": [
+      50,
+      30
+     ]
+    },
+    {
+     "kind": "text",
+     "t": 0.6,
+     "text": "Your whole business\nin *Gwithva*",
+     "style": "headline",
+     "at": [
+      50,
+      52
+     ],
+     "size": 80
+    },
+    {
+     "kind": "character",
+     "id": "kerra",
+     "who": "kerra",
+     "pose": "present",
+     "mood": "happy",
+     "at": [
+      22,
+      92
+     ],
+     "size": 34,
+     "t": 0.2,
+     "in": "walk-l"
+    }
+   ]
+  }
  ]
 }

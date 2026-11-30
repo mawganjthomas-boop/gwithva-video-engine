@@ -270,7 +270,8 @@ def validate_blocks(spec):
             for x in _block_texts(b):
                 if x and not b.get('story'): _claims(str(x).replace('*', ''), w, errs)
                 if x and re.search(r'!', str(x)) and k in ('text', 'cta'): errs.append(f'{w}: no exclamation marks in on-screen text ("{x}")')
-    for ln in (spec.get('voice') or {}).get('lines') or []:
+    hook_lines = [l for h in (spec.get('hooks') or []) if isinstance(h, dict) for l in (h.get('voice') or [])]
+    for ln in ((spec.get('voice') or {}).get('lines') or []) + [dict(l, scene=1) for l in hook_lines]:
         t = ln.get('text') or ''
         if len(t) > BLOCK_LIMITS['voice.line']: errs.append(f'voice line "{t[:40]}..." is over {BLOCK_LIMITS["voice.line"]} characters; split it')
         if not ln.get('story'): _claims(t, 'voiceover', errs)
