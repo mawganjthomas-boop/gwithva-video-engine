@@ -266,7 +266,19 @@ def build_voice(spec, work, probs):
                 tt = np.arange(int(dur * SR)) / SR; audio.append(((np.sin(2 * np.pi * 3.2 * tt) ** 2 * .3).astype(np.float32), dur)); continue
             x = level(r[0]); _VCACHE[key] = (x, len(x) / SR)
         audio.append(_VCACHE[key])
-    # make each scene long enough for the lines spoken in it
+    # make each scene long enough for the lines spoken in it, and never let two lines run into each other:
+    # each line starts at least GAP seconds after the previous one ends (fixes overlapping speech and rushed delivery)
+    GAP = float(vs.get('gap') or .55)
+    order = sorted(range(len(lines)), key=lambda k: (lines[k]['scene'], float(lines[k].get('at') or 0)))
+    prev_end = None
+    for k in order:  # one forward pass; a push only lengthens this line's scene, so later starts are recomputed each time
+        ln = lines[k]; s = spec['scenes'][ln['scene'] - 1]
+        st = scene_starts(spec)[ln['scene'] - 1] + float(ln.get('at') or 0)
+        if prev_end is not None and st < prev_end + GAP:
+            ln['at'] = round(float(ln.get('at') or 0) + (prev_end + GAP - st), 2); st = prev_end + GAP
+        need = float(ln.get('at') or 0) + audio[k][1] + .25
+        if need > float(s.get('dur') or 2.5): s['dur'] = round(need, 2)
+        prev_end = st + audio[k][1]
     for _ in range(3):
         starts = scene_starts(spec); changed = False
         for k, ln in enumerate(lines):

@@ -1,0 +1,511 @@
+{
+ "engine": "blocks",
+ "plan": {
+  "one_sentence": "A cleaner who has just downloaded Gwithva and is not sure where to start sees the three set-up steps in the real order, so they can get their whole business into one place today.",
+  "beats": [
+   {
+    "scene": 1,
+    "we_see": "Kerra in her kitchen, phone in hand, puzzled",
+    "voice_says": "Just downloaded Gwithva and not sure where to start?",
+    "why_it_follows": "opens on the exact moment the viewer is in"
+   },
+   {
+    "scene": 2,
+    "we_see": "Kerra relaxes and nods, Step 1 to 3 checklist ticks in",
+    "voice_says": "it is three quick steps, let me show you",
+    "why_it_follows": "answers her worry and promises the plan"
+   },
+   {
+    "scene": 3,
+    "we_see": "the Set up screen: working hours switch on, then the hourly price is typed",
+    "voice_says": "first, your working hours and your price",
+    "why_it_follows": "step 1 of the plan, the first thing you do after logging in"
+   },
+   {
+    "scene": 4,
+    "we_see": "the booking link is copied and a client request arrives",
+    "voice_says": "next, send your booking link to your clients",
+    "why_it_follows": "step 2: with hours and price set, clients can pick your free slots"
+   },
+   {
+    "scene": 5,
+    "we_see": "the Import screen: a spreadsheet becomes past jobs and clients",
+    "voice_says": "then bring your existing jobs and clients across in the web app",
+    "why_it_follows": "step 3: the rest of the business comes in too"
+   },
+   {
+    "scene": 6,
+    "we_see": "Kerra on the sofa, relieved, the week in her bookings",
+    "voice_says": "that is it, everything in one place",
+    "why_it_follows": "the payoff of the three steps"
+   },
+   {
+    "scene": 7,
+    "we_see": "end card",
+    "voice_says": "download Gwithva free",
+    "why_it_follows": "the next step"
+   }
+  ],
+  "sense_check": "Read as a cleaner new to Gwithva: each scene shows the step the voice names, in the order they would do it, and the same cleaner starts confused and ends sorted. Revised 30 Nov: no 'web app' wording, mellow music, lines spaced so they never overlap."
+ },
+ "seed": 430201,
+ "music": {
+  "mood": "warm",
+  "track": "puzzle-marimba"
+ },
+ "formats": [
+  "4:5"
+ ],
+ "short": [
+  1,
+  3,
+  4,
+  7
+ ],
+ "voice": {
+  "narrator": "kokoro:bf_emma",
+  "lines": [
+   {
+    "scene": 1,
+    "at": 0.5,
+    "emotion": "curious",
+    "text": "So, you've just downloaded Gwithva, and you're not quite sure where to start?"
+   },
+   {
+    "scene": 2,
+    "at": 0.2,
+    "emotion": "reassuring",
+    "text": "Don't worry. It's three quick steps. Let me show you."
+   },
+   {
+    "scene": 3,
+    "at": 0.3,
+    "emotion": "warm",
+    "text": "First, set up your details. Switch on the days and hours you work, then add your price, like your hourly rate."
+   },
+   {
+    "scene": 4,
+    "at": 0.3,
+    "emotion": "confident",
+    "text": "Next, copy your booking link and send it to your clients. They just pick one of your free slots."
+   },
+   {
+    "scene": 5,
+    "at": 0.3,
+    "emotion": "upbeat",
+    "text": "Then, on your computer at gwithva dot app, bring your existing jobs and clients across from a spreadsheet."
+   },
+   {
+    "scene": 6,
+    "at": 0.2,
+    "speaker": "kerra2",
+    "story": true,
+    "emotion": "relieved",
+    "text": "[sigh] Oh, that's so much better."
+   },
+   {
+    "scene": 6,
+    "at": 1.9,
+    "emotion": "happy",
+    "text": "That's it. Your diary, your clients and your jobs, all in one place."
+   },
+   {
+    "scene": 7,
+    "at": 0.3,
+    "emotion": "warm",
+    "text": "Download Gwithva free. Just search Gwithva in your app store."
+   }
+  ]
+ },
+ "scenes": [
+  {
+   "dur": 3.6,
+   "bg": "kitchen",
+   "camera": {
+    "zoom": [
+     1.08,
+     1
+    ]
+   },
+   "blocks": [
+    {
+     "kind": "character",
+     "id": "kerra",
+     "who": "kerra",
+     "pose": "phone",
+     "holds": "phone",
+     "mood": "thinking",
+     "at": [
+      36,
+      88
+     ],
+     "size": 44,
+     "t": 0,
+     "in": "walk-l",
+     "look": "down",
+     "changes": [
+      {
+       "at": 2.0,
+       "pose": "shrug",
+       "mood": "neutral"
+      }
+     ]
+    },
+    {
+     "kind": "text",
+     "t": 0.1,
+     "text": "Just downloaded\n*Gwithva*?",
+     "style": "headline",
+     "at": [
+      50,
+      18
+     ],
+     "size": 92
+    },
+    {
+     "kind": "prop",
+     "name": "question",
+     "t": 1.0,
+     "at": [
+      70,
+      40
+     ],
+     "size": 14,
+     "loop": "bob"
+    }
+   ]
+  },
+  {
+   "dur": 3.2,
+   "bg": "kitchen",
+   "transition": "fade",
+   "blocks": [
+    {
+     "kind": "character",
+     "id": "kerra1",
+     "who": "kerra",
+     "pose": "idle",
+     "holds": "phone",
+     "mood": "happy",
+     "at": [
+      26,
+      90
+     ],
+     "size": 40,
+     "t": 0,
+     "look": "right",
+     "changes": [
+      {
+       "at": 1.2,
+       "pose": "thumbs",
+       "mood": "happy"
+      }
+     ]
+    },
+    {
+     "kind": "text",
+     "t": 0,
+     "text": "3 quick steps",
+     "style": "headline",
+     "at": [
+      50,
+      16
+     ],
+     "size": 88
+    },
+    {
+     "kind": "checklist",
+     "t": 0.5,
+     "gap": 0.45,
+     "at": [
+      62,
+      44
+     ],
+     "items": [
+      "Your hours and price",
+      "Send your booking link",
+      "Bring your jobs across"
+     ]
+    }
+   ]
+  },
+  {
+   "dur": 4.6,
+   "bg": "teal",
+   "transition": "slide",
+   "blocks": [
+    {
+     "kind": "text",
+     "t": 0,
+     "text": "Step 1\n*Your hours and price*",
+     "style": "headline",
+     "color": "cream",
+     "accent": "peach",
+     "at": [
+      50,
+      15
+     ],
+     "size": 68
+    },
+    {
+     "kind": "app",
+     "t": 0.1,
+     "screen": "setup",
+     "at": [
+      50,
+      56
+     ],
+     "w": 66,
+     "service": "Regular clean",
+     "rate": "£18.00 an hour",
+     "unit": "Hourly"
+    }
+   ]
+  },
+  {
+   "dur": 3.8,
+   "bg": "warm",
+   "transition": "slide",
+   "blocks": [
+    {
+     "kind": "text",
+     "t": 0,
+     "text": "Step 2\n*Send your link*",
+     "style": "headline",
+     "at": [
+      50,
+      15
+     ],
+     "size": 68
+    },
+    {
+     "kind": "app",
+     "t": 0.1,
+     "screen": "share",
+     "at": [
+      50,
+      56
+     ],
+     "w": 66,
+     "recent": {
+      "day": "FRI",
+      "date": "14",
+      "title": "Regular clean",
+      "who": "Tamsin R.",
+      "time": "09:00 – 11:00"
+     }
+    }
+   ]
+  },
+  {
+   "dur": 4.6,
+   "bg": "teal",
+   "transition": "slide",
+   "blocks": [
+    {
+     "kind": "text",
+     "t": 0,
+     "text": "Step 3, at gwithva.app\n*Bring your jobs across*",
+     "style": "headline",
+     "color": "cream",
+     "accent": "peach",
+     "at": [
+      50,
+      13
+     ],
+     "size": 64
+    },
+    {
+     "kind": "app",
+     "t": 0.1,
+     "screen": "import",
+     "at": [
+      50,
+      56
+     ],
+     "w": 64,
+     "file": "my-jobs-and-clients.csv",
+     "jobs": "Past jobs",
+     "clients": "Your clients"
+    }
+   ]
+  },
+  {
+   "dur": 4.8,
+   "bg": "living",
+   "transition": "slide",
+   "blocks": [
+    {
+     "kind": "character",
+     "id": "kerra2",
+     "who": "kerra",
+     "pose": "phone",
+     "holds": "phone",
+     "mood": "happy",
+     "at": [
+      30,
+      90
+     ],
+     "size": 42,
+     "t": 0,
+     "look": "down",
+     "changes": [
+      {
+       "at": 1.6,
+       "pose": "cheer",
+       "mood": "proud"
+      }
+     ]
+    },
+    {
+     "kind": "text",
+     "t": 1.8,
+     "text": "Everything in\n*one place.*",
+     "style": "headline",
+     "at": [
+      50,
+      16
+     ],
+     "size": 88
+    },
+    {
+     "kind": "burst",
+     "style": "sparkles",
+     "t": 1.6,
+     "at": [
+      30,
+      50
+     ]
+    },
+    {
+     "kind": "app",
+     "t": 0.3,
+     "screen": "bookings",
+     "at": [
+      70,
+      55
+     ],
+     "w": 46,
+     "cards": [
+      {
+       "day": "MON",
+       "date": "10",
+       "title": "Regular clean",
+       "who": "Sam O.",
+       "time": "09:00 – 11:00",
+       "status": "confirmed"
+      },
+      {
+       "day": "WED",
+       "date": "12",
+       "title": "Airbnb turnover",
+       "who": "Priya K.",
+       "time": "11:30 – 14:00",
+       "status": "confirmed"
+      },
+      {
+       "day": "FRI",
+       "date": "14",
+       "title": "Regular clean",
+       "who": "Tamsin R.",
+       "time": "09:00 – 11:00",
+       "status": "request"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "dur": 3.6,
+   "bg": "teal",
+   "transition": "zoom",
+   "blocks": [
+    {
+     "kind": "cta",
+     "t": 0,
+     "button": "Download Gwithva free",
+     "sub": "Free on the App Store and Google Play"
+    }
+   ]
+  }
+ ],
+ "hooks": [
+  {
+   "dur": 3.6,
+   "bg": "cream",
+   "voice": [
+    {
+     "at": 0.4,
+     "emotion": "warm",
+     "text": "Got Gwithva on your phone? Here are the first three things to do."
+    }
+   ],
+   "blocks": [
+    {
+     "kind": "text",
+     "t": 0.1,
+     "text": "Got Gwithva?\nDo these *3 things* first",
+     "style": "headline",
+     "at": [
+      50,
+      16
+     ],
+     "size": 72
+    },
+    {
+     "kind": "checklist",
+     "t": 0.5,
+     "gap": 0.35,
+     "at": [
+      54,
+      50
+     ],
+     "items": [
+      "Hours and price",
+      "Send your link",
+      "Bring your jobs"
+     ]
+    }
+   ]
+  },
+  {
+   "dur": 3.6,
+   "bg": "kitchen",
+   "voice": [
+    {
+     "at": 0.4,
+     "emotion": "curious",
+     "text": "Downloaded Gwithva, and wondering where your hours, prices and clients go?"
+    }
+   ],
+   "blocks": [
+    {
+     "kind": "text",
+     "t": 0.1,
+     "text": "Where do your hours\nand *clients* go?",
+     "style": "headline",
+     "at": [
+      50,
+      16
+     ],
+     "size": 72
+    },
+    {
+     "kind": "character",
+     "id": "kerra0",
+     "who": "kerra",
+     "pose": "phone",
+     "mood": "thinking",
+     "at": [
+      34,
+      92
+     ],
+     "size": 40,
+     "t": 0,
+     "holds": "phone",
+     "in": "rise"
+    }
+   ]
+  }
+ ]
+}
