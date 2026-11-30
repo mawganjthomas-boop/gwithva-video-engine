@@ -1,0 +1,512 @@
+{
+ "engine": "blocks",
+ "seed": 430108,
+ "music": {
+  "mood": "bright"
+ },
+ "formats": [
+  "4:5"
+ ],
+ "short": [
+  1,
+  4,
+  5,
+  7
+ ],
+ "plan": {
+  "one_sentence": "A cleaner scrolling past family chats to find a client's Friday question sees Gwithva keep client messages separate, with the diary and booking link alongside.",
+  "hook_type": "story opening",
+  "hook": "A client asks about Friday, and their message is buried between your mum, the group chat and an old photo memory.",
+  "body_shape": "problem then solution",
+  "proof": "messages, diary, share",
+  "close": "Found it first go. Download Gwithva free.",
+  "beats": [
+   {
+    "scene": 1,
+    "we_see": "Amira in the van, chat notifications",
+    "voice_says": "client message buried",
+    "why_it_follows": "hook"
+   },
+   {
+    "scene": 2,
+    "we_see": "scrolling",
+    "voice_says": "scroll scroll scroll",
+    "why_it_follows": "the pain"
+   },
+   {
+    "scene": 3,
+    "we_see": "Gwithva logo",
+    "voice_says": "keeps clients separate",
+    "why_it_follows": "turn"
+   },
+   {
+    "scene": 4,
+    "we_see": "messages screen",
+    "voice_says": "client messages away from personal chats",
+    "why_it_follows": "fix 1"
+   },
+   {
+    "scene": 5,
+    "we_see": "diary",
+    "voice_says": "Friday's right there",
+    "why_it_follows": "fix 2"
+   },
+   {
+    "scene": 6,
+    "we_see": "share",
+    "voice_says": "new clients book through your link",
+    "why_it_follows": "fix 3"
+   },
+   {
+    "scene": 7,
+    "we_see": "Amira thumbs up",
+    "voice_says": "found it first go",
+    "why_it_follows": "payoff"
+   },
+   {
+    "scene": 8,
+    "we_see": "end card",
+    "voice_says": "download",
+    "why_it_follows": "next step"
+   }
+  ],
+  "sense_check": "No town named. Daytime in the van, the search for one message, so it differs from the evening 9pm video."
+ },
+ "voice": {
+  "narrator": "kokoro:bf_emma",
+  "lines": [
+   {
+    "scene": 1,
+    "at": 0.4,
+    "emotion": "curious",
+    "text": "A client asks about Friday... and it's buried between your mum, the group chat and an old photo memory."
+   },
+   {
+    "scene": 2,
+    "at": 0.3,
+    "speaker": "amira2",
+    "story": true,
+    "emotion": "annoyed",
+    "text": "Scroll... scroll... which one was the client?"
+   },
+   {
+    "scene": 3,
+    "at": 0.2,
+    "emotion": "reassuring",
+    "text": "Here's how Gwithva keeps your clients separate."
+   },
+   {
+    "scene": 4,
+    "at": 0.3,
+    "emotion": "warm",
+    "text": "Client messages live in Gwithva, away from your personal chats."
+   },
+   {
+    "scene": 5,
+    "at": 0.3,
+    "emotion": "confident",
+    "text": "And Friday's right there in your diary, so you can answer straight away."
+   },
+   {
+    "scene": 6,
+    "at": 0.3,
+    "emotion": "upbeat",
+    "text": "New clients can book through your link, instead of starting another text thread."
+   },
+   {
+    "scene": 7,
+    "at": 0.3,
+    "speaker": "amira3",
+    "story": true,
+    "emotion": "happy",
+    "text": "Found it. First go."
+   },
+   {
+    "scene": 8,
+    "at": 0.3,
+    "emotion": "warm",
+    "text": "Download Gwithva free. Just search Gwithva in your app store."
+   }
+  ]
+ },
+ "hooks": [
+  {
+   "dur": 3.6,
+   "bg": "terra",
+   "voice": [
+    {
+     "at": 0.4,
+     "emotion": "frustrated",
+     "text": "Lost a client's message in the family group chat? Again?"
+    }
+   ],
+   "blocks": [
+    {
+     "kind": "text",
+     "t": 0.1,
+     "text": "Lost in the\n*family group chat*?",
+     "style": "headline",
+     "at": [
+      50,
+      16
+     ],
+     "size": 78,
+     "color": "cream",
+     "accent": "peach"
+    },
+    {
+     "kind": "prop",
+     "name": "phone",
+     "t": 0.3,
+     "at": [
+      50,
+      52
+     ],
+     "size": 20,
+     "loop": "shake"
+    }
+   ]
+  },
+  {
+   "dur": 3.6,
+   "bg": "cream",
+   "voice": [
+    {
+     "at": 0.4,
+     "emotion": "confident",
+     "text": "Your clients shouldn't live between your mum and the group chat."
+    }
+   ],
+   "blocks": [
+    {
+     "kind": "text",
+     "t": 0.1,
+     "text": "Clients don't belong\nin *the group chat*",
+     "style": "headline",
+     "at": [
+      50,
+      16
+     ],
+     "size": 72
+    },
+    {
+     "kind": "prop",
+     "name": "heart",
+     "t": 0.3,
+     "at": [
+      50,
+      52
+     ],
+     "size": 16,
+     "loop": "pulse"
+    }
+   ]
+  }
+ ],
+ "scenes": [
+  {
+   "dur": 4.6,
+   "bg": "van",
+   "camera": {
+    "zoom": [
+     1.06,
+     1
+    ]
+   },
+   "blocks": [
+    {
+     "kind": "text",
+     "t": 0.1,
+     "text": "Which one was\n*the client*?",
+     "style": "headline",
+     "at": [
+      50,
+      16
+     ],
+     "size": 82
+    },
+    {
+     "kind": "character",
+     "id": "amira",
+     "who": "amira",
+     "pose": "phone",
+     "mood": "thinking",
+     "at": [
+      24,
+      95
+     ],
+     "size": 38,
+     "t": 0,
+     "holds": "phone",
+     "look": "down",
+     "in": "rise"
+    },
+    {
+     "kind": "notifs",
+     "story": true,
+     "t": 0.6,
+     "gap": 0.5,
+     "at": [
+      70,
+      56
+     ],
+     "w": 48,
+     "items": [
+      {
+       "kind": "msg",
+       "title": "Mum",
+       "body": "Sent a photo"
+      },
+      {
+       "kind": "msg",
+       "title": "Group chat",
+       "body": "Who is bringing what Saturday"
+      },
+      {
+       "kind": "msg",
+       "title": "Messages",
+       "body": "Are we still on for Friday?"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "dur": 3.2,
+   "bg": "van",
+   "transition": "cut",
+   "blocks": [
+    {
+     "kind": "character",
+     "id": "amira2",
+     "who": "amira",
+     "pose": "phone",
+     "mood": "annoyed",
+     "at": [
+      32,
+      90
+     ],
+     "size": 42,
+     "t": 0,
+     "holds": "phone",
+     "look": "down"
+    },
+    {
+     "kind": "prop",
+     "name": "sweat",
+     "t": 0.5,
+     "at": [
+      44,
+      52
+     ],
+     "size": 8,
+     "loop": "bob"
+    },
+    {
+     "kind": "text",
+     "t": 0.3,
+     "text": "Scroll. Scroll.\n*Scroll.*",
+     "style": "headline",
+     "at": [
+      50,
+      16
+     ],
+     "size": 84
+    }
+   ]
+  },
+  {
+   "dur": 2.8,
+   "bg": "teal",
+   "transition": "zoom",
+   "blocks": [
+    {
+     "kind": "logo",
+     "t": 0,
+     "at": [
+      50,
+      40
+     ],
+     "size": 28,
+     "color": "cream"
+    },
+    {
+     "kind": "text",
+     "t": 0.6,
+     "text": "Here's how it *keeps clients separate*",
+     "style": "body",
+     "color": "cream",
+     "accent": "peach",
+     "at": [
+      50,
+      62
+     ]
+    }
+   ]
+  },
+  {
+   "dur": 4.0,
+   "bg": "cream",
+   "transition": "slide",
+   "blocks": [
+    {
+     "kind": "text",
+     "t": 0,
+     "text": "Client messages,\n*kept apart*",
+     "style": "headline",
+     "at": [
+      50,
+      16
+     ],
+     "size": 78
+    },
+    {
+     "kind": "app",
+     "t": 0.1,
+     "screen": "messages",
+     "at": [
+      50,
+      57
+     ],
+     "w": 64,
+     "client": "Grace H.",
+     "messages": [
+      {
+       "from": "them",
+       "text": "Are we still on for Friday?"
+      },
+      {
+       "from": "me",
+       "text": "Yes, Friday at 10. See you then."
+      },
+      {
+       "from": "them",
+       "text": "Lovely, thanks."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "dur": 3.8,
+   "bg": "warm",
+   "transition": "slide",
+   "blocks": [
+    {
+     "kind": "text",
+     "t": 0,
+     "text": "Friday's right\n*in your diary*",
+     "style": "headline",
+     "at": [
+      50,
+      16
+     ],
+     "size": 80
+    },
+    {
+     "kind": "app",
+     "t": 0.1,
+     "screen": "diary",
+     "at": [
+      50,
+      57
+     ],
+     "w": 64,
+     "entry": {
+      "title": "Regular clean",
+      "who": "Grace H.",
+      "time": "Fri 10:00 – 12:00"
+     }
+    }
+   ]
+  },
+  {
+   "dur": 3.8,
+   "bg": "cream",
+   "transition": "slide",
+   "blocks": [
+    {
+     "kind": "text",
+     "t": 0,
+     "text": "New clients use\n*your link*",
+     "style": "headline",
+     "at": [
+      50,
+      16
+     ],
+     "size": 80
+    },
+    {
+     "kind": "app",
+     "t": 0.1,
+     "screen": "share",
+     "at": [
+      50,
+      57
+     ],
+     "w": 64,
+     "recent": {
+      "day": "MON",
+      "date": "15",
+      "title": "Deep clean",
+      "who": "Ollie B.",
+      "time": "09:00 – 12:00"
+     }
+    }
+   ]
+  },
+  {
+   "dur": 3.0,
+   "bg": "van",
+   "transition": "slide",
+   "blocks": [
+    {
+     "kind": "character",
+     "id": "amira3",
+     "who": "amira",
+     "pose": "thumbs",
+     "mood": "proud",
+     "at": [
+      32,
+      90
+     ],
+     "size": 44,
+     "t": 0
+    },
+    {
+     "kind": "burst",
+     "style": "sparkles",
+     "t": 0.3,
+     "at": [
+      32,
+      48
+     ]
+    },
+    {
+     "kind": "text",
+     "t": 0.4,
+     "text": "Found it.\n*First go.*",
+     "style": "headline",
+     "at": [
+      50,
+      16
+     ],
+     "size": 84
+    }
+   ]
+  },
+  {
+   "dur": 3.6,
+   "bg": "teal",
+   "transition": "zoom",
+   "blocks": [
+    {
+     "kind": "cta",
+     "t": 0,
+     "button": "Download Gwithva free",
+     "sub": "Free on the App Store and Google Play"
+    }
+   ]
+  }
+ ]
+}

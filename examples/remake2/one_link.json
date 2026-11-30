@@ -1,0 +1,495 @@
+{
+ "engine": "blocks",
+ "seed": 430103,
+ "music": {
+  "mood": "driving"
+ },
+ "formats": [
+  "4:5"
+ ],
+ "short": [
+  1,
+  2,
+  4,
+  7
+ ],
+ "plan": {
+  "one_sentence": "A cleaner who types out their free days for every enquiry sends one Gwithva booking link instead, so clients see free slots and can message in the app.",
+  "hook_type": "call-out statement",
+  "hook": "Self-employed cleaner? This one's for you. Stop typing out your week every time someone asks to book.",
+  "body_shape": "problem then solution",
+  "proof": "share screen, diary, messages",
+  "close": "One link. Download Gwithva free.",
+  "beats": [
+   {
+    "scene": 1,
+    "we_see": "Amira gets 'how do I book you?'",
+    "voice_says": "stop typing out your week",
+    "why_it_follows": "hook"
+   },
+   {
+    "scene": 2,
+    "we_see": "long typed reply",
+    "voice_says": "Monday nine till eleven...",
+    "why_it_follows": "the pain"
+   },
+   {
+    "scene": 3,
+    "we_see": "Gwithva logo",
+    "voice_says": "here's how Gwithva saves the typing",
+    "why_it_follows": "turn"
+   },
+   {
+    "scene": 4,
+    "we_see": "share screen",
+    "voice_says": "send one link",
+    "why_it_follows": "fix"
+   },
+   {
+    "scene": 5,
+    "we_see": "diary",
+    "voice_says": "clients see only your free slots",
+    "why_it_follows": "why it works"
+   },
+   {
+    "scene": 6,
+    "we_see": "messages",
+    "voice_says": "questions in the app, no personal number",
+    "why_it_follows": "covers the follow-up"
+   },
+   {
+    "scene": 7,
+    "we_see": "Amira cheering",
+    "voice_says": "one link, done",
+    "why_it_follows": "payoff"
+   },
+   {
+    "scene": 8,
+    "we_see": "end card",
+    "voice_says": "download",
+    "why_it_follows": "next step"
+   }
+  ],
+  "sense_check": "The same enquiry from scene 1 is answered by the link in scene 4."
+ },
+ "voice": {
+  "narrator": "kokoro:bf_emma",
+  "lines": [
+   {
+    "scene": 1,
+    "at": 0.4,
+    "emotion": "confident",
+    "text": "Self-employed cleaner? This one's for you. Stop typing out your week every time someone asks to book."
+   },
+   {
+    "scene": 2,
+    "at": 0.3,
+    "speaker": "amira2",
+    "story": true,
+    "emotion": "tired",
+    "text": "Monday nine till eleven... Wednesday after two... [sigh]"
+   },
+   {
+    "scene": 3,
+    "at": 0.2,
+    "emotion": "reassuring",
+    "text": "Here's how Gwithva saves the typing."
+   },
+   {
+    "scene": 4,
+    "at": 0.3,
+    "emotion": "warm",
+    "text": "Share your own booking link instead. One link, every time."
+   },
+   {
+    "scene": 5,
+    "at": 0.3,
+    "emotion": "confident",
+    "text": "Clients only see your free slots from your diary, and pick one."
+   },
+   {
+    "scene": 6,
+    "at": 0.3,
+    "emotion": "warm",
+    "text": "Any questions, they message you in the app, without your personal number."
+   },
+   {
+    "scene": 7,
+    "at": 0.3,
+    "speaker": "amira3",
+    "story": true,
+    "emotion": "happy",
+    "text": "[chuckle] One link. Done."
+   },
+   {
+    "scene": 8,
+    "at": 0.3,
+    "emotion": "warm",
+    "text": "Download Gwithva free. Just search Gwithva in your app store."
+   }
+  ]
+ },
+ "hooks": [
+  {
+   "dur": 3.6,
+   "bg": "peach",
+   "voice": [
+    {
+     "at": 0.4,
+     "emotion": "curious",
+     "text": "How many times this week have you typed out your free days?"
+    }
+   ],
+   "blocks": [
+    {
+     "kind": "text",
+     "t": 0.1,
+     "text": "How many times have\nyou typed *your week*?",
+     "style": "headline",
+     "at": [
+      50,
+      16
+     ],
+     "size": 72
+    },
+    {
+     "kind": "counter",
+     "t": 0.4,
+     "from": 0,
+     "to": 7,
+     "suffix": " times",
+     "dur": 1.2,
+     "at": [
+      50,
+      52
+     ]
+    }
+   ]
+  },
+  {
+   "dur": 3.6,
+   "bg": "living",
+   "voice": [
+    {
+     "at": 0.4,
+     "emotion": "playful",
+     "text": "POV: someone asks how to book you... and you type out your whole week. Again."
+    }
+   ],
+   "blocks": [
+    {
+     "kind": "text",
+     "t": 0.1,
+     "text": "POV: typing out\nyour week *again*",
+     "style": "headline",
+     "at": [
+      50,
+      16
+     ],
+     "size": 76
+    },
+    {
+     "kind": "character",
+     "id": "amira0",
+     "who": "amira",
+     "pose": "type",
+     "mood": "tired",
+     "at": [
+      34,
+      92
+     ],
+     "size": 40,
+     "t": 0,
+     "holds": "phone",
+     "in": "rise"
+    }
+   ]
+  }
+ ],
+ "scenes": [
+  {
+   "dur": 4.2,
+   "bg": "cream",
+   "blocks": [
+    {
+     "kind": "text",
+     "t": 0.1,
+     "text": "Stop typing out\n*your week*",
+     "style": "headline",
+     "at": [
+      50,
+      16
+     ],
+     "size": 84
+    },
+    {
+     "kind": "character",
+     "id": "amira",
+     "who": "amira",
+     "pose": "phone",
+     "mood": "thinking",
+     "at": [
+      28,
+      93
+     ],
+     "size": 40,
+     "t": 0,
+     "holds": "phone",
+     "look": "down",
+     "in": "rise"
+    },
+    {
+     "kind": "bubble",
+     "t": 0.8,
+     "text": "How do I book you?",
+     "at": [
+      66,
+      44
+     ],
+     "w": 48,
+     "tail": "down-l",
+     "style": "text",
+     "story": true
+    }
+   ]
+  },
+  {
+   "dur": 3.6,
+   "bg": "peach",
+   "transition": "slide",
+   "blocks": [
+    {
+     "kind": "character",
+     "id": "amira2",
+     "who": "amira",
+     "pose": "type",
+     "mood": "tired",
+     "at": [
+      30,
+      92
+     ],
+     "size": 40,
+     "t": 0,
+     "holds": "phone"
+    },
+    {
+     "kind": "bubble",
+     "t": 0.4,
+     "text": "Mon 9-11, Wed after 2, Thu morning, not Fri, maybe Sat...",
+     "at": [
+      62,
+      40
+     ],
+     "w": 60,
+     "tail": "down-l",
+     "style": "text",
+     "story": true
+    },
+    {
+     "kind": "text",
+     "t": 1.2,
+     "text": "*Again.*",
+     "style": "headline",
+     "at": [
+      50,
+      16
+     ],
+     "size": 90
+    }
+   ]
+  },
+  {
+   "dur": 2.8,
+   "bg": "teal",
+   "transition": "zoom",
+   "blocks": [
+    {
+     "kind": "logo",
+     "t": 0,
+     "at": [
+      50,
+      40
+     ],
+     "size": 28,
+     "color": "cream"
+    },
+    {
+     "kind": "text",
+     "t": 0.6,
+     "text": "Here's how it *saves the typing*",
+     "style": "body",
+     "color": "cream",
+     "accent": "peach",
+     "at": [
+      50,
+      62
+     ]
+    }
+   ]
+  },
+  {
+   "dur": 3.8,
+   "bg": "warm",
+   "transition": "slide",
+   "blocks": [
+    {
+     "kind": "text",
+     "t": 0,
+     "text": "Send\n*one link*",
+     "style": "headline",
+     "at": [
+      50,
+      16
+     ],
+     "size": 84
+    },
+    {
+     "kind": "app",
+     "t": 0.1,
+     "screen": "share",
+     "at": [
+      50,
+      57
+     ],
+     "w": 64,
+     "recent": {
+      "day": "TUE",
+      "date": "9",
+      "title": "Regular clean",
+      "who": "Grace H.",
+      "time": "10:00 – 12:00"
+     }
+    }
+   ]
+  },
+  {
+   "dur": 3.8,
+   "bg": "cream",
+   "transition": "slide",
+   "blocks": [
+    {
+     "kind": "text",
+     "t": 0,
+     "text": "Clients see\n*your free slots*",
+     "style": "headline",
+     "at": [
+      50,
+      16
+     ],
+     "size": 80
+    },
+    {
+     "kind": "app",
+     "t": 0.1,
+     "screen": "diary",
+     "at": [
+      50,
+      57
+     ],
+     "w": 64,
+     "entry": {
+      "title": "Regular clean",
+      "who": "Grace H.",
+      "time": "10:00 – 12:00"
+     }
+    }
+   ]
+  },
+  {
+   "dur": 4.0,
+   "bg": "warm",
+   "transition": "slide",
+   "blocks": [
+    {
+     "kind": "text",
+     "t": 0,
+     "text": "Questions?\n*In the app*",
+     "style": "headline",
+     "at": [
+      50,
+      16
+     ],
+     "size": 80
+    },
+    {
+     "kind": "app",
+     "t": 0.1,
+     "screen": "messages",
+     "at": [
+      50,
+      57
+     ],
+     "w": 64,
+     "client": "Grace H.",
+     "messages": [
+      {
+       "from": "them",
+       "text": "Do you bring your own products?"
+      },
+      {
+       "from": "me",
+       "text": "Yes, everything is included."
+      },
+      {
+       "from": "them",
+       "text": "Perfect, booking now."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "dur": 3.0,
+   "bg": "living",
+   "transition": "slide",
+   "blocks": [
+    {
+     "kind": "character",
+     "id": "amira3",
+     "who": "amira",
+     "pose": "cheer",
+     "mood": "proud",
+     "at": [
+      32,
+      90
+     ],
+     "size": 44,
+     "t": 0
+    },
+    {
+     "kind": "burst",
+     "style": "confetti",
+     "t": 0.3,
+     "at": [
+      32,
+      50
+     ]
+    },
+    {
+     "kind": "text",
+     "t": 0.4,
+     "text": "One link.\n*Done.*",
+     "style": "headline",
+     "at": [
+      50,
+      16
+     ],
+     "size": 86
+    }
+   ]
+  },
+  {
+   "dur": 3.6,
+   "bg": "teal",
+   "transition": "zoom",
+   "blocks": [
+    {
+     "kind": "cta",
+     "t": 0,
+     "button": "Download Gwithva free",
+     "sub": "Free on the App Store and Google Play"
+    }
+   ]
+  }
+ ]
+}

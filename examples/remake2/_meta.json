@@ -1,0 +1,58 @@
+{
+ "sa_myth": {
+  "page": "425e5df2-00fb-8182-b849-ec4e6483fe3c",
+  "title": "Self Assessment is not one long night of sums",
+  "hook": "Myth: Self Assessment means one long, painful night of sums.",
+  "recipe": "myth then fact · bg night · music warm",
+  "caption_fix": null
+ },
+ "switch": {
+  "page": "425e5df2-00fb-818d-bddf-faeb2ea97ead",
+  "title": "Switching to Gwithva? Bring your work with you",
+  "hook": "Thinking of switching apps but dreading starting again from nothing?",
+  "recipe": "problem then solution · bg office · music bright",
+  "caption_fix": true
+ },
+ "one_link": {
+  "page": "424e5df2-00fb-81ab-908e-ebf5b2fc108f",
+  "title": "One link instead of another long reply",
+  "hook": "Self-employed cleaner? This one is for you, so stop typing out your week every time someone asks to book.",
+  "recipe": "problem then solution · bg cream · music driving",
+  "caption_fix": null
+ },
+ "admin_nine": {
+  "page": "424e5df2-00fb-81ba-a00d-c5d6dbc302b0",
+  "title": "Cleaning done at five. Admin still going at nine.",
+  "hook": "The cleaning finished at five, and Kerra is still sorting her bookings at the kitchen table at nine.",
+  "recipe": "night admin story · bg kitchen · music warm",
+  "caption_fix": null
+ },
+ "which_day": {
+  "page": "424e5df2-00fb-8182-984c-e68787a02699",
+  "title": "Which day next week is empty?",
+  "hook": "A client texts: any day free next week? and you cannot say which day is empty.",
+  "recipe": "quick question · bg street · music bounce",
+  "caption_fix": null
+ },
+ "move_thu": {
+  "page": "424e5df2-00fb-8102-ba44-c01600ba1038",
+  "title": "Move Thursday? Mid-clean? Check the app",
+  "hook": "You are mid-clean when a client texts: can we move Thursday?",
+  "recipe": "pov story · bg living · music cartoon",
+  "caption_fix": null
+ },
+ "which_client": {
+  "page": "424e5df2-00fb-8183-ab42-e6eb2ab46125",
+  "title": "Which one was the client?",
+  "hook": "A client asks about Friday, and their message is buried between your mum, the group chat and an old photo memory.",
+  "recipe": "text-led story · bg van · music bright",
+  "caption_fix": null
+ },
+ "xmas_space": {
+  "page": "424e5df2-00fb-8145-8cb1-e3d44faae337",
+  "title": "Any space before Christmas? Your week in one app",
+  "hook": "A client asks if you have space before Christmas, and your diary is a notebook, a text and a hunch.",
+  "recipe": "feature proof · bg van · music driving",
+  "caption_fix": null
+ }
+}

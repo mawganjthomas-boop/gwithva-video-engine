@@ -1,0 +1,578 @@
+{
+ "engine": "blocks",
+ "seed": 430101,
+ "music": {
+  "mood": "warm"
+ },
+ "formats": [
+  "4:5"
+ ],
+ "short": [
+  1,
+  4,
+  6,
+  9
+ ],
+ "plan": {
+  "one_sentence": "A cleaner dreading a night of tax sums sees Gwithva build their expenses, invoices and tax-year figures as they work, ready to export for their tax return.",
+  "hook_type": "myth then fact",
+  "hook": "Myth: Self Assessment means one long, painful night of sums.",
+  "body_shape": "myth then fact (step by step)",
+  "proof": "expenses, invoice, overview and export screens",
+  "close": "Not one long night. Download Gwithva free.",
+  "beats": [
+   {
+    "scene": 1,
+    "we_see": "Dev at night buried in papers",
+    "voice_says": "the myth",
+    "why_it_follows": "hook"
+   },
+   {
+    "scene": 2,
+    "we_see": "Dev hunting a receipt",
+    "voice_says": "where did that receipt go",
+    "why_it_follows": "the real pain"
+   },
+   {
+    "scene": 3,
+    "we_see": "Gwithva logo",
+    "voice_says": "here's how Gwithva changes that",
+    "why_it_follows": "turn to the fix"
+   },
+   {
+    "scene": 4,
+    "we_see": "expenses screen, receipt photo",
+    "voice_says": "snap receipts as you go",
+    "why_it_follows": "fact 1"
+   },
+   {
+    "scene": 5,
+    "we_see": "invoice screen",
+    "voice_says": "invoices made in the app",
+    "why_it_follows": "fact 2"
+   },
+   {
+    "scene": 6,
+    "we_see": "overview screen, tax-year figures",
+    "voice_says": "figures build up as you work",
+    "why_it_follows": "fact 3"
+   },
+   {
+    "scene": 7,
+    "we_see": "export screen",
+    "voice_says": "export, ready for your tax return",
+    "why_it_follows": "fact 4"
+   },
+   {
+    "scene": 8,
+    "we_see": "Dev relaxed",
+    "voice_says": "no all-nighter",
+    "why_it_follows": "payoff"
+   },
+   {
+    "scene": 9,
+    "we_see": "end card",
+    "voice_says": "download",
+    "why_it_follows": "next step"
+   }
+  ],
+  "sense_check": "One cleaner, one tax year: each screen is the step the voice names, ending on the export for the tax return. Never says Gwithva does the tax return."
+ },
+ "voice": {
+  "narrator": "kokoro:bf_emma",
+  "lines": [
+   {
+    "scene": 1,
+    "at": 0.4,
+    "emotion": "playful",
+    "text": "Myth: Self Assessment means one long, painful night of sums."
+   },
+   {
+    "scene": 2,
+    "at": 0.3,
+    "speaker": "dev2",
+    "story": true,
+    "emotion": "frustrated",
+    "text": "[sigh] Where did that fuel receipt go?"
+   },
+   {
+    "scene": 3,
+    "at": 0.2,
+    "emotion": "reassuring",
+    "text": "Here's how Gwithva changes that."
+   },
+   {
+    "scene": 4,
+    "at": 0.3,
+    "emotion": "warm",
+    "text": "Log each expense and snap the receipt, the day you buy it."
+   },
+   {
+    "scene": 5,
+    "at": 0.3,
+    "emotion": "confident",
+    "text": "Make numbered invoices in the app, so every job is on record."
+   },
+   {
+    "scene": 6,
+    "at": 0.3,
+    "emotion": "warm",
+    "text": "Your income, expenses and profit for the tax year build up as you work."
+   },
+   {
+    "scene": 7,
+    "at": 0.3,
+    "emotion": "upbeat",
+    "text": "Then export your figures, ready for your tax return."
+   },
+   {
+    "scene": 8,
+    "at": 0.3,
+    "speaker": "dev3",
+    "story": true,
+    "emotion": "relieved",
+    "text": "Right. No all-nighter this year."
+   },
+   {
+    "scene": 9,
+    "at": 0.3,
+    "emotion": "warm",
+    "text": "Download Gwithva free. Just search Gwithva in your app store."
+   }
+  ]
+ },
+ "hooks": [
+  {
+   "dur": 3.6,
+   "bg": "peach",
+   "voice": [
+    {
+     "at": 0.4,
+     "emotion": "sympathetic",
+     "text": "Dreading the tax sums this year? It doesn't have to be one long night."
+    }
+   ],
+   "blocks": [
+    {
+     "kind": "text",
+     "t": 0.1,
+     "text": "Dreading the\n*tax sums*?",
+     "style": "headline",
+     "at": [
+      50,
+      16
+     ],
+     "size": 84
+    },
+    {
+     "kind": "prop",
+     "name": "papers",
+     "t": 0.3,
+     "at": [
+      50,
+      52
+     ],
+     "size": 24,
+     "loop": "shake"
+    }
+   ]
+  },
+  {
+   "dur": 3.6,
+   "bg": "kitchen",
+   "voice": [
+    {
+     "at": 0.4,
+     "emotion": "playful",
+     "text": "POV: tax time, and your receipts are in a carrier bag in the car."
+    }
+   ],
+   "blocks": [
+    {
+     "kind": "text",
+     "t": 0.1,
+     "text": "POV: your receipts\nare in a *carrier bag*",
+     "style": "headline",
+     "at": [
+      50,
+      16
+     ],
+     "size": 72
+    },
+    {
+     "kind": "character",
+     "id": "dev0",
+     "who": "dev",
+     "pose": "shrug",
+     "mood": "stressed",
+     "at": [
+      34,
+      92
+     ],
+     "size": 40,
+     "t": 0,
+     "in": "rise"
+    },
+    {
+     "kind": "prop",
+     "name": "papers",
+     "t": 0.6,
+     "at": [
+      70,
+      52
+     ],
+     "size": 16,
+     "loop": "bob"
+    }
+   ]
+  }
+ ],
+ "scenes": [
+  {
+   "dur": 3.6,
+   "bg": "night",
+   "camera": {
+    "zoom": [
+     1.08,
+     1
+    ]
+   },
+   "blocks": [
+    {
+     "kind": "text",
+     "t": 0.1,
+     "text": "Myth: Self Assessment\nis *one long night*",
+     "style": "headline",
+     "at": [
+      50,
+      16
+     ],
+     "size": 70,
+     "color": "cream",
+     "accent": "peach"
+    },
+    {
+     "kind": "character",
+     "id": "dev",
+     "who": "dev",
+     "pose": "stressed",
+     "mood": "stressed",
+     "at": [
+      32,
+      93
+     ],
+     "size": 40,
+     "t": 0,
+     "in": "rise"
+    },
+    {
+     "kind": "prop",
+     "name": "papers",
+     "t": 0.5,
+     "at": [
+      70,
+      50
+     ],
+     "size": 18,
+     "loop": "shake"
+    },
+    {
+     "kind": "prop",
+     "name": "clock",
+     "t": 0.9,
+     "at": [
+      72,
+      30
+     ],
+     "size": 12,
+     "loop": "pulse"
+    }
+   ]
+  },
+  {
+   "dur": 3.2,
+   "bg": "kitchen",
+   "transition": "whip",
+   "blocks": [
+    {
+     "kind": "character",
+     "id": "dev2",
+     "who": "dev",
+     "pose": "facepalm",
+     "mood": "stressed",
+     "at": [
+      32,
+      90
+     ],
+     "size": 42,
+     "t": 0,
+     "changes": [
+      {
+       "at": 1.5,
+       "pose": "think",
+       "mood": "thinking"
+      }
+     ]
+    },
+    {
+     "kind": "bubble",
+     "t": 0.6,
+     "text": "Where's that receipt?",
+     "at": [
+      66,
+      34
+     ],
+     "w": 52,
+     "tail": "down-l",
+     "style": "think",
+     "story": true
+    },
+    {
+     "kind": "prop",
+     "name": "question",
+     "t": 1.2,
+     "at": [
+      74,
+      54
+     ],
+     "size": 14,
+     "loop": "bob"
+    }
+   ]
+  },
+  {
+   "dur": 2.8,
+   "bg": "teal",
+   "transition": "zoom",
+   "blocks": [
+    {
+     "kind": "logo",
+     "t": 0,
+     "at": [
+      50,
+      40
+     ],
+     "size": 28,
+     "color": "cream"
+    },
+    {
+     "kind": "text",
+     "t": 0.6,
+     "text": "Here's how it *changes that*",
+     "style": "body",
+     "color": "cream",
+     "accent": "peach",
+     "at": [
+      50,
+      62
+     ]
+    }
+   ]
+  },
+  {
+   "dur": 4.0,
+   "bg": "cream",
+   "transition": "slide",
+   "blocks": [
+    {
+     "kind": "text",
+     "t": 0,
+     "text": "Snap receipts\n*as you go*",
+     "style": "headline",
+     "at": [
+      50,
+      16
+     ],
+     "size": 78
+    },
+    {
+     "kind": "app",
+     "t": 0.1,
+     "screen": "expenses",
+     "at": [
+      50,
+      57
+     ],
+     "w": 64,
+     "total": "£214.09",
+     "items": [
+      {
+       "category": "Fuel",
+       "title": "Fuel",
+       "sub": "Fuel · 12 Nov",
+       "amount": "£46.20"
+      },
+      {
+       "category": "Equipment",
+       "title": "Steam mop",
+       "sub": "Equipment · 9 Nov",
+       "amount": "£89.99"
+      },
+      {
+       "category": "Insurance",
+       "title": "Public liability",
+       "sub": "Insurance · 1 Nov",
+       "amount": "£11.50"
+      }
+     ],
+     "added": {
+      "category": "Supplies",
+      "title": "Microfibre cloths",
+      "sub": "Supplies · today",
+      "amount": "£18.40"
+     }
+    }
+   ]
+  },
+  {
+   "dur": 3.8,
+   "bg": "warm",
+   "transition": "slide",
+   "blocks": [
+    {
+     "kind": "text",
+     "t": 0,
+     "text": "Invoices,\n*made in the app*",
+     "style": "headline",
+     "at": [
+      50,
+      16
+     ],
+     "size": 78
+    },
+    {
+     "kind": "app",
+     "t": 0.1,
+     "screen": "invoice",
+     "at": [
+      50,
+      57
+     ],
+     "w": 64,
+     "number": "INV-0021",
+     "client": "Grace H.",
+     "item": "Regular clean",
+     "amount": "£45.00"
+    }
+   ]
+  },
+  {
+   "dur": 4.0,
+   "bg": "cream",
+   "transition": "slide",
+   "blocks": [
+    {
+     "kind": "text",
+     "t": 0,
+     "text": "Tax-year figures\n*build as you work*",
+     "style": "headline",
+     "at": [
+      50,
+      16
+     ],
+     "size": 74
+    },
+    {
+     "kind": "app",
+     "t": 0.1,
+     "screen": "overview",
+     "at": [
+      50,
+      57
+     ],
+     "w": 64,
+     "year": "2025/26",
+     "income": "£18,450",
+     "expenses": "£2,310",
+     "profit": "£16,140"
+    }
+   ]
+  },
+  {
+   "dur": 3.8,
+   "bg": "warm",
+   "transition": "slide",
+   "blocks": [
+    {
+     "kind": "text",
+     "t": 0,
+     "text": "Ready for your\n*tax return*",
+     "style": "headline",
+     "at": [
+      50,
+      16
+     ],
+     "size": 78
+    },
+    {
+     "kind": "app",
+     "t": 0.1,
+     "screen": "export",
+     "at": [
+      50,
+      57
+     ],
+     "w": 64,
+     "year": "2025/26",
+     "file": "gwithva-2025-26.csv",
+     "fileNote": "Your figures, ready for your tax return"
+    }
+   ]
+  },
+  {
+   "dur": 3.2,
+   "bg": "living",
+   "transition": "slide",
+   "blocks": [
+    {
+     "kind": "character",
+     "id": "dev3",
+     "who": "dev",
+     "pose": "thumbs",
+     "mood": "proud",
+     "at": [
+      32,
+      90
+     ],
+     "size": 44,
+     "t": 0
+    },
+    {
+     "kind": "prop",
+     "name": "coffee",
+     "t": 0.4,
+     "at": [
+      68,
+      60
+     ],
+     "size": 14,
+     "loop": "float"
+    },
+    {
+     "kind": "text",
+     "t": 0.4,
+     "text": "Fact: it can be\n*little and often*",
+     "style": "headline",
+     "at": [
+      50,
+      16
+     ],
+     "size": 76
+    }
+   ]
+  },
+  {
+   "dur": 3.6,
+   "bg": "teal",
+   "transition": "zoom",
+   "blocks": [
+    {
+     "kind": "cta",
+     "t": 0,
+     "button": "Download Gwithva free",
+     "sub": "Free on the App Store and Google Play"
+    }
+   ]
+  }
+ ]
+}
