@@ -1,0 +1,5 @@
+{"engine":"blocks","seed":515151,"music":{"mood":"warm"},
+"scenes":[
+{"dur":7,"bg":"cream","blocks":[{"kind":"notes","t":0.1,"at":[50,45],"title":"Dear paper diary","date":"Sunday 21:14","story":true,"body":"It's over between us. Seriously.\n\nYou got rained on twice, you lost Sarah's Friday clean and you never once told me who still owed me.\n\nI've found someone who keeps everything in one place.\n\nPlease don't call."}]},
+{"dur":3.5,"bg":"peach","blocks":[{"kind":"question","t":0.1,"at":[50,40],"header":"Cleaners keep asking","text":"How do I stop clients texting me at 10pm to move bookings?"}]},
+{"dur":3,"bg":"cream","blocks":[{"kind":"cta","t":0,"button":"Download Gwithva free","sub":"Free on the App Store and Google Play"}]}]}
