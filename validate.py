@@ -185,9 +185,9 @@ def validate(spec):
 # v2 "blocks" engine: any structure, so the checks are about truth, readability and platform rules,
 # not scene order. Every piece of text (on screen, in speech bubbles and in the voiceover) is checked.
 BLOCK_KINDS = {'text', 'character', 'prop', 'bubble', 'notifs', 'checklist', 'counter', 'logo', 'cta', 'arrow', 'circle',
-               'burst', 'image', 'app'}
+               'burst', 'image', 'app', 'chat', 'notes', 'call'}
 CAST = {'kerra', 'jago', 'amira', 'dev', 'tamsin', 'ollie', 'grace'}
-BLOCK_LIMITS = {'text': 90, 'bubble': 70, 'checklist.item': 28, 'voice.line': 160, 'cta.button': 30, 'cta.sub': 44}
+BLOCK_LIMITS = {'text': 90, 'bubble': 70, 'checklist.item': 28, 'voice.line': 160, 'cta.button': 30, 'cta.sub': 44, 'chat.message': 70, 'chat.contact': 18, 'notes.item': 34, 'notes.title': 24, 'call.caller': 18, 'call.voicemail': 60}
 
 
 def _block_texts(b):
@@ -197,6 +197,9 @@ def _block_texts(b):
     if k == 'checklist': return list(b.get('items') or [])
     if k == 'notifs': return [n.get('body') for n in b.get('items') or []]
     if k == 'cta': return [b.get('button'), b.get('sub')]
+    if k == 'chat': return [m.get('text') for m in b.get('messages') or []]
+    if k == 'notes': return [b.get('title')] + [(i.get('text') if isinstance(i, dict) else i) for i in b.get('items') or []]
+    if k == 'call': return [b.get('caller'), b.get('voicemail')]
     if k == 'app': return list(b.get('caption') or [])
     return []
 
@@ -265,6 +268,26 @@ def validate_blocks(spec):
                 for n in b.get('items') or []:
                     _len(n.get('title'), 'notif.title', w, errs); _len(n.get('body'), 'notif.body', w, errs)
                     if re.search(r'\b(bank details|sort code|password|pin)\b', n.get('body', ''), re.I): errs.append(f'{w}: avoid scam-looking messages')
+            if k == 'chat':
+                ms = b.get('messages') or []
+                if not 2 <= len(ms) <= 7: errs.append(f'{w}: a chat needs 2 to 7 messages')
+                if len(str(b.get('contact') or '')) > BLOCK_LIMITS['chat.contact']: errs.append(f'{w}: chat contact name over {BLOCK_LIMITS["chat.contact"]} characters')
+                for m in ms:
+                    if m.get('from') not in ('them', 'me'): errs.append(f'{w}: each chat message needs from "them" or "me"')
+                    if len(str(m.get('text') or '')) > BLOCK_LIMITS['chat.message']: errs.append(f'{w}: chat message "{str(m.get("text"))[:30]}..." over {BLOCK_LIMITS["chat.message"]} characters')
+                    if re.search(r'\b(bank details|sort code|password|pin)\b|https?://|@\w+\.|\b0\d{9,10}\b', str(m.get('text') or ''), re.I): errs.append(f'{w}: no bank details, links, emails or phone numbers in a chat')
+            if k in ('chat', 'notes', 'call') and re.search(r'\b(whats ?app|imessage|iphone|apple|android messages|messenger|facebook)\b', ' '.join(str(x or '') for x in _block_texts(b) + [b.get('contact')]), re.I):
+                errs.append(f'{w}: never name a real messaging app or phone brand in a chat, notes or call block')
+            if k == 'notes':
+                if len(str(b.get('title') or '')) > BLOCK_LIMITS['notes.title']: errs.append(f'{w}: notes title over {BLOCK_LIMITS["notes.title"]} characters')
+                its = b.get('items') or []
+                if not 2 <= len(its) <= 7: errs.append(f'{w}: a notes list needs 2 to 7 items')
+                for it in its:
+                    x = it.get('text') if isinstance(it, dict) else it
+                    if len(str(x or '')) > BLOCK_LIMITS['notes.item']: errs.append(f'{w}: notes item "{str(x)[:30]}..." over {BLOCK_LIMITS["notes.item"]} characters')
+            if k == 'call':
+                if len(str(b.get('caller') or '')) > BLOCK_LIMITS['call.caller']: errs.append(f'{w}: caller name over {BLOCK_LIMITS["call.caller"]} characters')
+                if len(str(b.get('voicemail') or '')) > BLOCK_LIMITS['call.voicemail']: errs.append(f'{w}: voicemail over {BLOCK_LIMITS["call.voicemail"]} characters')
             # truth: anything said about Gwithva. Speech by customers/cleaners in a story can mention prices etc. only
             # when b["story"] is true (in-character talk that is not a Gwithva claim, e.g. "Can you do Friday?").
             for x in _block_texts(b):

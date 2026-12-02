@@ -1,0 +1,12 @@
+{"engine":"blocks","seed":424242,"music":{"mood":"bright"},
+"voice":{"lines":[{"scene":1,"at":0.2,"text":"Sound familiar?","emotion":"sympathetic","story":true}]},
+"scenes":[
+{"dur":5,"bg":"peach","blocks":[{"kind":"text","t":0,"at":[50,11],"text":"Every. Single. *Week.*","style":"headline","size":80},
+ {"kind":"chat","t":0.1,"at":[50,52],"contact":"Sarah (Tuesdays)","story":true,"gap":0.9,"messages":[
+  {"from":"them","text":"Hiya, any chance we can move Tuesday to Thursday?","time":"21:47"},
+  {"from":"me","text":"Let me check my diary","time":"21:52"},
+  {"from":"them","text":"Actually could you do Friday instead?","time":"21:58"},
+  {"from":"them","text":"And how much do I owe you again? x","time":"22:03"}]}]},
+{"dur":4.5,"bg":"cream","blocks":[{"kind":"notes","t":0.1,"at":[50,45],"title":"Sunday admin","items":[{"text":"Text everyone their times","done":true},{"text":"Move Sarah to Friday","done":true},{"text":"Work out who owes what","done":true},{"text":"Find receipts for tax","done":true}]}]},
+{"dur":4,"bg":"teal","blocks":[{"kind":"call","t":0.1,"at":[50,48],"caller":"Mrs Penrose","ring":2,"voicemail":"Can you come an hour earlier tomorrow?","story":true}]},
+{"dur":3,"bg":"cream","blocks":[{"kind":"cta","t":0,"button":"Download Gwithva free","sub":"Free on the App Store and Google Play"}]}]}

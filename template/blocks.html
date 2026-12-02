@@ -46,6 +46,44 @@ html,body{width:1080px;height:1920px;overflow:hidden;background:var(--cream)}
 #caps span b{color:var(--peach);font-weight:1000}
 #grain{position:absolute;inset:0;z-index:9500;pointer-events:none;opacity:.05;mix-blend-mode:multiply}
 #wipe{position:absolute;inset:0;z-index:9400;display:none}
+/* chat, notes and call blocks (native-looking formats, 2 Dec 2026). Generic look: no third-party logos or names. */
+.chat{position:absolute;border-radius:70px;background:#10252c;padding:22px;box-shadow:0 40px 90px rgba(0,40,52,.35)}
+.chat .in{position:relative;width:100%;height:100%;border-radius:50px;overflow:hidden;background:#ece5dc}
+.chat .hd{position:absolute;left:0;right:0;top:0;height:200px;background:#1f5c4f;color:#fff;display:flex;align-items:flex-end;padding:0 34px 26px;gap:22px;z-index:2}
+.chat .av{width:96px;height:96px;border-radius:50%;background:#EDA57F;color:#004355;font-weight:1000;font-size:40px;display:flex;align-items:center;justify-content:center;flex:0 0 96px}
+.chat .nm{font-weight:900;font-size:42px;line-height:1.1}.chat .st{font-weight:700;font-size:28px;opacity:.85}
+.chat .bk{font-size:56px;font-weight:300;margin-right:-6px;padding-bottom:16px}
+.chat .feed{position:absolute;left:0;right:0;top:200px;bottom:120px;overflow:hidden}
+.chat .fi{position:absolute;left:0;right:0;bottom:0;padding:0 28px}
+.chat .m{max-width:80%;margin:16px 0;padding:18px 26px 14px;border-radius:30px;font-weight:700;font-size:38px;line-height:1.25;color:#1b2a2e;box-shadow:0 2px 0 rgba(0,0,0,.08);clear:both;position:relative}
+.chat .m.them{background:#fff;float:left;border-top-left-radius:8px}
+.chat .m.me{background:#d6f2c8;float:right;border-top-right-radius:8px}
+.chat .m .tm{display:block;text-align:right;font-size:22px;font-weight:700;color:#7d8f93;margin-top:6px}
+.chat .m.me .tm::after{content:' \2713\2713';color:#3c9bd6;letter-spacing:-6px}
+.chat .ty{float:left;clear:both;background:#fff;border-radius:30px;padding:22px 28px;margin:16px 0;display:flex;gap:10px}
+.chat .ty i{width:16px;height:16px;border-radius:50%;background:#9aa8ac;display:block}
+.chat .ft{position:absolute;left:0;right:0;bottom:0;height:120px;background:#f6f2ee;display:flex;align-items:center;padding:0 26px;gap:18px}
+.chat .ft .bx{flex:1;height:76px;border-radius:38px;background:#fff;color:#9aa8ac;font-weight:700;font-size:32px;display:flex;align-items:center;padding:0 30px}
+.chat .ft .mic{width:76px;height:76px;border-radius:50%;background:#1f5c4f}
+.notes{position:absolute;border-radius:40px;background:#fffdf6;box-shadow:0 30px 70px rgba(0,40,52,.25);padding:40px 56px 56px;text-align:left}
+.notes .top{font-weight:800;font-size:34px;color:#d99a1e;margin-bottom:22px}
+.notes .tt{font-weight:1000;font-size:68px;color:#1b2a2e;margin-bottom:6px}
+.notes .dt{font-weight:700;font-size:26px;color:#9aa8ac;margin-bottom:22px}
+.notes .ln{position:relative;font-weight:800;font-size:52px;line-height:1.25;color:#1b2a2e;margin:16px 0;padding-left:42px}
+.notes .ln::before{content:'';position:absolute;left:4px;top:28px;width:14px;height:14px;border-radius:50%;background:#1b2a2e}
+.notes .ln s{position:absolute;left:30px;top:50%;height:7px;background:#CB6A42;border-radius:4px;width:0}
+.call{position:absolute;border-radius:70px;background:#10252c;padding:22px;box-shadow:0 40px 90px rgba(0,40,52,.35)}
+.call .in{position:relative;width:100%;height:100%;border-radius:50px;overflow:hidden;background:linear-gradient(#1d3f49,#0b2630);color:#fff;text-align:center}
+.call .lb{margin-top:140px;font-weight:700;font-size:34px;opacity:.8}
+.call .cn{font-weight:900;font-size:76px;margin-top:14px}
+.call .av{width:220px;height:220px;border-radius:50%;background:#EDA57F;color:#004355;font-weight:1000;font-size:88px;display:flex;align-items:center;justify-content:center;margin:60px auto 0;position:relative}
+.call .rg{position:absolute;inset:-10px;border-radius:50%;border:6px solid rgba(237,165,127,.7)}
+.call .bt{position:absolute;bottom:170px;width:150px;height:150px;border-radius:50%;display:flex;align-items:center;justify-content:center}
+.call .bt.no{left:140px;background:#e0503c}.call .bt.ok{right:140px;background:#34b36b}
+.call .bl{position:absolute;bottom:110px;width:150px;font-weight:700;font-size:28px;opacity:.85}
+.call .miss{position:absolute;left:50px;right:50px;top:700px;background:rgba(255,255,255,.96);color:#1b2a2e;border-radius:34px;padding:30px 34px;text-align:left;opacity:0}
+.call .miss b{display:block;font-weight:1000;font-size:34px;color:#e0503c}
+.call .miss span{display:block;font-weight:800;font-size:36px;line-height:1.25;margin-top:8px}
 </style></head>
 <body><div id="stage"></div><div id="caps"></div><div id="wipe"></div><canvas id="grain" width="540" height="960"></canvas>
 <script>
@@ -283,6 +321,35 @@ B.notifs={build(L,b){const e=el('div','blk',L);place(e,b,820);e.style.height='10
   for(let i=o.items.length-1;i>=0;i--){const it=o.items[i],p=shown[i];it.style.opacity=p>0?1:0;const h=it.offsetHeight+22;it.style.transform=`translateY(${yAcc}px) scale(${lerp(.85,1,eb(p))})`;if(p>0)yAcc+=h*eo(p);}
   return {o:1,s:1,x:0,y:-yAcc/2,r:0,centre:false};}};
 SVGElement.prototype.__len=function(){try{const l=this.getTotalLength();return isFinite(l)&&l>0?l:2000}catch(e){return 2000}};
+// --- native-looking formats (2 Dec 2026): a messaging thread, a notes list and an incoming call. Generic look only.
+const initials=n=>String(n||'?').replace(/[^A-Za-z\s]/g,'').trim().split(/\s+/).map(w=>w[0]||'').join('').slice(0,2).toUpperCase();
+B.chat={build(L,b){const w=(b.w||70)/100*W,h=w*1.62;const e=el('div','chat',L);place(e,b,w);e.style.height=h+'px';const ins=el('div','in',e);
+  const hd=el('div','hd',ins,`<span class="bk">&#8249;</span><div class="av">${esc(initials(b.contact))}</div><div><div class="nm">${esc(b.contact||'Client')}</div><div class="st">online</div></div>`);
+  const feed=el('div','feed',ins);const fi=el('div','fi',feed);
+  const msgs=(b.messages||[]).map(m=>{const ty=m.from==='me'?null:el('div','ty',fi,'<i></i><i></i><i></i>');if(ty)ty.style.display='none';
+    const d=el('div','m '+(m.from==='me'?'me':'them'),fi,`${esc(m.text)}<span class="tm">${esc(m.time||'')}</span>`);d.style.display='none';return {d,ty,m};});
+  el('div','ft',ins,'<div class="bx">Message</div><div class="mic"></div>');return {e,msgs,st:hd.querySelector('.st')};},
+ cues(b,t0){const g=b.gap||1.1;(b.messages||[]).forEach((m,i)=>cue(t0+.35+i*g,m.from==='me'?'send':'notif',{kind:'msg',i}));},
+ update(o,b,lt){const g=b.gap||1.1;let typing=false;o.msgs.forEach((x,i)=>{const at=.35+i*g;const show=lt>=at;x.d.style.display=show?'block':'none';
+   if(x.ty){const tOn=lt>=at-.6&&lt<at;x.ty.style.display=tOn?'flex':'none';if(tOn){typing=true;[...x.ty.children].forEach((d,k)=>d.style.opacity=.35+.65*Math.abs(Math.sin(lt*6-k*.7)));}}
+   if(show){const p=eo(seg(lt,at,at+.3));x.d.style.transform=`translateY(${(1-p)*30}px) scale(${lerp(.92,1,p)})`;x.d.style.opacity=p;}});
+  o.st.textContent=typing?'typing...':'online';return animIn(b.in||'rise',seg(lt,0,.4));}};
+B.notes={build(L,b){const e=el('div','notes',L);place(e,b,(b.w||78)/100*W);el('div','top',e,'&#8249; Notes');el('div','tt',e,esc(b.title||'To do'));el('div','dt',e,esc(b.date||'Today'));
+  const rows=(b.items||[]).map(it=>{const t=typeof it==='string'?{text:it}:it;const r=el('div','ln',e,`${accent(t.text,C.terra)}<s></s>`);r.style.opacity=0;return {r,s:r.querySelector('s'),t};});return {e,rows};},
+ cues(b,t0){const g=b.gap||.55,n=(b.items||[]).length;(b.items||[]).forEach((x,i)=>cue(t0+.3+i*g,'key'));let k=0;(b.items||[]).forEach((x,i)=>{if(x&&x.done){cue(t0+.5+n*g+k*(b.strike_gap||.45),'swish');k++;}});},
+ update(o,b,lt){const g=b.gap||.55,n=o.rows.length;let k=0;o.rows.forEach((x,i)=>{const p=seg(lt,.3+i*g,.3+i*g+.25);x.r.style.opacity=p;x.r.style.transform=`translateX(${(1-eo(p))*-40}px)`;
+   if(x.t.done){const st=.5+n*g+k*(b.strike_gap||.45);const q=eo(seg(lt,st,st+.3));x.s.style.width=`calc(${q*100}% - 30px)`;x.r.style.color=q>.5?'#9aa8ac':'';k++;}});return animIn(b.in||'rise',seg(lt,0,.4));}};
+B.call={build(L,b){const w=(b.w||70)/100*W,h=w*1.75;const e=el('div','call',L);place(e,b,w);e.style.height=h+'px';const ins=el('div','in',e);
+  el('div','lb',ins,esc(b.label||'mobile'));el('div','cn',ins,esc(b.caller||'Client'));const av=el('div','av',ins,`${esc(initials(b.caller))}<div class="rg"></div>`);
+  const ph='<svg viewBox="0 0 40 40" width="70" height="70"><path fill="#fff" d="M11 6c2 0 3 4 4 6s-2 3-2 4c1 3 5 7 8 8 1 0 2-3 4-2s6 2 6 4-3 6-6 6C14 32 8 20 8 11c0-2 1-5 3-5z"/></svg>';
+  const no=el('div','bt no',ins,`<div style="transform:rotate(135deg)">${ph}</div>`),ok=el('div','bt ok',ins,ph);
+  el('div','bl',ins,'Decline','left:140px');el('div','bl',ins,'Accept','right:140px');
+  const miss=el('div','miss',ins,`<b>${esc(b.outcome==='declined'?'Call declined':'Missed call')}</b><span>${esc(b.voicemail||'')}</span>`);if(!b.voicemail)miss.querySelector('span').remove();
+  return {e,rg:av.querySelector('.rg'),ok,no,miss};},
+ cues(b,t0){const r=b.ring||2.2;for(let t=0;t<r;t+=.9)cue(t0+t,'blip',{i:Math.round(t*3)});cue(t0+r,'tap');cue(t0+r+.3,'notif',{kind:'call',i:0});},
+ update(o,b,lt){const r=b.ring||2.2;const ringing=lt<r;const k=(lt*1.3)%1;o.rg.style.transform=`scale(${ringing?1+k*.5:1})`;o.rg.style.opacity=ringing?1-k:0;
+  o.ok.style.transform=`scale(${ringing?1+Math.max(0,Math.sin(lt*9))*.08:.9})`;o.ok.style.opacity=ringing?1:.35;o.no.style.opacity=ringing?1:.35;
+  const p=eo(seg(lt,r+.2,r+.55));o.miss.style.opacity=p;o.miss.style.transform=`translateY(${(1-p)*40}px)`;return animIn(b.in||'rise',seg(lt,0,.4));}};
 B.checklist={build(L,b){const e=el('div','blk',L);place(e,b,860);const rows=(b.items||[]).map(t=>{const r=el('div','ck',e,`<div class="bx"><svg viewBox="0 0 80 80" style="position:absolute;inset:-6px;overflow:visible"><path d="M16 42 l16 16 34-38" fill="none" stroke="#2a8c6a" stroke-width="12" stroke-linecap="round" stroke-linejoin="round"/></svg></div><div>${accent(t,C.terra)}</div>`);const p=r.querySelector('path');const len=p.__len();p.style.strokeDasharray=len;return {r,p,len};});return {e,rows};},
  cues(b,t0){(b.items||[]).forEach((x,i)=>{cue(t0+.3+i*(b.gap||.6),'tap');cue(t0+.45+i*(b.gap||.6),'success');});},
  update(o,b,lt){const g=b.gap||.6;o.rows.forEach((x,i)=>{const p=seg(lt,i*g,i*g+.3);x.r.style.opacity=p;x.r.style.transform=`translateX(${(1-eo(p))*-60}px)`;x.p.style.strokeDashoffset=x.len*(1-eo(seg(lt,i*g+.3,i*g+.55)));});return {o:1,s:1,x:0,y:0,r:0};}};

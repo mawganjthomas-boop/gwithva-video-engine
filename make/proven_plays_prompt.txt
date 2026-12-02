@@ -15,6 +15,8 @@ B - strong public traction: public numbers you can see, such as views, likes or 
 C - weak signal: some traction but no clear numbers.
 Only return plays graded A or B unless you found fewer than 3; then you may add C. Never invent a number. If a number is not on a page you found, write Not available.
 
+5. NATIVE AD FORMATS (at least 2 searches): formats that make an ad look like ordinary phone content rather than an ad, such as a text-message thread, a notes-app list, a missed call or voicemail, a social-post screenshot, a notification, a news flash or a quiz. Look in ad creative breakdowns, the Meta Ad Library and the TikTok Creative Center for brands running one of these formats for 60 days or more. When the evidence is about the FORMAT itself (not one brand's message), start "play" with OUR FORMAT: and describe the format, so Gwithva can build its own version and test it. Gwithva's engine can already draw a text thread, a notes list and a missed call; it never shows a real app's name or logo. Skip formats that would mean faking a real post from a real platform or person, a fake system notification in a paid ad, or a fake testimonial.
+
 SKIP
 - Anything already in EXISTING PLAYS below (same brand and same idea).
 - Plays that need a claim Gwithva cannot make (check the FACT SHEET): no user numbers, no reviews, no prices or fees, no instant anything, no reminders, no fake urgency.
@@ -23,6 +25,8 @@ SKIP
 FOR EACH PLAY write the Gwithva adaptation: one or two sentences saying exactly what Gwithva should make from it (format, hook, which app screen to show), using only Fact Sheet claims.
 
 OUTPUT
+At least one of your 3 to 6 plays should be a native ad format (OUR FORMAT:) if you found one with grade A or B evidence. Never add a format that is already in EXISTING PLAYS.
+
 Return ONLY valid JSON, no markdown, in exactly this shape:
 {"plays":[{"play":"short name of the idea, max 80 characters","brand":"who ran it","category":"UK cleaning platform or Cleaner business tool or Trades platform or Gig marketplace or Cleaning creator or Cleaning brand or Other","platform":"TikTok or Instagram or Facebook or YouTube or Meta ad or TikTok ad or Case study or Website","format":"Short video or Carousel or Single image or Meme or Demo / walkthrough or Talking head or Text post","paid_or_organic":"Paid or Organic or Case study","side":"Cleaner or Both or Customer","best_for":"Video or Photo post or Carousel or Meme","hook":"the opening line or first 2 seconds as observed","message":"the pain point and the promise","execution":"pacing, visuals, demo, proof, call to action","metrics":"real numbers and where they came from, or Not available","why_it_worked":"reasoning; label inference as inference","adaptation":"what Gwithva should make","grade":"A - verified result or B - strong public traction or C - weak signal","score":1 to 10 for relevance to independent UK cleaners, hook strength, evidence and ease to reproduce,"source":"site or account name","url":"the page that shows the evidence"}]}
 Never use the double-quote character inside any text value.

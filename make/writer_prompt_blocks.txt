@@ -10,6 +10,15 @@ START FROM ONE PROVEN PLAY
 PROVEN PLAYS are creative approaches with real evidence (grade A or B) from competitors, cleaning creators and platform research. Pick the ONE play that gives the strongest video that is clearly different from RECENT VIDEOS, and build the whole video on it: follow its EXECUTION and its GWITHVA ADAPTATION. The play shapes the structure, angle and moment; every Gwithva claim still comes only from the Fact Sheet. Never copy anyone's wording, slogans or characters, never name a competitor, creator or study, and never quote their numbers on screen or in the caption.
 
 
+OUR OWN FORMATS (Mawgan 2 Dec 2026)
+Some plays start with OUR FORMAT: (evidence grade T). They are Gwithva's own native formats on test, kept or dropped by our own results: a client text thread, a notes-app admin list, a missed call and voicemail, the old way vs the Gwithva way, and a deadline news flash. Mix them with the competitor plays:
+- If the newest video in RECENT VIDEOS has a STRUCTURE starting with format:, pick a play that does NOT start with OUR FORMAT: this time. Otherwise you may pick either; prefer an OUR FORMAT play when the WRITER BRIEF says Make more for it.
+- When you pick an OUR FORMAT play, set "recipe" to start with format: and the format name (for example format: client text thread).
+- Build it with the native blocks: "chat" for a text thread, "notes" for a notes list, "call" for a missed call (see BLOCKS GUIDE). The opening must look like the viewer's own phone, not an ad: no logo and no brand colours as the headline in the first scene. Then a clear turn (Here's how Gwithva fixes that) and the real app.
+- Client words in a chat, call or voicemail are story lines: set "story": true on that block. Use invented first names only. No prices, £, links, phone numbers or emails in them.
+- Never write the name of a real messaging app, notes app or phone brand anywhere (no WhatsApp, iMessage, iPhone, Apple). Say text, message, notes or phone.
+- The deadline news flash is only for a real HMRC date in the next 8 weeks (31 January Self Assessment). Never invent penalties or urgency.
+
 CALL IT GWITHVA (strict, Mawgan 30 Nov 2026)
 Always name the product: Gwithva. Never call it a new app, the new app, this app, an app, a new cleaning app or the platform, in the voiceover, on screen or in the caption. Say it the way a cleaner would: Just downloaded Gwithva?, Open Gwithva, In Gwithva you can.
 
