@@ -456,7 +456,7 @@ async function init(spec,voice){const stage=document.getElementById('stage');sta
  TOTAL=+(t+.05).toFixed(2);
  await document.fonts.ready;for(const x of SC){x.L.style.display='block';for(const bl of x.blocks){if(B[bl.kind].prep)await B[bl.kind].prep(bl.o,bl.b);}x.L.style.display='none';}
  // cues
- SC.forEach((x,i)=>{if(i>0)cue(x.start,x.tr==='cut'?'flick':x.tr==='zoom'?'boom':'whoosh');x.blocks.forEach(bl=>{if(B[bl.kind].cues&&!bl.b.silent)B[bl.kind].cues(bl.b,x.start+(bl.b.t||0),bl.o);});});
+ SC.forEach((x,i)=>{const hit=(scenes[i]||{}).hit;if(i>0)cue(x.start,hit||(x.tr==='cut'?'flick':x.tr==='zoom'?'boom':'whoosh'));else if(hit)cue(x.start,hit);x.blocks.forEach(bl=>{if(B[bl.kind].cues&&!bl.b.silent)B[bl.kind].cues(bl.b,x.start+(bl.b.t||0),bl.o);});});
  CUES.sort((a,b)=>a.t-b.t);
  // safe-zone check for text and end card (platform buttons cover the right edge and the bottom)
  SC.forEach((x,i)=>{x.L.style.display='block';x.blocks.forEach(bl=>{if(!['text','cta','bubble','checklist','counter'].includes(bl.kind)||bl.b.unsafe)return;applyBlock(bl,(bl.b.t||0)+3,x,{wait:[]});let r=bl.o.e.getBoundingClientRect();

@@ -83,6 +83,7 @@ def fetch_media(spec, work):
                 else: local = str((HERE / src).resolve())
             except Exception as e:
                 probs.append(f'scene {i + 1}: could not download {src[:80]} ({e})'); continue
+            b['_local'] = local; b['_scene'] = i
             if ext in ('mp4', 'mov', 'm4v', 'webm') or b.get('clip'):
                 d = local + '_frames'; os.makedirs(d, exist_ok=True)
                 ss = float((b.get('clip') or {}).get('start') or 0); du = float(s.get('dur') or 3) + 1
@@ -295,7 +296,7 @@ def build_voice(spec, work, probs):
     return {'lines': out}, (audio, real)
 
 
-def mix_voice(base_wav, voice, audio, out_wav, total, track=None):
+def mix_voice(base_wav, voice, audio, out_wav, total, track=None, clips=None):
     """base_wav: sound effects (and the engine's own music when no library track). track: library music, ducked under the voice."""
     w = wave.open(base_wav); n = w.getnframes(); m = np.frombuffer(w.readframes(n), dtype='<i2').astype(np.float32).reshape(-1, 2) / 32768; w.close()
     v = np.zeros(len(m), np.float32)
@@ -307,6 +308,9 @@ def mix_voice(base_wav, voice, audio, out_wav, total, track=None):
         env = np.convolve(np.abs(v), np.ones(int(.12 * SR)) / int(.12 * SR), 'same')
         duck = 1 - .55 * np.clip(env / (env.max() * .25 + 1e-6), 0, 1)
         v = v / np.abs(v).max() * .9
+    for start, x in clips or []:  # a clip's own sound (e.g. the hook clip), played as it is
+        i = int(start * SR); j = min(len(m), i + len(x))
+        if j > i: m[i:j] += x[:j - i] * 2.2  # the sfx bed is mixed at .45 below, so this lands near full level
     if track is not None:
         mus = np.zeros_like(m); k = min(len(track), len(m)); mus[:k] = track[:k]
         mix = m * .45 + mus * .42 * duck[:, None] + v[:, None]
@@ -350,8 +354,22 @@ def finish_audio(meta, spec, voice, vaudio, out, name):
     sp = json.loads(json.dumps(spec))
     if t: sp.setdefault('music', {})['sfx_only'] = True
     info = render_audio(meta, sp, f'{out}/{name}_music.wav')
-    track = music_lib.lay(t, meta['total']) if t else None
-    mix_voice(f'{out}/{name}_music.wav', voice, vaudio, f'{out}/{name}_audio.wav', meta['total'], track)
+    # music.start_at: the music only comes in at that second (for example on the hard cut after a hook clip)
+    st = float(mu.get('start_at') or 0)
+    track = music_lib.lay(t, max(1, meta['total'] - st)) if t else None
+    if track is not None and st > 0: track = np.concatenate([np.zeros((int(st * SR), 2), np.float32), track])
+    clips = []
+    for s in spec.get('scenes') or []:
+        for b in s.get('blocks') or []:
+            if b.get('kind') == 'image' and b.get('audio') and b.get('_local'):
+                try:
+                    tl = meta['timeline'][b['_scene']]; ss = float((b.get('clip') or {}).get('start') or 0)
+                    raw = subprocess.run(['ffmpeg', '-loglevel', 'error', '-ss', str(ss), '-t', str(tl['dur']), '-i', b['_local'], '-vn', '-ac', '2',
+                                          '-ar', str(SR), '-f', 's16le', '-'], capture_output=True, check=True).stdout
+                    x = np.frombuffer(raw, dtype='<i2').astype(np.float32).reshape(-1, 2) / 32768
+                    if len(x): clips.append((tl['start'] + float(b.get('t') or 0), x / max(1e-6, np.abs(x).max()) * .8))
+                except Exception as e: print('clip audio skipped:', e)
+    mix_voice(f'{out}/{name}_music.wav', voice, vaudio, f'{out}/{name}_audio.wav', meta['total'], track, clips)
     subprocess.run(['ffmpeg', '-y', '-loglevel', 'error', '-i', f'{out}/{name}_silent.mp4', '-i', f'{out}/{name}_audio.wav', '-map', '0:v', '-map', '1:a',
                     '-c:v', 'copy', '-c:a', 'aac', '-b:a', '192k', '-af', 'loudnorm=I=-14:TP=-1.5:LRA=11', '-ar', '48000', '-shortest',
                     '-movflags', '+faststart', f'{out}/{name}.mp4'], check=True)

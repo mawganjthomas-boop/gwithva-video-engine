@@ -236,6 +236,8 @@ def render_audio(meta, spec, out_path):
             else: mx.add(np.concatenate([sine(1318, .09, .002, .05, 4), sine(1760, .25, .002, .12, 4)]), t, .15, p)
         elif ty == 'thump': mx.add(thud(75, .35), t, .33)
         elif ty == 'suck': mx.add(whoosh(r, .55, 200, 3000, rev=True), t - .1, .38)
+        elif ty == 'crash':  # hard cut hit: deep impact, noisy crack and a short tail
+            mx.add(thud(55, 1.0), t, .75); mx.add(filt(noise(r, .5), 3500) * env(int(.5 * SR), .001, .12, 4), t, .5); mx.add(whoosh(r, .9, 1500, 9000), t + .02, .12)
         elif ty == 'boom': mx.add(thud(60, 1.2), t, .5); mx.add(whoosh(r, 1.2, 2000, 9000), t, .05)
         elif ty == 'sparkle': mx.add(bell(1046, 2.0), t, .09, -.2)
         elif ty == 'bell2': mx.add(bell(1568, 2.0), t, .06, .2)
