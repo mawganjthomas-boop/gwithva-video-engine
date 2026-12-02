@@ -1,0 +1,20 @@
+{"engine":"blocks","seed":731905,"music":{"mood":"bounce"},
+"voice":{"lines":[
+ {"scene":2,"at":0.2,"text":"Or... you could stop running for every client text.","emotion":"playful"},
+ {"scene":3,"at":0.1,"text":"Share your booking link, and clients pick a free slot themselves.","emotion":"warm"},
+ {"scene":4,"at":0.1,"text":"Every booking lands in one place.","emotion":"confident"},
+ {"scene":5,"at":0.2,"text":"Download Gwithva free. Search Gwithva in your app store.","emotion":"upbeat"}]},
+"scenes":[
+{"dur":3,"bg":"night","transition":"cut","blocks":[
+ {"kind":"image","t":0,"at":[50,50],"src":"https://viralhooks.org/hooks/slip-run.mp4","frame":"full","clip":{"start":0}},
+ {"kind":"text","t":0,"at":[50,16],"text":"Me rushing to reply to a client at 10pm","style":"body","plate":true}]},
+{"dur":3.2,"bg":"table","transition":"zoom","camera":{"zoom":[1.12,1]},"blocks":[
+ {"kind":"app","t":0,"at":[50,54],"w":56,"screen":"share","lay":"table"},
+ {"kind":"text","t":0.3,"at":[50,13],"text":"Your whole business.\n*One app.*","style":"headline","plate":true}]},
+{"dur":3.4,"bg":"cream","blocks":[
+ {"kind":"app","t":0,"at":[50,48],"w":64,"screen":"share"},
+ {"kind":"text","t":0.2,"at":[50,9],"text":"Clients book your *free slots*","style":"body"}]},
+{"dur":3.2,"bg":"peach","blocks":[
+ {"kind":"app","t":0,"at":[50,48],"w":64,"screen":"bookings"},
+ {"kind":"text","t":0.2,"at":[50,9],"text":"Every booking in *one place*","style":"body"}]},
+{"dur":3,"bg":"cream","blocks":[{"kind":"cta","t":0,"button":"Download Gwithva free","sub":"Free on the App Store and Google Play"}]}]}
