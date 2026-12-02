@@ -1,0 +1,44 @@
+{
+  "ok": true,
+  "engine": "blocks",
+  "problems": [],
+  "notes": [],
+  "total": 16.86,
+  "timeline": [
+    {
+      "type": "hook",
+      "start": 0,
+      "dur": 2.7
+    },
+    {
+      "type": "scene",
+      "start": 2.7,
+      "dur": 3.4
+    },
+    {
+      "type": "scene",
+      "start": 5.68,
+      "dur": 3.86
+    },
+    {
+      "type": "scene",
+      "start": 9.12,
+      "dur": 3
+    },
+    {
+      "type": "cta",
+      "start": 11.7,
+      "dur": 5.11
+    }
+  ],
+  "music": {
+    "track": "g-funk-bounce",
+    "title": "Bouncy West Coast G-Funk",
+    "credit": "Music: \"Bouncy West Coast G-Funk\" by BudgetPixel AI (https://budgetpixel.com/background-music/bouncy-west-coast-g-funk-4cb139fb), CC BY 4.0"
+  },
+  "music_credit": "Music: \"Bouncy West Coast G-Funk\" by BudgetPixel AI (https://budgetpixel.com/background-music/bouncy-west-coast-g-funk-4cb139fb), CC BY 4.0",
+  "files": [
+    "video.mp4"
+  ],
+  "bytes": 12608238
+}
