@@ -185,9 +185,9 @@ def validate(spec):
 # v2 "blocks" engine: any structure, so the checks are about truth, readability and platform rules,
 # not scene order. Every piece of text (on screen, in speech bubbles and in the voiceover) is checked.
 BLOCK_KINDS = {'text', 'character', 'prop', 'bubble', 'notifs', 'checklist', 'counter', 'logo', 'cta', 'arrow', 'circle',
-               'burst', 'image', 'app', 'chat', 'notes', 'call', 'question'}
+               'burst', 'image', 'app', 'chat', 'notes', 'call', 'question', 'wipe', 'peel'}
 CAST = {'kerra', 'jago', 'amira', 'dev', 'tamsin', 'ollie', 'grace'}
-BLOCK_LIMITS = {'text': 90, 'bubble': 70, 'checklist.item': 28, 'voice.line': 160, 'cta.button': 30, 'cta.sub': 44, 'chat.message': 70, 'chat.contact': 18, 'notes.item': 34, 'notes.title': 24, 'call.caller': 18, 'call.voicemail': 60, 'notes.body': 420, 'question.text': 90}
+BLOCK_LIMITS = {'text': 90, 'bubble': 70, 'checklist.item': 28, 'voice.line': 160, 'cta.button': 30, 'cta.sub': 44, 'chat.message': 70, 'chat.contact': 18, 'notes.item': 34, 'notes.title': 24, 'call.caller': 18, 'call.voicemail': 60, 'notes.body': 420, 'question.text': 90, 'peel.text': 60, 'wipe.text': 30}
 
 
 def _block_texts(b):
@@ -198,6 +198,7 @@ def _block_texts(b):
     if k == 'notifs': return [n.get('body') for n in b.get('items') or []]
     if k == 'cta': return [b.get('button'), b.get('sub')]
     if k == 'chat': return [m.get('text') for m in b.get('messages') or []]
+    if k in ('peel', 'wipe'): return [b.get('text')]
     if k == 'question': return [b.get('header'), b.get('text')]
     if k == 'notes': return [b.get('title'), b.get('body')] + [(i.get('text') if isinstance(i, dict) else i) for i in b.get('items') or []]
     if k == 'call': return [b.get('caller'), b.get('voicemail')]
@@ -288,6 +289,7 @@ def validate_blocks(spec):
                     x = it.get('text') if isinstance(it, dict) else it
                     if len(str(x or '')) > BLOCK_LIMITS['notes.item']: errs.append(f'{w}: notes item "{str(x)[:30]}..." over {BLOCK_LIMITS["notes.item"]} characters')
             if k == 'question' and len(str(b.get('text') or '')) > BLOCK_LIMITS['question.text']: errs.append(f'{w}: question over {BLOCK_LIMITS["question.text"]} characters')
+            if k in ('peel', 'wipe') and len(str(b.get('text') or '')) > BLOCK_LIMITS[k + '.text']: errs.append(f'{w}: {k} text over {BLOCK_LIMITS[k + ".text"]} characters')
             if k == 'call':
                 if len(str(b.get('caller') or '')) > BLOCK_LIMITS['call.caller']: errs.append(f'{w}: caller name over {BLOCK_LIMITS["call.caller"]} characters')
                 if len(str(b.get('voicemail') or '')) > BLOCK_LIMITS['call.voicemail']: errs.append(f'{w}: voicemail over {BLOCK_LIMITS["call.voicemail"]} characters')

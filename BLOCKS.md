@@ -36,7 +36,7 @@ for a quick contact sheet, `python render.py storyboard.json out` for the full v
 | Field | Values |
 |---|---|
 | `dur` | 0.8 to 8 seconds |
-| `bg` | plain: `cream`, `teal`, `peach`, `terra`, `warm`, `night`, `white` · cartoon rooms: `kitchen`, `living`, `street`, `office`, `night`, `van` |
+| `bg` | plain: `cream`, `teal`, `peach`, `terra`, `warm`, `night`, `white` · cartoon rooms: `kitchen`, `living`, `street`, `office`, `night`, `van` · surfaces seen from above: `table` (wood), `marble` |
 | `transition` | `slide` (default), `cut`, `zoom`, `whip`, `fade` |
 | `camera` | `{"zoom": [from, to], "pan": [[x, y], [x, y]]}` slow push or pan across the scene |
 | `shake` | `true` for a short camera shake on entry |
@@ -52,13 +52,15 @@ for a quick contact sheet, `python render.py storyboard.json out` for the full v
 | `notifs` | `items` `[{"kind": "msg/call/bell/cal/note/email", "title", "body"}]`, `gap`, `w` | stacks phone notifications |
 | `checklist` | `items` (max 28 characters each), `gap` | ticks each item |
 | `counter` | `from`, `to`, `prefix`, `suffix`, `dur` | big number counting |
-| `app` | `screen` (bookings, diary, messages, share, expenses, overview, invoice, export, jobs, setup, import) + that screen's sample data (same fields as the v1 engine; always fill it in, or the engine uses its own sample), `w` | the real app, animated, in a phone frame |
+| `app` | `lay` (`table`: the phone lies flat on the table in perspective, use with bg `table` or `marble`), `lay_turn` (degrees, default -7), `screen` (bookings, diary, messages, share, expenses, overview, invoice, export, jobs, setup, import) + that screen's sample data (same fields as the v1 engine; always fill it in, or the engine uses its own sample), `w` | the real app, animated, in a phone frame |
 | `image` | `src` (`screen:bookings`, or a photo/clip URL from the Photo library), `frame` `phone`/`card`/`circle`/`full`, `zoom` `{"at", "dur", "from": [x, y, scale], "to": [x, y, scale]}` (x and y are 0 to 1, not percent), `clip` `{"start": 2}` | zoom into the part that matters |
 | `logo` | `size`, `color` | draws the house-and-arrow mark and the wordmark. Never in the same scene as `cta` (the end card already has the logo; the engine drops it). Use at most once per video, outside the end card |
 | `chat` | `contact` (max 18, a made-up first name, e.g. `Sarah (Tuesdays)`), `messages` `[{"from": "them"/"me", "text" (max 70), "time": "21:47"}]` (2 to 7), `gap` (seconds between messages, default 1.1), `w`, `story` | a phone showing a messaging thread: messages arrive one by one with a typing indicator. Generic look, never named after a real app. Set `"story": true` for client talk |
 | `notes` | `title` (max 24), `date`, `items` `["text"]` or `[{"text" (max 34), "done": true}]` (2 to 7), `gap`, `strike_gap`, `w` | a phone notes list: items are typed in, then the `done` ones get crossed out one by one. Or give `body` (max 420, paragraphs split by a blank line, `cps` typing speed) for a letter, e.g. a break-up note to the paper diary |
 | `call` | `caller` (max 18), `label` (default mobile), `ring` (seconds, default 2.2), `outcome` `missed`/`declined`, `voicemail` (max 60), `w`, `story` | an incoming call that rings, then shows Missed call with the voicemail line |
 | `question` | `header` (e.g. Cleaners keep asking), `text` (max 90), `w` | a question-sticker card (Instagram-story reply style, generic look). Only questions cleaners really ask (from comments, groups or the Social inbox), reworded |
+| `wipe` | `w`, `h` (% of frame), `dur` (seconds to wipe clean, default 2.4), `passes` (rows, default 5), `grime` (colour), `text` (max 30, written in the grime), `seed` | a layer of grime a cloth wipes away row by row, revealing whatever sits underneath (put a text or app block at the same place). Satisfying-clean opener |
+| `peel` | `text` (max 60), `peel_at` (second it peels off, default 1.6), `w` | a yellow sticky note covering something, which then peels away to reveal it |
 | `cta` | `button`, `sub`, `y` | the end card; must be in the last scene |
 | `arrow` | `from`, `to`, `color` | hand-drawn arrow |
 | `circle` | `at`, `w`, `h` | hand-drawn ring to highlight something |
@@ -83,3 +85,10 @@ App screens `setup` (first-time set-up: working hours, then your price; fields `
 `chat`, `notes` (list or letter), `call` and `question` let a video open like something a cleaner sees on their own phone, not like an ad
 (the WhatsApp-text, iPhone-note and phone-call formats). The look is generic: never write a real app or phone brand
 in them. Keep the Gwithva brand for the reveal and the end card. See `examples/blocks/native_formats.json`.
+
+## Pattern interrupt and reveal (2 Dec 2026)
+
+Open on something that does not look like an ad (a satisfying clean with `wipe`, a sticky note with `peel`, a cleaning clip
+from the Photo library), then cut (transition `zoom` or `whip`) to the real-world moment: the phone lying on the table
+(`bg: table`, `app` with `lay: table`) and one line such as Your whole business. One app. See `examples/blocks/pattern_interrupt.json`.
+Never use footage, characters or music from someone else's video or game.

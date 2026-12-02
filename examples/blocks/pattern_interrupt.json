@@ -1,0 +1,8 @@
+{"engine":"blocks","seed":616161,"music":{"mood":"bright"},
+"scenes":[
+{"dur":3.6,"bg":"marble","blocks":[{"kind":"text","t":0,"at":[50,14],"text":"Most satisfying clean of the week","style":"body","plate":true},
+ {"kind":"text","t":0,"at":[50,52],"text":"Your whole week.\n*Sorted.*","style":"headline"},
+ {"kind":"wipe","t":0.1,"at":[50,52],"w":90,"h":34,"dur":2.6,"passes":5}]},
+{"dur":2.6,"bg":"cream","transition":"zoom","blocks":[{"kind":"text","t":0.1,"at":[50,62],"text":"What's under here?","style":"body"},{"kind":"peel","t":0,"at":[50,40],"text":"Still running your business from a paper diary?","peel_at":1.6}]},
+{"dur":4,"bg":"table","camera":{"zoom":[1.12,1]},"blocks":[{"kind":"app","t":0,"at":[50,50],"w":58,"screen":"bookings","lay":"table"},{"kind":"text","t":0.6,"at":[50,12],"text":"Your whole business.\n*One app.*","style":"headline","plate":true}]},
+{"dur":3,"bg":"cream","blocks":[{"kind":"cta","t":0,"button":"Download Gwithva free","sub":"Free on the App Store and Google Play"}]}]}
