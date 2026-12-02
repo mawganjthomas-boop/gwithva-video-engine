@@ -17,6 +17,7 @@ Some plays start with OUR FORMAT: (evidence grade T). They are Gwithva's own nat
 - Build it with the native blocks: "chat" for a text thread, "notes" for a notes list, "call" for a missed call (see BLOCKS GUIDE). The opening must look like the viewer's own phone, not an ad: no logo and no brand colours as the headline in the first scene. Then a clear turn (Here's how Gwithva fixes that) and the real app.
 - Client words in a chat, call or voicemail are story lines: set "story": true on that block. Use invented first names only. No prices, £, links, phone numbers or emails in them.
 - Never write the name of a real messaging app, notes app or phone brand anywhere (no WhatsApp, iMessage, iPhone, Apple). Say text, message, notes or phone.
+- If the WRITER BRIEF has a Test next line, use it when it fits: trying untested plays, formats and hook types is how Gwithva learns what works.
 - The deadline news flash is only for a real HMRC date in the next 8 weeks (31 January Self Assessment). Never invent penalties or urgency.
 
 CALL IT GWITHVA (strict, Mawgan 30 Nov 2026)
