@@ -56,8 +56,9 @@ for a quick contact sheet, `python render.py storyboard.json out` for the full v
 | `image` | `src` (`screen:bookings`, or a photo/clip URL from the Photo library), `frame` `phone`/`card`/`circle`/`full`, `zoom` `{"at", "dur", "from": [x, y, scale], "to": [x, y, scale]}` (x and y are 0 to 1, not percent), `clip` `{"start": 2}` | zoom into the part that matters |
 | `logo` | `size`, `color` | draws the house-and-arrow mark and the wordmark. Never in the same scene as `cta` (the end card already has the logo; the engine drops it). Use at most once per video, outside the end card |
 | `chat` | `contact` (max 18, a made-up first name, e.g. `Sarah (Tuesdays)`), `messages` `[{"from": "them"/"me", "text" (max 70), "time": "21:47"}]` (2 to 7), `gap` (seconds between messages, default 1.1), `w`, `story` | a phone showing a messaging thread: messages arrive one by one with a typing indicator. Generic look, never named after a real app. Set `"story": true` for client talk |
-| `notes` | `title` (max 24), `date`, `items` `["text"]` or `[{"text" (max 34), "done": true}]` (2 to 7), `gap`, `strike_gap`, `w` | a phone notes list: items are typed in, then the `done` ones get crossed out one by one |
+| `notes` | `title` (max 24), `date`, `items` `["text"]` or `[{"text" (max 34), "done": true}]` (2 to 7), `gap`, `strike_gap`, `w` | a phone notes list: items are typed in, then the `done` ones get crossed out one by one. Or give `body` (max 420, paragraphs split by a blank line, `cps` typing speed) for a letter, e.g. a break-up note to the paper diary |
 | `call` | `caller` (max 18), `label` (default mobile), `ring` (seconds, default 2.2), `outcome` `missed`/`declined`, `voicemail` (max 60), `w`, `story` | an incoming call that rings, then shows Missed call with the voicemail line |
+| `question` | `header` (e.g. Cleaners keep asking), `text` (max 90), `w` | a question-sticker card (Instagram-story reply style, generic look). Only questions cleaners really ask (from comments, groups or the Social inbox), reworded |
 | `cta` | `button`, `sub`, `y` | the end card; must be in the last scene |
 | `arrow` | `from`, `to`, `color` | hand-drawn arrow |
 | `circle` | `at`, `w`, `h` | hand-drawn ring to highlight something |
@@ -79,6 +80,6 @@ App screens `setup` (first-time set-up: working hours, then your price; fields `
 
 ## Native formats (2 Dec 2026)
 
-`chat`, `notes` and `call` let a video open like something a cleaner sees on their own phone, not like an ad
+`chat`, `notes` (list or letter), `call` and `question` let a video open like something a cleaner sees on their own phone, not like an ad
 (the WhatsApp-text, iPhone-note and phone-call formats). The look is generic: never write a real app or phone brand
 in them. Keep the Gwithva brand for the reveal and the end card. See `examples/blocks/native_formats.json`.
