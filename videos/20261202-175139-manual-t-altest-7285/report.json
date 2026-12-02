@@ -1,0 +1,44 @@
+{
+  "ok": true,
+  "engine": "blocks",
+  "problems": [],
+  "notes": [],
+  "total": 17.1,
+  "timeline": [
+    {
+      "type": "hook",
+      "start": 0,
+      "dur": 3
+    },
+    {
+      "type": "scene",
+      "start": 2.58,
+      "dur": 3.41
+    },
+    {
+      "type": "scene",
+      "start": 5.57,
+      "dur": 4.54
+    },
+    {
+      "type": "scene",
+      "start": 9.69,
+      "dur": 3.2
+    },
+    {
+      "type": "cta",
+      "start": 12.47,
+      "dur": 4.58
+    }
+  ],
+  "music": {
+    "track": "ukulele-bounce",
+    "title": "Cheerful Ukulele Bounce",
+    "credit": "Music: \"Cheerful Ukulele Bounce\" by BudgetPixel AI (https://budgetpixel.com/background-music/cheerful-ukulele-bounce-c7ba13c8), CC BY 4.0"
+  },
+  "music_credit": "Music: \"Cheerful Ukulele Bounce\" by BudgetPixel AI (https://budgetpixel.com/background-music/cheerful-ukulele-bounce-c7ba13c8), CC BY 4.0",
+  "files": [
+    "video.mp4"
+  ],
+  "bytes": 14319446
+}
