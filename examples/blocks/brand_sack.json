@@ -1,0 +1,105 @@
+{
+ "engine": "blocks",
+ "seed": 559310,
+ "music": {
+  "track": "synth-intro",
+  "mood": "bounce",
+  "start_at": 1.55
+ },
+ "scenes": [
+  {
+   "dur": 1.55,
+   "bg": "night",
+   "transition": "cut",
+   "drift": false,
+   "blocks": [
+    {
+     "kind": "image",
+     "t": 0,
+     "at": [
+      50,
+      50
+     ],
+     "src": "https://viralhooks.org/hooks/powder-boom.mp4",
+     "frame": "full",
+     "clip": {
+      "start": 0
+     },
+     "audio": true
+    },
+    {
+     "kind": "text",
+     "t": 0,
+     "at": [
+      50,
+      17
+     ],
+     "text": "Me carrying every client's\nbooking in my head",
+     "style": "insta"
+    }
+   ]
+  },
+  {
+   "dur": 2.9,
+   "bg": "teal",
+   "transition": "cut",
+   "hit": "crash",
+   "flash": true,
+   "drift": false,
+   "blocks": [
+    {
+     "kind": "text",
+     "t": 0,
+     "at": [
+      50,
+      38
+     ],
+     "text": "Gwithva.",
+     "style": "headline",
+     "size": 200,
+     "in": "bam",
+     "color": "cream"
+    },
+    {
+     "kind": "text",
+     "t": 0.35,
+     "at": [
+      50,
+      53
+     ],
+     "text": "Your cleaning business\nin *one app.*",
+     "style": "body",
+     "size": 62,
+     "in": "bam",
+     "color": "cream"
+    },
+    {
+     "kind": "text",
+     "t": 1.0,
+     "at": [
+      50,
+      66
+     ],
+     "text": "Peace of mind.",
+     "style": "label",
+     "fill": "terra",
+     "in": "bam",
+     "size": 56
+    }
+   ]
+  },
+  {
+   "dur": 2.6,
+   "bg": "cream",
+   "transition": "cut",
+   "blocks": [
+    {
+     "kind": "cta",
+     "t": 0,
+     "button": "Download Gwithva free",
+     "sub": "Free on the App Store and Google Play"
+    }
+   ]
+  }
+ ]
+}

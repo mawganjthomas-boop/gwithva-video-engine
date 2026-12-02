@@ -8,6 +8,7 @@
      so keep important things inside the safe zone (x 6-86%, y 14-78%). -->
 <style>
 @font-face{font-family:Play;src:url(assets/Playfair.ttf);font-weight:400 900}
+@font-face{font-family:Ins;src:url(assets/Inter700.woff2);font-weight:700}
 @font-face{font-family:Nun;src:url(assets/Nunito.ttf);font-weight:200 1000}
 :root{--teal:#004355;--app:#0d3b4c;--cream:#F4F1EA;--terra:#CB6A42;--peach:#EDA57F;--ink:#12313b;--muted:#6b8790}
 *{box-sizing:border-box;margin:0;padding:0}
@@ -89,6 +90,10 @@ html,body{width:1080px;height:1920px;overflow:hidden;background:var(--cream)}
 .qbox .qh{background:linear-gradient(90deg,#CB6A42,#EDA57F);color:#fff;font-weight:900;font-size:38px;padding:30px 30px 26px}
 .qbox .qq{font-weight:800;font-size:50px;line-height:1.25;color:#1b2a2e;padding:40px 46px 46px}
 .peel{position:absolute;background:#ffe27a;box-shadow:0 22px 40px rgba(0,0,0,.25);padding:60px 50px;font-family:Nun,sans-serif;font-weight:900;font-size:62px;line-height:1.15;color:#3a2a00;text-align:center;transform-origin:10% 0}
+/* Instagram-style caption (the Reels text tool look): Inter bold, black text on white highlight per line, or white text with a soft shadow */
+.insta{font-family:Ins,Nun,sans-serif;font-weight:700;font-size:52px;line-height:1.42;text-align:center;white-space:pre-line}
+.insta span.hl{background:#fff;color:#000;padding:4px 18px;border-radius:12px;-webkit-box-decoration-break:clone;box-decoration-break:clone}
+.instaplain{font-family:Ins,Nun,sans-serif;font-weight:700;font-size:50px;line-height:1.25;text-align:center;white-space:pre-line;color:#fff;text-shadow:0 2px 6px rgba(0,0,0,.55)}
 </style></head>
 <body><div id="stage"></div><div id="caps"></div><div id="wipe"></div><canvas id="grain" width="540" height="960"></canvas>
 <script>
@@ -260,16 +265,19 @@ function centre(e){e.style.transform=`translate(-50%,-50%)`;}
 
 /* ===================== blocks ===================== */
 const B={};
-B.text={build(L,b){const e=el('div','blk tx '+(b.style||'headline'),L);place(e,b,800);const color=col(b.color||'teal'),acc=col(b.accent||(b.color==='cream'||b.color==='white'?'peach':'terra'));
+B.text={build(L,b){if(b.style==='insta'||b.style==='instaplain'){const e=el('div','blk '+b.style,L);place(e,b,860);if(b.size)e.style.fontSize=b.size+'px';e.innerHTML=b.style==='insta'?`<span class="hl">${esc(String(b.text).replace(/\*/g,''))}</span>`:esc(String(b.text).replace(/\*/g,''));return {e,ws:[],acc:''};}
+ const e=el('div','blk tx '+(b.style||'headline'),L);place(e,b,800);const color=col(b.color||'teal'),acc=col(b.accent||(b.color==='cream'||b.color==='white'?'peach':'terra'));
   e.style.color=color;if(b.style==='label'){e.style.background=col(b.fill||'terra');e.style.color=col(b.color||'white');e.style.width='auto';e.style.whiteSpace='nowrap';}
   if(b.size)e.style.fontSize=b.size+'px';
   const light=c=>!c||/^(cream|white|#f{3}|#f{6}|#f4f1ea)$/i.test(c);if(b.plate||(b.plate!==false&&L.dataset.room&&b.style!=='label')){e.style.background='rgba(244,241,234,.93)';e.style.borderRadius='40px';e.style.padding='26px 34px';if(light(b.color))e.style.color=C.teal;}
   if((b.in||'words')==='words'){e.innerHTML=String(b.text).split('\n').map(line=>{let on=false;return line.split(' ').map(w=>{const st=on||w.startsWith('*');if(w.startsWith('*'))on=true;const clean=w.replace(/\*/g,'');const end=w.endsWith('*')||w.endsWith('*.')||w.endsWith('*,');if(end)on=false;return `<span class="w"><span${st?` style="color:${acc}"`:''}>${esc(clean)}</span></span>`;}).join(' ');}).join('<br>');}
   else if(b.in==='type'){e.dataset.full=b.text;e.innerHTML='';}else e.innerHTML=accent(b.text,acc).replace(/\n/g,'<br>');
   return {e,ws:[...e.querySelectorAll('.w>span')],acc};},
- cues(b,t0){const k=b.in||'words';cue(t0,k==='slam'?'thud':k==='type'?'key':k==='words'?'swish':'pop');if(k==='type'){const n=(b.text||'').length;for(let i=0;i<n;i+=3)cue(t0+i*.035,'key');}},
+ cues(b,t0){const k=b.in||'words';if(k==='bam'||b.style==='insta'||b.style==='instaplain')return;cue(t0,k==='slam'?'thud':k==='type'?'key':k==='words'?'swish':'pop');if(k==='type'){const n=(b.text||'').length;for(let i=0;i<n;i+=3)cue(t0+i*.035,'key');}},
  update(o,b,lt){const k=b.in||'words';if(k==='words'){o.ws.forEach((s,i)=>{const p=eo(seg(lt,i*.07,i*.07+.45));s.style.transform=`translateY(${(1-p)*105}%)`;});return {o:1,s:1,x:0,y:0,r:0};}
   if(k==='type'){const full=o.e.dataset.full;const n=Math.floor(cl(lt/Math.max(.3,full.length*.035))*full.length);o.e.innerHTML=accent(full.slice(0,n),o.acc).replace(/\n/g,'<br>')+(n<full.length?'<span style="opacity:.6">|</span>':'');return {o:1,s:1,x:0,y:0,r:0};}
+  if(k==='bam'){const p=seg(lt,0,.12);return {o:1,s:lerp(1.35,1,eo(p)),x:0,y:0,r:0};}
+  if(b.style==='insta'||b.style==='instaplain')return {o:1,s:1,x:0,y:0,r:0};
   return animIn(k,seg(lt,0,.5));}};
 B.character={build(L,b){const size=(b.size||40)/100*H;const e=el('div','blk',L);e.style.width=(size*400/700)+'px';e.style.height=size+'px';
   const s=charSvg(e,b);s.style.width='100%';s.style.height='100%';const q=n=>s.querySelector(n);
@@ -503,6 +511,7 @@ async function setTime(t){const ctx={wait:[]};
   // camera move: s.camera = {zoom:[from,to], pan:[[x,y],[x,y]]} over the scene
   const cm=x.s.camera||(x.s.drift===false?null:{zoom:[1,1.035]});if(cm){const p=eio(seg(lt,0,x.dur));const z=cm.zoom?lerp(cm.zoom[0],cm.zoom[1],p):1;const pn=cm.pan||[[50,50],[50,50]];const px=lerp(pn[0][0],pn[1][0],p),py=lerp(pn[0][1],pn[1][1],p);x.cam.style.transformOrigin=`${px}% ${py}%`;x.cam.style.transform=`scale(${z})`;}
   if(x.s.shake&&lt<.4){x.cam.style.transform+=` translate(${Math.sin(lt*80)*14*(1-lt/.4)}px,0)`;}
+  if(x.s.flash){x.L.style.filter=lt<.12?`brightness(${1+(1-lt/.12)*2.2})`:'';if(lt<.3)x.cam.style.transform+=` translate(${Math.sin(lt*95)*26*(1-lt/.3)}px,${Math.cos(lt*83)*18*(1-lt/.3)}px)`;}
   const lt2=(LOOP&&i===0&&t>TOTAL-.4)?.05:lt;
   x.blocks.forEach(bl=>applyBlock(bl,lt2,x,ctx));});
  // captions
