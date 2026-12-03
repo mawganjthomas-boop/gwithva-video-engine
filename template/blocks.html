@@ -444,7 +444,7 @@ B.app={build(L,b){const box=el('div','phone',L);const w=(b.w||66)/100*W;box.styl
   // crop to the app window of the v1 layout (left 100, top 400, 880 x 1138)
   const s=(o.w-44)/880;o.fr.style.transform=`scale(${s}) translate(-100px,-400px)`;const d=cw.document;const st=d.createElement('style');st.textContent='.cap,.note,.dsub{display:none!important}.win{box-shadow:none!important;border-radius:0!important}';d.head.appendChild(st);},
  cues(b,t0,o){(o&&o.cues||[]).forEach(c=>cue(t0+c.t,c.type));},
- update(o,b,lt){if(o.cw)o.cw.setTime(o.t0+Math.min(lt,o.dur-.05));const a=animIn(b.in||'rise',seg(lt,0,.5));o.nt.style.opacity=b.lay==='table'?0:a.o;const lay=b.lay==='table'?` perspective(2200px) rotateX(${lerp(34,22,eio(seg(lt,0,3)))}deg) rotateZ(${b.lay_turn!=null?b.lay_turn:-7}deg)`:'';if(b.lay==='table')o.e.style.boxShadow='0 60px 80px rgba(40,20,5,.45)';o.e.style.transform=`translate(-50%,-50%) translate(${a.x}px,${a.y}px) scale(${a.s})${lay}`;o.e.style.opacity=a.o;return null;}};
+ update(o,b,lt){if(o.cw)o.cw.setTime(o.t0+Math.min(lt,o.dur-.05));const a=animIn(b.in||'rise',seg(lt,0,.5));o.nt.style.opacity=a.o;o.nt.style.color='#0E4A5A';o.nt.style.background='rgba(255,255,255,.88)';o.nt.style.padding='4px 14px';o.nt.style.borderRadius='14px';if(b.lay==='table'){const at=b.at||[50,50],w=(b.w||70)/100*W;o.nt.style.top=(at[1]/100*H-(w*1138/880)/2*0.6-260)+'px';o.nt.style.left=(at[0]/100*W)+'px';o.nt.style.zIndex=150;o.nt.style.color='#0E4A5A';o.nt.style.background='rgba(255,255,255,.88)';o.nt.style.padding='4px 14px';o.nt.style.borderRadius='14px';}const lay=b.lay==='table'?` perspective(2200px) rotateX(${lerp(34,22,eio(seg(lt,0,3)))}deg) rotateZ(${b.lay_turn!=null?b.lay_turn:-7}deg)`:'';if(b.lay==='table')o.e.style.boxShadow='0 60px 80px rgba(40,20,5,.45)';o.e.style.transform=`translate(-50%,-50%) translate(${a.x}px,${a.y}px) scale(${a.s})${lay}`;o.e.style.opacity=a.o;return null;}};
 
 /* ===================== scenes, captions, timeline ===================== */
 let SC=[],TOTAL=0,VOICE=null,CAPS=[],LOOP=false;const TR=.42;
@@ -489,7 +489,7 @@ async function init(spec,voice){const stage=document.getElementById('stage');sta
   const cand=spec.captions_y?[spec.captions_y]:[70,63,24,56,31];let best=cand[0],bo=1e18;cand.forEach((cy,i)=>{const top=cy/100*H,bot=top+170;let ov=0;rs.forEach(r=>{const w=Math.max(0,Math.min(r.right,930)-Math.max(r.left,150)),h=Math.max(0,Math.min(r.bottom,bot)-Math.max(r.top,top));ov+=w*h;});ov+=i*900;if(ov<bo){bo=ov;best=cy;}});
   x.capY=x.capGap?x.capGap/H*100:best;x.L.style.display='none';});
  // captions from the voiceover, in short chunks
- CAPS=[];if(VOICE)VOICE.lines.forEach(ln=>{if(ln.caption===false)return;const ws=ln.text.split(/\s+/);const n=Math.max(1,Math.ceil(ws.length/4));const per=(ln.end-ln.start)/n;for(let k=0;k<n;k++)CAPS.push({a:ln.start+k*per,b:ln.start+(k+1)*per,words:ws.slice(k*4,k*4+4)});});
+ CAPS=[];if(VOICE)VOICE.lines.forEach(ln=>{if(ln.caption===false)return;const ws=ln.text.split(/\s+/);const n=Math.max(1,Math.ceil(ws.length/4));const per=(ln.end-ln.start)/n;let i0=0;for(let k=0;k<n;k++){const i1=Math.round(ws.length*(k+1)/n);CAPS.push({a:ln.start+k*per,b:ln.start+(k+1)*per,words:ws.slice(i0,i1)});i0=i1;}});
  const g=document.getElementById('grain').getContext('2d');GR=g;
  return {total:TOTAL,cues:CUES,problems:PROBLEMS,notes:PROBLEMS_NOTE,timeline:SC.map((x,i)=>({type:x.s.role||(i===0?'hook':i===SC.length-1?'cta':x.blocks.some(b=>b.kind==='logo')?'reveal':'scene'),start:+x.start.toFixed(2),dur:+x.dur.toFixed(2)}))};}
 let GR=null;
