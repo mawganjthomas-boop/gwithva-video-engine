@@ -51,23 +51,27 @@ def _motion(path):
 
 
 def find_hit(path):
-    """Second at which the sudden moment happens. Returns (time, how) or (None, reason)."""
+    """Second at which the sudden moment happens: the strongest mix of a new loud sound and a jump in movement,
+    nudged towards the end of the clip (hook clips build up, then the hit comes late)."""
     dur = float(subprocess.run(['ffprobe', '-v', 'error', '-show_entries', 'format=duration', '-of', 'csv=p=0', path],
                                capture_output=True, text=True).stdout.strip() or 0)
-    lo = min(0.6, dur * .3)
-    env, r = _audio_env(path)
+    r = 25; n = max(1, int(dur * r))
+    score = np.zeros(n); how = []
+    env, ra = _audio_env(path)
     if len(env) > 10 and env.max() > 0.01:
-        rise = np.array([env[i] - env[max(0, i - 15):i].mean() if i else 0 for i in range(len(env))])
-        i0, i1 = int(lo * r), max(int(lo * r) + 1, int((dur - .05) * r))
-        seg = rise[i0:i1]
-        if len(seg) and seg.max() > 3 * (np.median(np.abs(rise)) + 1e-4):
-            return round((i0 + int(seg.argmax())) / r, 2), dur, 'sound'
-    mot, r = _motion(path)
+        rise = np.clip([env[i] - env[max(0, i - 15):i].mean() if i else 0 for i in range(len(env))], 0, None)
+        a = np.interp(np.arange(n) / r, np.arange(len(rise)) / ra, rise)
+        if a.max() > 0: score += a / a.max(); how.append('sound')
+    mot, rm = _motion(path)
     if len(mot) > 5:
-        i0, i1 = int(lo * r), max(int(lo * r) + 1, len(mot))
-        seg = mot[i0:i1]
-        if len(seg): return round((i0 + int(seg.argmax()) + 1) / r, 2), dur, 'movement'
-    return round(dur * .85, 2), dur, 'fallback (85% of the clip)'
+        m = np.interp(np.arange(n) / r, (np.arange(len(mot)) + 1) / rm, mot)
+        m = np.clip(m - np.convolve(m, np.ones(9) / 9, 'same'), 0, None)  # sudden jumps, not steady movement
+        if m.max() > 0: score += m / m.max(); how.append('movement')
+    if not how: return round(dur * .85, 2), dur, 'fallback (85% of the clip)'
+    t = np.arange(n) / r
+    score *= (0.55 + 0.45 * t / max(dur, 1e-6))
+    score[(t < dur * .35) | (t > dur - .05)] = 0
+    return round(float(t[int(score.argmax())]), 2), dur, ' + '.join(how)
 
 
 def place_cut(spec, notes):
