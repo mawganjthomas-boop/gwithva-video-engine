@@ -56,8 +56,8 @@ jobs:
           keep = set(re.findall(r'videos/(\d{8}-[A-Za-z0-9_.-]+)', text))
           if os.path.exists('keep.txt'):
               keep |= set(l.strip() for l in open('keep.txt') if l.strip() and not l.startswith('#'))
-          recent = (datetime.datetime.utcnow() - datetime.timedelta(days=2)).strftime('%Y%m%d')
-          week = (datetime.datetime.utcnow() - datetime.timedelta(days=2)).strftime('%Y%m%d')
+          recent = (datetime.datetime.now(datetime.timezone.utc) - datetime.timedelta(days=2)).strftime('%Y%m%d')
+          week = (datetime.datetime.now(datetime.timezone.utc) - datetime.timedelta(days=2)).strftime('%Y%m%d')
           names = subprocess.run(['git', 'ls-tree', '--name-only', os.environ['BASE_SHA'], 'videos/'],
                                  capture_output=True, text=True).stdout.split()
           kept = 0
@@ -83,7 +83,8 @@ jobs:
             if [ "$DRY_RUN" = "true" ]; then echo "Dry run: nothing deleted."; exit 0; fi
             grep -v "^FILE " /tmp/delete.txt | while read d; do [ -n "$d" ] && git rm -r -q --cached "videos/$d"; done
             grep "^FILE " /tmp/delete.txt | cut -c6- | while read f; do git rm -q --cached "$f"; done
-            TREE=$(git write-tree); unset GIT_INDEX_FILE
+            # --missing-ok: the video files themselves are not downloaded (GitHub already has them).
+            TREE=$(git write-tree --missing-ok); unset GIT_INDEX_FILE
             # No parent: a fresh single commit, so the old history (and its space) is dropped.
             COMMIT=$(git commit-tree $TREE -m "Videos live on $(date -u +%F) (clean-up: $(wc -l < /tmp/delete.txt) items removed)")
             if git push -q --force-with-lease=media:$BASE_SHA "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}.git" $COMMIT:refs/heads/media; then
