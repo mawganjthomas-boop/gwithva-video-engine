@@ -145,21 +145,34 @@ jobs:
           #    either in Buffer (approved posts are sent within hours) or was rejected.
           # Several renders can publish at once, so this retries: it only replaces the media branch if nobody else
           # changed it since we read it (force-with-lease), otherwise it re-reads and tries again.
+          # Incremental publish (3 Dec 2026): the media branch had grown to 2 GB, and rebuilding it as one fresh commit
+          # meant every render downloaded and re-uploaded all of it (publishing hung). Now we fetch only the tree
+          # (no video files), edit it in a temporary index and push a commit on top, so only the NEW video is uploaded.
+          # Clean-up rules: test renders (folders with "manual") go after 1 day; other folders after 21 days unless
+          # listed in keep.txt (scheduled posts); any folder listed in drop.txt goes at once.
           for attempt in 1 2 3 4 5 6 7 8 9 10; do
-            rm -rf /tmp/media && mkdir -p /tmp/media; BASE_SHA=""
-            if git fetch -q --depth=1 origin media 2>/dev/null; then BASE_SHA=$(git rev-parse FETCH_HEAD); git archive FETCH_HEAD | tar -x -C /tmp/media; else cp -r videos /tmp/media/ 2>/dev/null || true; touch /tmp/media/.nojekyll; fi
-            mkdir -p /tmp/media/videos && cp -r pub/$DEST /tmp/media/videos/
-            python - <<'EOF'
-          import os, shutil, time, datetime
-          cut = (datetime.datetime.utcnow() - datetime.timedelta(days=21)).strftime('%Y%m%d')
-          for d in os.listdir('/tmp/media/videos'):
-              p = f'/tmp/media/videos/{d}'
-              keep = set(l.strip() for l in open('keep.txt') if l.strip()) if os.path.exists('keep.txt') else set()
-              if d in keep: continue  # still waiting to be posted (scheduled), see keep.txt
-              if os.path.isdir(p) and d[:8].isdigit() and d[:8] < cut: shutil.rmtree(p); print('archived (deleted)', d)
+            git -c remote.origin.promisor=true -c remote.origin.partialclonefilter=blob:none fetch -q --filter=blob:none --depth=1 origin media
+            export BASE_SHA=$(git rev-parse FETCH_HEAD)
+            export GIT_INDEX_FILE=/tmp/media.idx; rm -f $GIT_INDEX_FILE
+            git read-tree $BASE_SHA
+            python - <<'EOF' > /tmp/expired.txt
+          import subprocess, datetime, os
+          now = datetime.datetime.utcnow()
+          cut = (now - datetime.timedelta(days=21)).strftime('%Y%m%d'); cut_test = (now - datetime.timedelta(days=1)).strftime('%Y%m%d')
+          rd = lambda f: set(l.strip() for l in open(f) if l.strip() and not l.startswith('#')) if os.path.exists(f) else set()
+          keep, drop = rd('keep.txt'), rd('drop.txt')
+          names = subprocess.run(['git', 'ls-tree', '--name-only', os.environ['BASE_SHA'], 'videos/'], capture_output=True, text=True).stdout.split()
+          for p in names:
+              d = p.split('/', 1)[1] if '/' in p else p
+              if not d[:8].isdigit() or d in keep: continue
+              if d in drop or ('manual' in d and d[:8] < cut_test) or d[:8] < cut: print(d)
           EOF
-            if (cd /tmp/media && git init -q && git checkout -q --orphan media && git add -A && git -c user.name=gwithva-video-engine -c user.email=actions@users.noreply.github.com commit -qm "Videos live on $(date -u +%F)" \
-                && git push -q --force-with-lease=media:$BASE_SHA "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}.git" media); then echo "media published (attempt $attempt)"; break; fi
+            for d in $(cat /tmp/expired.txt); do git rm -r -q --cached "videos/$d" && echo "archived (deleted) $d"; done
+            N=$(basename $DEST)
+            for f in pub/$DEST/*; do sha=$(git hash-object -w "$f"); git update-index --add --cacheinfo 100644,$sha,videos/$N/$(basename "$f"); done
+            TREE=$(git write-tree); unset GIT_INDEX_FILE
+            COMMIT=$(git -c user.name=gwithva-video-engine -c user.email=actions@users.noreply.github.com commit-tree $TREE -p $BASE_SHA -m "Videos live on $(date -u +%F)")
+            if git push -q --force-with-lease=media:$BASE_SHA "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}.git" $COMMIT:refs/heads/media; then echo "media published (attempt $attempt)"; break; fi
             echo "media branch changed under us, retrying"; sleep $((RANDOM % 15 + 5))
           done
           # 2. main keeps only a small record of each video (storyboard + report). Until Pages is switched to the media
