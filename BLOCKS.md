@@ -28,7 +28,8 @@ for a quick contact sheet, `python render.py storyboard.json out` for the full v
   Non-speech sounds may be written in the text in square brackets: `[sigh]`, `[chuckle]`, `[laugh]`, `[gasp]` (they are
   performed, not shown in captions). Voices are British: narrator `kokoro:bf_emma` (default); each character has its own.
   The engine performs every line with the Chatterbox expressive voice (copying the British voice) and falls back to the
-  plain Kokoro voice if that fails. Write Gwithva normally; it is said Gwith-vah. Always call the product Gwithva,
+  plain Kokoro voice if that fails. Write Gwithva normally (never respell it or add phonemes): the engine makes every voice say GWITH-vah
+  (rule and test in `pronounce.py` and `tests/test_pronounce.py`). Always call the product Gwithva,
   never "new app".
 
 ## Scene

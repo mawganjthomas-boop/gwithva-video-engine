@@ -10,6 +10,7 @@ import numpy as np
 from playwright.sync_api import sync_playwright
 from validate import validate_blocks, normalise_blocks
 from audio import render_audio, SR
+from pronounce import for_kokoro, for_spelled, caption
 
 HERE = pathlib.Path(__file__).resolve().parent
 FPS = 30
@@ -26,9 +27,7 @@ CAST_VOICE = {'kerra': 'kokoro:bf_isabella', 'amira': 'kokoro:bf_alice', 'tamsin
               'jago': 'kokoro:bm_george', 'dev': 'kokoro:bm_lewis', 'ollie': 'kokoro:bm_daniel'}
 PIPER_FALLBACK = {'kokoro:bf_isabella': 'semaine:prudence', 'kokoro:bf_alice': 'alba', 'kokoro:bf_lily': 'cori2', 'kokoro:bf_emma': 'cori',
                   'kokoro:bm_george': 'northern', 'kokoro:bm_lewis': 'semaine:obadiah', 'kokoro:bm_daniel': 'alan', 'kokoro:bm_fable': 'alan'}
-# Exact sounds for Kokoro, written in phonemes (IPA). Change here and every video follows.
-PHONEMES = {r'\bgwithva\.app\b': '[Gwithva](/ɡwˈɪðvɑː/) dot app', r'\bgwithva dot app\b': '[Gwithva](/ɡwˈɪðvɑː/) dot app',
-            r'\bGwithva\b': '[Gwithva](/ɡwˈɪðvɑː/)'}
+# How every voice says Gwithva (and Airbnb, DBS, 10pm) lives in pronounce.py: change it there and every video follows.
 _KP = {}
 
 
@@ -37,23 +36,13 @@ def synth_kokoro(text, voice, path, speed=1.0):
         from kokoro import KPipeline
     except Exception:
         return None
-    if '](/' not in text:  # the writer already gave exact phonemes
-        for pat, rep in PHONEMES.items(): text = re.sub(pat, rep, text, flags=re.I)
-    for pat, rep in list(PRONOUNCE.items())[3:]: text = re.sub(pat, rep, text, flags=re.I)  # Airbnb, DBS, 10pm
+    text = for_kokoro(text)  # exact phonemes for Gwithva (pronounce.py)
     if 'b' not in _KP: _KP['b'] = KPipeline(lang_code='b')
     parts = [r.audio.numpy() if hasattr(r.audio, 'numpy') else np.asarray(r.audio) for r in _KP['b'](text, voice=voice, speed=speed) if r.audio is not None]
     if not parts: return None
     x = np.concatenate(parts).astype(np.float32)
     x = np.interp(np.linspace(0, len(x) - 1, int(len(x) * SR / 24000)), np.arange(len(x)), x).astype(np.float32)
     return x, len(x) / SR
-# How to say words the voices get wrong. Spelled the way it sounds; change here and every video follows.
-PRONOUNCE = {r'\bgwithva\.app\b': 'Gwith vah dot app', r'\bgwithva dot app\b': 'Gwith vah dot app', r'\bGwithva\b': 'Gwith vah',
-             r'\bAirbnb\b': 'Air B and B', r'\bDBS\b': 'D B S', r'\b10pm\b': 'ten P M'}
-
-
-def say(text):
-    for pat, rep in PRONOUNCE.items(): text = re.sub(pat, rep, text, flags=re.I)
-    return text
 
 
 def scene_starts(spec):
@@ -103,7 +92,7 @@ def synth(text, voice, path, speed=1.0):
     base, _, spk = voice.partition(':')
     model = VOICE_DIR / f'{VOICES.get(base, VOICES["cori"])}.onnx'
     if not model.exists(): return None
-    text = say(text)
+    text = for_spelled(text)  # Piper has no phoneme input (pronounce.py)
     sid = None
     if spk:
         try: sid = json.load(open(str(model) + '.json')).get('speaker_id_map', {}).get(spk)
@@ -156,18 +145,13 @@ _VCACHE = {}
 
 
 def clean_caption(t):
-    t = re.sub(r'\[([^\]]+)\]\(/[^)]*\)', r'\1', t)       # [Gwithva](/ipa/) -> Gwithva
-    t = SOUND_TAG.sub('', EMO_TAG.sub('', t))
+    t = SOUND_TAG.sub('', EMO_TAG.sub('', caption(t)))     # [Gwithva](/ipa/) -> Gwithva
     return re.sub(r'\s+', ' ', t).strip()
 
 
 def cb_text(t):
-    """How Chatterbox should read a line (it has no phoneme input, so tricky words are spelled how they sound)."""
-    t = re.sub(r'\[([^\]]+)\]\(/[^)]*\)', r'\1', EMO_TAG.sub('', t))
-    t = re.sub(r'\bgwithva(\.| dot )app\b', 'Gwith-vah dot app', t, flags=re.I)
-    t = re.sub(r'\bGwithva\b', 'Gwith-vah', t, flags=re.I)
-    for pat, rep in list(PRONOUNCE.items())[3:]: t = re.sub(pat, rep, t, flags=re.I)
-    return t
+    """How Chatterbox should read a line (it has no phoneme input, so the name is spelled how it sounds: pronounce.py)."""
+    return for_spelled(EMO_TAG.sub('', t))
 
 
 def ref_clip(voice, work):
@@ -260,7 +244,7 @@ def build_voice(spec, work, probs):
     audio, real = [], True
     for k, (ln, voice, emo, speed, key) in enumerate(plan):
         if key not in _VCACHE:
-            r = synth(clean_caption(ln['text']), voice, os.path.join(work, f'line_{key}.wav'), speed)
+            r = synth(SOUND_TAG.sub('', EMO_TAG.sub('', ln['text'])).strip(), voice, os.path.join(work, f'line_{key}.wav'), speed)
             if r is None:  # no voice models here (e.g. a local test): timed placeholder so captions and lip-sync still work
                 real = False; dur = max(.8, len(clean_caption(ln['text']).split()) * .36)
                 tt = np.arange(int(dur * SR)) / SR; audio.append(((np.sin(2 * np.pi * 3.2 * tt) ** 2 * .3).astype(np.float32), dur)); continue
