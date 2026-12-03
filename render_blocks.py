@@ -398,6 +398,8 @@ def main_blocks(spec, out):
         report['problems'] = errs; json.dump(report, open(f'{out}/report.json', 'w'), indent=2); print('\n'.join(errs)); return 2
     work = os.path.join(out, '_work')
     report['problems'] += fetch_media(spec, work)
+    if spec.get('_fakeout'):
+        import fakeout; fakeout.place_cut(spec, report['notes'])
     notes = []
     voice, vaudio = build_voice(spec, work, notes)
     report['notes'] += notes

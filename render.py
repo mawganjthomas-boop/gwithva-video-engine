@@ -13,6 +13,8 @@ FPS = 30
 def main(spec_path, out):
     os.makedirs(out, exist_ok=True)
     spec = json.load(open(spec_path))
+    if spec.get('engine') == 'fakeout':  # weekly brand fake-out (see fakeout.py)
+        import fakeout; spec = fakeout.expand(spec)
     if spec.get('engine') == 'blocks':  # v2: building blocks (cartoons, photos, clips, voiceover, any structure)
         from render_blocks import main_blocks
         return main_blocks(spec, out)
