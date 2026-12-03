@@ -1,0 +1,161 @@
+{
+ "engine": "blocks",
+ "formats": [
+  "4:5"
+ ],
+ "seed": 4417,
+ "music": {
+  "mood": "warm"
+ },
+ "scenes": [
+  {
+   "bg": "marble",
+   "dur": 3.6,
+   "transition": "cut",
+   "blocks": [
+    {
+     "kind": "text",
+     "style": "kicker",
+     "text": "Replying to a comment",
+     "at": [
+      50,
+      16
+     ],
+     "w": 80,
+     "t": 0,
+     "in": "pop"
+    },
+    {
+     "kind": "comment",
+     "reply": true,
+     "user": "tidy.homes.jen",
+     "text": "how do you keep track of who's paid and who hasn't?? I've got it all in my head",
+     "at": [
+      50,
+      46
+     ],
+     "w": 84,
+     "t": 0.2,
+     "in": "pop"
+    }
+   ]
+  },
+  {
+   "bg": "cream",
+   "dur": 4,
+   "transition": "cut",
+   "blocks": [
+    {
+     "kind": "text",
+     "style": "headline",
+     "text": "Honestly? *Stop using your head.*",
+     "at": [
+      50,
+      18
+     ],
+     "w": 82,
+     "t": 0,
+     "in": "pop"
+    },
+    {
+     "kind": "app",
+     "screen": "invoice",
+     "client": "Sarah",
+     "service": "Regular clean",
+     "status": "Sent",
+     "at": [
+      50,
+      58
+     ],
+     "w": 60,
+     "t": 0.1
+    }
+   ]
+  },
+  {
+   "bg": "teal",
+   "dur": 4,
+   "transition": "cut",
+   "blocks": [
+    {
+     "kind": "comment",
+     "user": "sparkle.sam_cleans",
+     "time": "5h",
+     "likes": 14,
+     "text": "same here, Sunday nights are just invoices",
+     "at": [
+      50,
+      30
+     ],
+     "w": 84,
+     "t": 0,
+     "in": "pop"
+    },
+    {
+     "kind": "text",
+     "style": "headline",
+     "color": "#FFFFFF",
+     "text": "Invoices sent *from your phone*",
+     "at": [
+      50,
+      80
+     ],
+     "w": 80,
+     "t": 0.4,
+     "in": "pop"
+    }
+   ]
+  },
+  {
+   "bg": "cream",
+   "dur": 5,
+   "transition": "cut",
+   "blocks": [
+    {
+     "kind": "text",
+     "style": "headline",
+     "text": "Your cleaning business *in one app*",
+     "at": [
+      50,
+      26
+     ],
+     "w": 82,
+     "t": 0,
+     "in": "pop"
+    },
+    {
+     "kind": "cta",
+     "t": 0.3
+    }
+   ]
+  }
+ ],
+ "voice": {
+  "lines": [
+   {
+    "scene": 0,
+    "at": 0.3,
+    "emotion": "friendly",
+    "text": "Someone asked how I keep track of who's paid."
+   },
+   {
+    "scene": 1,
+    "at": 0.3,
+    "emotion": "warm",
+    "text": "Honestly, I stopped keeping it in my head. Every invoice is in one app."
+   },
+   {
+    "scene": 2,
+    "at": 0.5,
+    "emotion": "warm",
+    "text": "Sent from your phone, and you can see what's still to pay."
+   },
+   {
+    "scene": 3,
+    "at": 0.3,
+    "emotion": "friendly",
+    "text": "Gwithva. Your cleaning business in one app."
+   }
+  ]
+ }
+}

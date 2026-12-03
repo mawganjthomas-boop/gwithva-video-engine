@@ -185,9 +185,9 @@ def validate(spec):
 # v2 "blocks" engine: any structure, so the checks are about truth, readability and platform rules,
 # not scene order. Every piece of text (on screen, in speech bubbles and in the voiceover) is checked.
 BLOCK_KINDS = {'text', 'character', 'prop', 'bubble', 'notifs', 'checklist', 'counter', 'logo', 'cta', 'arrow', 'circle',
-               'burst', 'image', 'app', 'chat', 'notes', 'call', 'question', 'wipe', 'peel'}
+               'burst', 'image', 'app', 'chat', 'notes', 'call', 'question', 'wipe', 'peel', 'comment'}
 CAST = {'kerra', 'jago', 'amira', 'dev', 'tamsin', 'ollie', 'grace'}
-BLOCK_LIMITS = {'text': 90, 'bubble': 70, 'checklist.item': 28, 'voice.line': 160, 'cta.button': 30, 'cta.sub': 44, 'chat.message': 70, 'chat.contact': 18, 'notes.item': 34, 'notes.title': 24, 'call.caller': 18, 'call.voicemail': 60, 'notes.body': 420, 'question.text': 90, 'peel.text': 60, 'wipe.text': 30}
+BLOCK_LIMITS = {'text': 90, 'bubble': 70, 'checklist.item': 28, 'voice.line': 160, 'cta.button': 30, 'cta.sub': 44, 'chat.message': 70, 'chat.contact': 18, 'notes.item': 34, 'notes.title': 24, 'call.caller': 18, 'call.voicemail': 60, 'notes.body': 420, 'question.text': 90, 'peel.text': 60, 'wipe.text': 30, 'comment.text': 110, 'comment.user': 24}
 
 
 def _block_texts(b):
@@ -200,6 +200,7 @@ def _block_texts(b):
     if k == 'chat': return [m.get('text') for m in b.get('messages') or []]
     if k in ('peel', 'wipe'): return [b.get('text')]
     if k == 'question': return [b.get('header'), b.get('text')]
+    if k == 'comment': return [b.get('text')]
     if k == 'notes': return [b.get('title'), b.get('body')] + [(i.get('text') if isinstance(i, dict) else i) for i in b.get('items') or []]
     if k == 'call': return [b.get('caller'), b.get('voicemail')]
     if k == 'app': return list(b.get('caption') or [])
@@ -288,6 +289,14 @@ def validate_blocks(spec):
                 for it in its:
                     x = it.get('text') if isinstance(it, dict) else it
                     if len(str(x or '')) > BLOCK_LIMITS['notes.item']: errs.append(f'{w}: notes item "{str(x)[:30]}..." over {BLOCK_LIMITS["notes.item"]} characters')
+            if k == 'comment':
+                ct, cu = str(b.get('text') or ''), str(b.get('user') or '')
+                if len(ct) > BLOCK_LIMITS['comment.text']: errs.append(f'{w}: comment over {BLOCK_LIMITS["comment.text"]} characters')
+                if not re.fullmatch(r'[a-z0-9._]{3,24}', cu): errs.append(f'{w}: comment user must be an invented generic handle: 3-24 lowercase letters, numbers, dots or underscores')
+                if re.search(r'gwithva|whats ?app|instagram|facebook|tiktok|apple|google', ct + ' ' + cu, re.I): errs.append(f'{w}: a comment must not name Gwithva or any real app or brand')
+                if re.search(r'\b(love|loving|best|amazing|brilliant|recommend|5 ?stars?|five stars?|game ?changer|saved me|changed my|life ?saver|so good|obsessed)\b', ct, re.I): errs.append(f'{w}: a dramatised comment can only be a question or a pain point, never praise or a review ("{ct[:40]}")')
+                if re.search(r'https?://|www\.|@\w|\b0\d{9,10}\b', ct): errs.append(f'{w}: no links, @mentions or phone numbers in a comment')
+                if b.get('label') is False: errs.append(f'{w}: a dramatised comment keeps its small Dramatisation label')
             if k == 'question' and len(str(b.get('text') or '')) > BLOCK_LIMITS['question.text']: errs.append(f'{w}: question over {BLOCK_LIMITS["question.text"]} characters')
             if k in ('peel', 'wipe') and len(str(b.get('text') or '')) > BLOCK_LIMITS[k + '.text']: errs.append(f'{w}: {k} text over {BLOCK_LIMITS[k + ".text"]} characters')
             if k == 'call':
