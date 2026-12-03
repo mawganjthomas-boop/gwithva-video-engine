@@ -148,8 +148,8 @@ jobs:
           # Incremental publish (3 Dec 2026): the media branch had grown to 2 GB, and rebuilding it as one fresh commit
           # meant every render downloaded and re-uploaded all of it (publishing hung). Now we fetch only the tree
           # (no video files), edit it in a temporary index and push a commit on top, so only the NEW video is uploaded.
-          # Clean-up rules: test renders (folders with "manual") go after 1 day; other folders after 21 days unless
-          # listed in keep.txt (scheduled posts); any folder listed in drop.txt goes at once.
+          # Clean-up (3 Dec 2026): only folders listed in drop.txt go here. Everything else is handled by cleanup.yml,
+          # which Make starts daily with the list of videos still in the Approval Queue or waiting in Buffer.
           for attempt in 1 2 3 4 5 6 7 8 9 10; do
             git -c remote.origin.promisor=true -c remote.origin.partialclonefilter=blob:none fetch -q --filter=blob:none --depth=1 origin media
             export BASE_SHA=$(git rev-parse FETCH_HEAD)
@@ -165,7 +165,7 @@ jobs:
           for p in names:
               d = p.split('/', 1)[1] if '/' in p else p
               if not d[:8].isdigit() or d in keep: continue
-              if d in drop or ('manual' in d and d[:8] < cut_test) or d[:8] < cut: print(d)
+              if d in drop: print(d)  # age-based clean-up now lives in cleanup.yml (status-based, daily)
           EOF
             for d in $(cat /tmp/expired.txt); do git rm -r -q --cached "videos/$d" && echo "archived (deleted) $d"; done
             N=$(basename $DEST)

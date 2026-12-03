@@ -1,0 +1,81 @@
+name: Clean up old videos
+
+# Make.com (A2-VID STORAGE CLEAN-UP) starts this every day with:
+#   client_payload.keep_text - every video link still needed, in one block of text:
+#     * videos in the Approval Queue that are not finished yet (Generating, Review, Draft, Awaiting image,
+#       Needs Edit, Approved, Scheduled)
+#     * videos still waiting in Buffer (Buffer only downloads a video at the moment it posts it)
+# Everything else on the media branch is deleted: rejected videos, and videos Buffer has already posted.
+# Also always kept: anything rendered in the last 2 days (could still be on its way to the queue) and
+# anything listed in keep.txt.
+#
+# The media branch is rebuilt as ONE new commit with no history, so deleted videos really free up space
+# (GitHub Pages can serve at most 1 GB, and old history was what filled the branch past 2 GB).
+on:
+  repository_dispatch:
+    types: [cleanup]
+  workflow_dispatch:
+    inputs:
+      dry_run:
+        description: "Only list what would be deleted (true/false)"
+        default: "true"
+
+permissions:
+  contents: write
+
+concurrency:
+  group: media-cleanup
+  cancel-in-progress: false
+
+jobs:
+  cleanup:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    env:
+      KEEP_TEXT: ${{ github.event.client_payload.keep_text }}
+      DRY_RUN: ${{ github.event.inputs.dry_run || github.event.client_payload.dry_run || 'false' }}
+    steps:
+      - uses: actions/checkout@v4
+      - name: Rebuild the media branch with only the videos still needed
+        run: |
+          set -e
+          if [ -z "$KEEP_TEXT" ] && [ "$GITHUB_EVENT_NAME" = "repository_dispatch" ]; then
+            echo "No keep list was sent, so nothing is deleted (safety stop)."; exit 0
+          fi
+          git config user.name "gwithva-video-engine"
+          git config user.email "actions@users.noreply.github.com"
+          for attempt in 1 2 3 4 5 6 7 8; do
+            git -c remote.origin.promisor=true -c remote.origin.partialclonefilter=blob:none fetch -q --filter=blob:none --depth=1 origin media
+            export BASE_SHA=$(git rev-parse FETCH_HEAD)
+            export GIT_INDEX_FILE=/tmp/media.idx; rm -f $GIT_INDEX_FILE
+            git read-tree $BASE_SHA
+            python - <<'EOF' > /tmp/delete.txt
+          import os, re, subprocess, datetime
+          text = os.environ.get('KEEP_TEXT', '')
+          keep = set(re.findall(r'videos/(\d{8}-[A-Za-z0-9_.-]+)', text))
+          if os.path.exists('keep.txt'):
+              keep |= set(l.strip() for l in open('keep.txt') if l.strip() and not l.startswith('#'))
+          recent = (datetime.datetime.utcnow() - datetime.timedelta(days=2)).strftime('%Y%m%d')
+          names = subprocess.run(['git', 'ls-tree', '--name-only', os.environ['BASE_SHA'], 'videos/'],
+                                 capture_output=True, text=True).stdout.split()
+          kept = 0
+          for p in names:
+              d = p.split('/', 1)[1] if '/' in p else p
+              if not d[:8].isdigit(): continue
+              if d in keep or d[:8] >= recent:
+                  kept += 1; continue
+              print(d)
+          import sys
+          print(f'keeping {kept} video folders ({len(keep)} links were marked as still needed)', file=sys.stderr)
+          EOF
+            echo "To delete:"; cat /tmp/delete.txt
+            if [ "$DRY_RUN" = "true" ]; then echo "Dry run: nothing deleted."; exit 0; fi
+            for d in $(cat /tmp/delete.txt); do git rm -r -q --cached "videos/$d"; done
+            TREE=$(git write-tree); unset GIT_INDEX_FILE
+            # No parent: a fresh single commit, so the old history (and its space) is dropped.
+            COMMIT=$(git commit-tree $TREE -m "Videos live on $(date -u +%F) (clean-up: $(wc -l < /tmp/delete.txt) removed)")
+            if git push -q --force-with-lease=media:$BASE_SHA "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}.git" $COMMIT:refs/heads/media; then
+              echo "Clean-up published (attempt $attempt)"; break
+            fi
+            echo "A video was published at the same time, retrying"; sleep $((RANDOM % 20 + 10))
+          done
