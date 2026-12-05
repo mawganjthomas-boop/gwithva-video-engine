@@ -1,0 +1,61 @@
+{
+  "ok": true,
+  "engine": "blocks",
+  "problems": [],
+  "notes": [],
+  "total": 27.33,
+  "timeline": [
+    {
+      "type": "hook",
+      "start": 0,
+      "dur": 3.98
+    },
+    {
+      "type": "reveal",
+      "start": 3.56,
+      "dur": 4.97
+    },
+    {
+      "type": "scene",
+      "start": 8.11,
+      "dur": 3.8
+    },
+    {
+      "type": "scene",
+      "start": 11.49,
+      "dur": 4.06
+    },
+    {
+      "type": "scene",
+      "start": 15.13,
+      "dur": 3.8
+    },
+    {
+      "type": "scene",
+      "start": 18.51,
+      "dur": 4.47
+    },
+    {
+      "type": "cta",
+      "start": 22.56,
+      "dur": 4.72
+    }
+  ],
+  "music": {
+    "track": "warm-welcome",
+    "title": "Warm Welcome Podcast Theme",
+    "credit": "Music: \"Warm Welcome Podcast Theme\" by BudgetPixel AI (https://budgetpixel.com/background-music/warm-welcome-podcast-theme-98682ba9), CC BY 4.0"
+  },
+  "music_credit": "Music: \"Warm Welcome Podcast Theme\" by BudgetPixel AI (https://budgetpixel.com/background-music/warm-welcome-podcast-theme-98682ba9), CC BY 4.0",
+  "files": [
+    "video.mp4",
+    "video_4x5.mp4",
+    "video_hook2.mp4",
+    "video_hook2_4x5.mp4",
+    "video_hook3.mp4",
+    "video_hook3_4x5.mp4",
+    "video_short.mp4",
+    "video_short_4x5.mp4"
+  ],
+  "bytes": 14487535
+}

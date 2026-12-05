@@ -1,0 +1,36 @@
+{
+  "ok": true,
+  "engine": "blocks",
+  "problems": [],
+  "notes": [
+    "fake-out: cut at 1.34s of a 1.87s clip (found by sound)"
+  ],
+  "total": 6.89,
+  "timeline": [
+    {
+      "type": "hook",
+      "start": 0,
+      "dur": 1.34
+    },
+    {
+      "type": "scene",
+      "start": 1.34,
+      "dur": 2.9
+    },
+    {
+      "type": "cta",
+      "start": 4.24,
+      "dur": 2.6
+    }
+  ],
+  "music": {
+    "track": "cartoon-chase",
+    "title": "Cartoon Chase Romp",
+    "credit": "Music: \"Cartoon Chase Romp\" by BudgetPixel AI (https://budgetpixel.com/background-music/cartoon-chase-romp-b6923498), CC BY 4.0"
+  },
+  "music_credit": "Music: \"Cartoon Chase Romp\" by BudgetPixel AI (https://budgetpixel.com/background-music/cartoon-chase-romp-b6923498), CC BY 4.0",
+  "files": [
+    "video.mp4"
+  ],
+  "bytes": 4168931
+}

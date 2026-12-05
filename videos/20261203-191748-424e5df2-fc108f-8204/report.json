@@ -1,0 +1,66 @@
+{
+  "ok": true,
+  "engine": "blocks",
+  "problems": [],
+  "notes": [],
+  "total": 33.05,
+  "timeline": [
+    {
+      "type": "hook",
+      "start": 0,
+      "dur": 6.3
+    },
+    {
+      "type": "scene",
+      "start": 5.88,
+      "dur": 3.74
+    },
+    {
+      "type": "reveal",
+      "start": 9.2,
+      "dur": 3.19
+    },
+    {
+      "type": "scene",
+      "start": 11.97,
+      "dur": 4.96
+    },
+    {
+      "type": "scene",
+      "start": 16.51,
+      "dur": 4.5
+    },
+    {
+      "type": "scene",
+      "start": 20.59,
+      "dur": 5.19
+    },
+    {
+      "type": "scene",
+      "start": 25.36,
+      "dur": 3
+    },
+    {
+      "type": "cta",
+      "start": 27.94,
+      "dur": 5.06
+    }
+  ],
+  "music": {
+    "track": "synth-cruise",
+    "title": "Sunset Synth Cruise",
+    "credit": "Music: \"Sunset Synth Cruise\" by BudgetPixel AI (https://budgetpixel.com/background-music/sunset-synth-cruise-46248858), CC BY 4.0"
+  },
+  "music_credit": "Music: \"Sunset Synth Cruise\" by BudgetPixel AI (https://budgetpixel.com/background-music/sunset-synth-cruise-46248858), CC BY 4.0",
+  "files": [
+    "video.mp4",
+    "video_4x5.mp4",
+    "video_hook2.mp4",
+    "video_hook2_4x5.mp4",
+    "video_hook3.mp4",
+    "video_hook3_4x5.mp4",
+    "video_short.mp4",
+    "video_short_4x5.mp4"
+  ],
+  "bytes": 18065604
+}
