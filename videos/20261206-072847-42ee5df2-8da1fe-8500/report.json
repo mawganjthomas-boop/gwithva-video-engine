@@ -1,0 +1,66 @@
+{
+  "ok": true,
+  "engine": "blocks",
+  "problems": [],
+  "notes": [],
+  "total": 37.76,
+  "timeline": [
+    {
+      "type": "hook",
+      "start": 0,
+      "dur": 3.45
+    },
+    {
+      "type": "scene",
+      "start": 3.03,
+      "dur": 7.01
+    },
+    {
+      "type": "scene",
+      "start": 9.62,
+      "dur": 4.78
+    },
+    {
+      "type": "scene",
+      "start": 13.98,
+      "dur": 5.4
+    },
+    {
+      "type": "scene",
+      "start": 18.96,
+      "dur": 4.13
+    },
+    {
+      "type": "scene",
+      "start": 22.67,
+      "dur": 4.06
+    },
+    {
+      "type": "scene",
+      "start": 26.31,
+      "dur": 6.99
+    },
+    {
+      "type": "cta",
+      "start": 32.88,
+      "dur": 4.83
+    }
+  ],
+  "music": {
+    "track": "cafe-bossa",
+    "title": "Sunlit Caf\u00e9 Bossa",
+    "credit": "Music: \"Sunlit Caf\u00e9 Bossa\" by BudgetPixel AI (https://budgetpixel.com/background-music/sunlit-caf-bossa-ffd8148f), CC BY 4.0"
+  },
+  "music_credit": "Music: \"Sunlit Caf\u00e9 Bossa\" by BudgetPixel AI (https://budgetpixel.com/background-music/sunlit-caf-bossa-ffd8148f), CC BY 4.0",
+  "files": [
+    "video.mp4",
+    "video_4x5.mp4",
+    "video_hook2.mp4",
+    "video_hook2_4x5.mp4",
+    "video_hook3.mp4",
+    "video_hook3_4x5.mp4",
+    "video_short.mp4",
+    "video_short_4x5.mp4"
+  ],
+  "bytes": 19730172
+}
