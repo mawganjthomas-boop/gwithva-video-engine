@@ -3,13 +3,13 @@ moment something happens, BAM, Gwithva. Brand awareness only, organic only.
 
 Make sends a short spec:
   {"engine": "fakeout", "clip": "<mp4 url>", "caption": "Getting my steps in before my first clean",
-   "line": "Your cleaning business\\nin *one app.*", "payoff": "Stress-free.", "track": "g-funk-bounce", "seed": 1}
+   "line": "Your cleaning business\\nin *one app.*", "payoff": "Stress-free.", "track": "funky-brazilian-phonk", "seed": 1}
 expand() turns it into a normal blocks storyboard; place_cut() runs after the clip is downloaded and puts the
 cut exactly on the hit (the loudest new sound, or the biggest jump in movement if the clip is quiet)."""
 import subprocess
 import numpy as np
 
-TRACKS = ['g-funk-bounce', 'synth-intro', 'cartoon-chase', 'beach-day-pop']
+TRACKS = ['funky-brazilian-phonk', 'garage-chopped-bounce', 'neon-phonk-pulse', 'london-grime-rush', 'copacabana-phonk', 'g-funk-bounce']  # on-trend drops for the hard cut
 PAYOFFS = ['Stress-free.', 'Peace of mind.', 'Sorted.']
 
 

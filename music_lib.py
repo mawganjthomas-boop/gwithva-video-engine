@@ -48,7 +48,10 @@ def pick(mood, seed, want=None):
         for t in ready:
             if t['id'] == want: return t
     avoid = recent_ids()
-    pool = [t for t in ready if mood in t['moods'] and t['id'] not in avoid] or [t for t in ready if t['id'] not in avoid] or ready
+    fresh = [t for t in ready if t['id'] not in avoid]
+    # On-trend tracks first (see "trend" in music/library.json); older library tracks only as a fallback
+    pool = ([t for t in fresh if t.get('trend') and mood in t['moods']] or [t for t in fresh if mood in t['moods']]
+            or [t for t in fresh if t.get('trend')] or fresh or ready)
     return pool[seed % len(pool)]
 
 

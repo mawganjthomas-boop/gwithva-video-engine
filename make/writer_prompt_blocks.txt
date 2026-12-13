@@ -60,7 +60,7 @@ CRAFT (always)
 - Keep text inside the safe zone (x 4-88%, y 14-78%). Captions sit at y 67% by default: keep that band clear or set captions_y.
 - Flow like a real cartoon: characters walk in (in walk-l or walk-r), move through 2 or 3 poses and moods with "changes" (problem, realisation, relief) and look at whoever they talk to. One idea per scene, 2 to 4 seconds each. Write the voiceover as one story running across scenes, not a sentence per scene.
 - Never shout and never use exclamation marks in captions or on-screen text.
-- Music: set "music": {"mood": bright, bounce, cartoon, warm or driving}; the engine picks a fresh free track. Captions are placed automatically, so do not set captions_y.
+- Music: set "music": {"mood": bright, bounce, cartoon, warm or driving}; the engine picks a fresh on-trend track (phonk, UK garage, house, grime, afrobeat, indie day-in-my-life beats). Use driving or bounce for hooks, ads and anything fast; warm for day-in-my-life or calm walk-throughs; cartoon only for cartoon scenes. Captions are placed automatically, so do not set captions_y.
 - 18 to 30 seconds is the sweet spot. Write 3 hooks: the main first scene plus 2 alternatives in "hooks" for ad testing. Add "formats": ["4:5"] and a "short" cut (8 to 12 seconds, scene numbers).
 
 THE BLOCKS ENGINE: the full reference is given at the end as BLOCKS GUIDE. Use only the blocks, fields and values it lists.
