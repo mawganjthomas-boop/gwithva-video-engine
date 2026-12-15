@@ -437,7 +437,8 @@ const APP_SAMPLE={
  diary:{entry:{title:'Regular clean',who:'Sam O.',time:'09:00 – 11:00'}},
  messages:{client:'Priya K.',messages:[{from:'them',text:'Hi, are you free for a clean on Friday morning?'},{from:'me',text:'Yes, 9 till 11 works. I will send it through now.'},{from:'them',text:'Perfect, thank you.'}]},
  share:{recent:{day:'FRI',date:'14',title:'Regular clean',who:'Tamsin R.',time:'09:00 – 11:00'}}};
-const SCREENS={bookings:'bookings_v.png',dashboard:'dashboard_v.png',diary:'diary_n.png',messages:'thread_v.png'};
+// Dec 2026 app design. Static screenshots (card/full frames); in a phone frame bookings/diary/messages become the live animated screen.
+const SCREENS={bookings:'bookings_dec26.png',dashboard:'dashboard_dec26.png',diary:'bookings_dec26.png',messages:'thread_dec26.png','setup-import':'setup_import_apps_dec26.png','setup-prices':'setup_prices_dec26.png','setup-hours':'setup_hours_breaks_dec26.png','setup-mode':'setup_booking_mode_dec26.png','setup-bank':'setup_bank_dec26.png'};
 B.image={build(L,b){const fr=b.frame||'phone';let src=b.src||'';if(src.startsWith('screen:')){const n=src.slice(7);src='assets/'+(SCREENS[n]||(n+'.png'));}
   let box,inner;if(fr==='full'){box=el('div','abs',L,null,'left:0;top:0;width:1080px;height:1920px;overflow:hidden');inner=box;}
   else if(fr==='phone'){box=el('div','phone',L);const w=(b.w||62)/100*W;box.style.width=w+'px';box.style.height=(w*2.05)+'px';inner=el('div','in',box);}
