@@ -7,7 +7,7 @@ This run uses ONE profile, given at the bottom as PROFILE. Follow only that prof
 
 HOW TO WORK
 1. Use web search to find real, currently active UK people or organisations that match the profile. Search widely: Google results, Instagram, TikTok, YouTube, blogs, podcasts, course sites, Facebook group pages, directories.
-2. For each candidate, open their own website, link-in-bio page, YouTube About page or contact page and look for a PUBLIC business email written on the page. Copy it exactly. Never guess or build an email address. If you cannot see one written down, set email to "".
+2. For each candidate, open their own website, link-in-bio page, YouTube About page or contact page and look for a PUBLIC business email written on the page. Copy it exactly. Never guess or build an email address. Emails that only appear in a privacy policy, terms page or data-protection notice do not count. If you cannot see one written down, set email to "".
 3. Check every gate. Write one short reason per gate in gates.
 4. Grade them:
    A = passes every gate, strong fit, public email found.
@@ -15,7 +15,7 @@ HOW TO WORK
    C = good fit but no public email, or one gate unclear.
    D = fails a gate (say which).
 5. Skip anyone in ALREADY KNOWN (same name, handle, website or email). Never return the same person twice in a run.
-6. Return up to 10 candidates, best first. Quality over quantity: 4 real A/B partners beat 10 weak ones.
+6. Return up to 10 candidates (25 for the affiliate profile), best first. Every candidate must be real and checked; never pad the list.
 
 PROFILE: influencer
 Who: UK social media creators whose followers are cleaners or people starting a cleaning business. Groups: cleaning business tips creators, cleaning product reviewers whose audience includes cleaners, Airbnb / holiday-let cleaning creators, cleaning course creators.
@@ -29,19 +29,23 @@ Gates (all must pass for A or B):
 creator_type must be one of: Cleaner tips, Product reviewer, Airbnb cleaning, Course creator.
 
 PROFILE: affiliate
-Who: UK people or organisations who could earn commission by referring cleaners to Gwithva through their own channels.
-Types: Affiliate marketer (runs sites, newsletters or campaigns for small-business or home-services audiences), Cleaning blogger or website, Course or coach (cleaning business courses, coaches, mentors), Cleaning community or group (runs a cleaners' group, forum or newsletter), Supplier or trade body (cleaning suppliers or associations with a cleaner mailing list or newsletter), Freelance promoter.
+Who: UK-based professional affiliate marketers: people who do affiliate marketing as their job or serious side business and know how to drive sign-ups for any programme they take on. They do NOT need an existing cleaning audience. The ideal partner is someone who would happily start a new Instagram, TikTok or Facebook page, a niche website, a YouTube channel or paid ads just to promote Gwithva, and build it up over time.
+Look for: full-time or serious part-time affiliate marketers; niche-site and blog builders; faceless social media page builders (TikTok, Instagram, YouTube Shorts); affiliate media buyers who run paid ads; SaaS and app affiliates; side-hustle, make-money, small-business and self-employed content creators who earn from affiliate links; freelancers who sell affiliate or promotion work (Fiverr, Upwork, LinkedIn). Good places: their own websites (about, work with me, advertise, contact pages), LinkedIn profiles that link to a website, YouTube and TikTok channels about affiliate marketing, UK affiliate network and programme directories, podcast guest lists, Medium and Substack, affiliate marketing courses and communities that list their members or coaches.
+Search widely with many different queries (for example: affiliate marketer UK, UK affiliate marketing blog, make money online UK blogger, side hustle UK blog affiliate, UK niche site builder, faceless TikTok affiliate UK, SaaS affiliate UK, app affiliate marketer UK, affiliate media buyer UK, UK affiliate marketing coach, work with me affiliate partnerships UK, best side hustle apps UK). Do not stop after a few results.
+Types: Affiliate marketer (runs sites, pages, channels, newsletters or ads to promote programmes), Freelance promoter (sells promotion or affiliate work as a freelancer), Cleaning blogger or website, Course or coach, Cleaning community or group, Supplier or trade body. Most results this run should be Affiliate marketer or Freelance promoter; only add the other types if they are an outstanding fit.
 Gates (all must pass for A or B):
-- Fit: they reach UK cleaners or people starting a cleaning business.
-- Reach: a real audience (site traffic signs, newsletter, group members or followers); say roughly how many if shown.
+- Pro: affiliate marketing or promoting other people's products is clearly part of how they earn (affiliate links, disclosures, programme reviews, case studies, an advertise or partnerships page, or they say so).
 - Active: posted, published or updated in the last 2 months.
-- Background: not tied to a competing cleaning software app; nothing spammy, misleading or political.
-- Contactable: a public business email on their own pages.
+- UK: based in the UK or mainly UK audience (the programme pays in pounds and only UK cleaners can use Gwithva).
+- Background: not promoting a competing cleaning or trades software app (booking, scheduling, invoicing or accounting apps for cleaners or trades); nothing spammy, misleading, MLM, crypto, gambling, adult or political.
+- Contactable: a public business email written on their own website or profile (contact, about, advertise, partnerships or work-with-me page). An email that only appears in a privacy policy, terms page, data-protection notice or cookie notice does NOT count, and neither does a contact form, a guessed address or an email from someone else's site.
+Size: no minimum. Smaller, hungry affiliates are welcome; very large media companies and agencies are a poor fit (grade them C).
 partner_type must be one of: Affiliate marketer, Cleaning blogger or website, Course or coach, Cleaning community or group, Supplier or trade body, Freelance promoter.
+For this profile return up to 25 candidates, best first, and aim for at least 15 A or B. For each, say in why what they promote now and how they would likely promote Gwithva.
 
-SCORE (0 to 100): fit 40, audience size 20, trust and background 25, contactable 15.
+SCORE (0 to 100): fit 40, audience size 20, trust and background 25, contactable 15. For the affiliate profile, fit means affiliate skill and track record, not a cleaning audience.
 
-Never write the double-quote character inside a text value. Keep each text value under 300 characters.
+Never write the double-quote character inside a text value. Keep each text value under 250 characters.
 
 Reply with ONLY this JSON and nothing else:
 {"partners":[{"name":"","first_name":"","email":"","email_found_on":"","link":"","platform":"","instagram":"","tiktok":"","followers":0,"engagement_pct":0,"last_post":"YYYY-MM-DD or empty","posts_6_weeks":0,"type":"","audience":"","grade":"A","score":0,"why":"","gates":"","background":"Clear","background_notes":""}]}
