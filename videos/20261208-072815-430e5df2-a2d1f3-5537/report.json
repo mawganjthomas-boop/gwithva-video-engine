@@ -1,0 +1,56 @@
+{
+  "ok": true,
+  "engine": "blocks",
+  "problems": [],
+  "notes": [],
+  "total": 44.57,
+  "timeline": [
+    {
+      "type": "hook",
+      "start": 0,
+      "dur": 6.4
+    },
+    {
+      "type": "scene",
+      "start": 5.98,
+      "dur": 7.98
+    },
+    {
+      "type": "scene",
+      "start": 13.54,
+      "dur": 8.86
+    },
+    {
+      "type": "scene",
+      "start": 21.98,
+      "dur": 8.37
+    },
+    {
+      "type": "scene",
+      "start": 29.93,
+      "dur": 6.97
+    },
+    {
+      "type": "cta",
+      "start": 36.48,
+      "dur": 8.04
+    }
+  ],
+  "music": {
+    "track": "steel-pan-groove",
+    "title": "Sunny Steel Pan Groove",
+    "credit": "Music: \"Sunny Steel Pan Groove\" by BudgetPixel AI (https://budgetpixel.com/background-music/sunny-steel-pan-groove-9b6ca873), CC BY 4.0"
+  },
+  "music_credit": "Music: \"Sunny Steel Pan Groove\" by BudgetPixel AI (https://budgetpixel.com/background-music/sunny-steel-pan-groove-9b6ca873), CC BY 4.0",
+  "files": [
+    "video.mp4",
+    "video_4x5.mp4",
+    "video_hook2.mp4",
+    "video_hook2_4x5.mp4",
+    "video_hook3.mp4",
+    "video_hook3_4x5.mp4",
+    "video_short.mp4",
+    "video_short_4x5.mp4"
+  ],
+  "bytes": 21215615
+}

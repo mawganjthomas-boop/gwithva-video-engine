@@ -1,0 +1,56 @@
+{
+  "ok": true,
+  "engine": "blocks",
+  "problems": [],
+  "notes": [],
+  "total": 24.28,
+  "timeline": [
+    {
+      "type": "hook",
+      "start": 0,
+      "dur": 4
+    },
+    {
+      "type": "scene",
+      "start": 3.58,
+      "dur": 4.88
+    },
+    {
+      "type": "scene",
+      "start": 8.04,
+      "dur": 3.5
+    },
+    {
+      "type": "scene",
+      "start": 11.12,
+      "dur": 3.5
+    },
+    {
+      "type": "scene",
+      "start": 14.2,
+      "dur": 3.5
+    },
+    {
+      "type": "cta",
+      "start": 17.28,
+      "dur": 6.95
+    }
+  ],
+  "music": {
+    "track": "sunny-afrobeat-groove",
+    "title": "Sunny Afrobeat Groove",
+    "credit": "Music: \"Sunny Afrobeat Groove\" by BudgetPixel AI (https://budgetpixel.com/background-music/sunny-afrobeat-groove-1db4be67), CC BY 4.0"
+  },
+  "music_credit": "Music: \"Sunny Afrobeat Groove\" by BudgetPixel AI (https://budgetpixel.com/background-music/sunny-afrobeat-groove-1db4be67), CC BY 4.0",
+  "files": [
+    "video.mp4",
+    "video_4x5.mp4",
+    "video_hook2.mp4",
+    "video_hook2_4x5.mp4",
+    "video_hook3.mp4",
+    "video_hook3_4x5.mp4",
+    "video_short.mp4",
+    "video_short_4x5.mp4"
+  ],
+  "bytes": 11408509
+}
