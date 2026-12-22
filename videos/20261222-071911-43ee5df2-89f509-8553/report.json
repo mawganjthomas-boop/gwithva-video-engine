@@ -1,0 +1,56 @@
+{
+  "ok": true,
+  "engine": "blocks",
+  "problems": [],
+  "notes": [],
+  "total": 32.19,
+  "timeline": [
+    {
+      "type": "hook",
+      "start": 0,
+      "dur": 5.59
+    },
+    {
+      "type": "scene",
+      "start": 5.17,
+      "dur": 6.77
+    },
+    {
+      "type": "scene",
+      "start": 11.52,
+      "dur": 4.79
+    },
+    {
+      "type": "scene",
+      "start": 15.89,
+      "dur": 5.02
+    },
+    {
+      "type": "scene",
+      "start": 20.49,
+      "dur": 5.04
+    },
+    {
+      "type": "cta",
+      "start": 25.11,
+      "dur": 7.03
+    }
+  ],
+  "music": {
+    "track": "neon-phonk-pulse",
+    "title": "Neon Phonk Pulse",
+    "credit": "Music: \"Neon Phonk Pulse\" by BudgetPixel AI (https://budgetpixel.com/background-music/neon-phonk-pulse-be6d965b), CC BY 4.0"
+  },
+  "music_credit": "Music: \"Neon Phonk Pulse\" by BudgetPixel AI (https://budgetpixel.com/background-music/neon-phonk-pulse-be6d965b), CC BY 4.0",
+  "files": [
+    "video.mp4",
+    "video_4x5.mp4",
+    "video_hook2.mp4",
+    "video_hook2_4x5.mp4",
+    "video_hook3.mp4",
+    "video_hook3_4x5.mp4",
+    "video_short.mp4",
+    "video_short_4x5.mp4"
+  ],
+  "bytes": 16862758
+}
