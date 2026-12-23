@@ -1,0 +1,142 @@
+{
+ "emma_0.wav": {
+  "dur": 3.47,
+  "pitch": 245.0,
+  "range": 15.7,
+  "sd": 4.36,
+  "says": "Cleaners, you can reach more customers with one simple click."
+ },
+ "emma_1.wav": {
+  "dur": 4.23,
+  "pitch": 187.0,
+  "range": 15.0,
+  "sd": 4.66,
+  "says": "So, you set up once, just your prices and your hours."
+ },
+ "emma_2.wav": {
+  "dur": 4.58,
+  "pitch": 222.0,
+  "range": 12.1,
+  "sd": 3.65,
+  "says": "Then click once and we'll create adverts and listings on other sites for you."
+ },
+ "emma_3.wav": {
+  "dur": 3.1,
+  "pitch": 192.0,
+  "range": 12.3,
+  "sd": 4.18,
+  "says": "and every booking, it lands straight in your diary."
+ },
+ "emma_4.wav": {
+  "dur": 4.46,
+  "pitch": 205.0,
+  "range": 12.5,
+  "sd": 3.97,
+  "says": "That's Guidvar, and it's free! Download it on the App Store or Google Play."
+ },
+ "isa_0.wav": {
+  "dur": 3.96,
+  "pitch": 254.0,
+  "range": 12.4,
+  "sd": 3.65,
+  "says": "Cleaners. You can reach more customers with one simple click."
+ },
+ "isa_1.wav": {
+  "dur": 3.78,
+  "pitch": 207.0,
+  "range": 10.3,
+  "sd": 3.19,
+  "says": "So, you set up once, just your prices and your hours."
+ },
+ "isa_2.wav": {
+  "dur": 4.73,
+  "pitch": 224.0,
+  "range": 6.8,
+  "sd": 2.17,
+  "says": "Then, click once, and we'll create adverts and listings on other sites, for you."
+ },
+ "isa_3.wav": {
+  "dur": 3.05,
+  "pitch": 268.0,
+  "range": 16.6,
+  "sd": 4.39,
+  "says": "and every booking, it lands straight in your diary."
+ },
+ "isa_4.wav": {
+  "dur": 5.53,
+  "pitch": 219.0,
+  "range": 11.6,
+  "sd": 4.03,
+  "says": "That's Gwith, VAR, and it's free. Download it on the App Store or Google Play."
+ },
+ "isahot_0.wav": {
+  "dur": 4.64,
+  "pitch": 269.0,
+  "range": 12.9,
+  "sd": 3.78,
+  "says": "Cleaners, you can reach more customers with one simple click."
+ },
+ "isahot_1.wav": {
+  "dur": 3.95,
+  "pitch": 221.0,
+  "range": 10.3,
+  "sd": 2.89,
+  "says": "So, you set up once, just your prices and your hours."
+ },
+ "isahot_2.wav": {
+  "dur": 4.67,
+  "pitch": 240.0,
+  "range": 19.8,
+  "sd": 5.51,
+  "says": "Then click once and we'll create adverts and listings on other sites for you."
+ },
+ "isahot_3.wav": {
+  "dur": 3.22,
+  "pitch": 253.0,
+  "range": 12.9,
+  "sd": 4.18,
+  "says": "and every booking, it lands straight in your diary."
+ },
+ "isahot_4.wav": {
+  "dur": 5.04,
+  "pitch": 221.0,
+  "range": 13.0,
+  "sd": 3.82,
+  "says": "That's Gith, VAR, and it's free! Download it on the App Store or Google Play."
+ },
+ "lily_0.wav": {
+  "dur": 4.21,
+  "pitch": 240.0,
+  "range": 15.0,
+  "sd": 4.48,
+  "says": "Cleaners you can reach more customers with one simple click"
+ },
+ "lily_1.wav": {
+  "dur": 3.6,
+  "pitch": 196.0,
+  "range": 12.8,
+  "sd": 4.97,
+  "says": "So, you set up once, just your prices and your hours."
+ },
+ "lily_2.wav": {
+  "dur": 4.84,
+  "pitch": 232.0,
+  "range": 14.0,
+  "sd": 4.51,
+  "says": "Then click once and we'll create adverts and listings on other sites for you."
+ },
+ "lily_3.wav": {
+  "dur": 3.12,
+  "pitch": 247.0,
+  "range": 19.5,
+  "sd": 5.38,
+  "says": "and every booking, it lands straight in your diary."
+ },
+ "lily_4.wav": {
+  "dur": 4.76,
+  "pitch": 188.0,
+  "range": 15.8,
+  "sd": 5.15,
+  "says": "That's GUWIT VAR, and it's free! Download on the App Store or Google Play."
+ }
+}
