@@ -5,14 +5,34 @@ Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF
   WeightNorm.apply(module, name, dim)
 Collecting en-core-web-sm==3.8.0
   Downloading en_core_web_sm-3.8.0-py3-none-any.whl (12.8 MB)
-     ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 12.8/12.8 MB 30.5 MB/s  0:00:00
+     ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 12.8/12.8 MB 72.4 MB/s  0:00:00
 Installing collected packages: en-core-web-sm
 Successfully installed en-core-web-sm-3.8.0
 WARNING: Defaulting repo_id to hexgrad/Kokoro-82M. Pass repo_id='hexgrad/Kokoro-82M' to suppress this warning.
 [38;5;2m✔ Download and installation successful[0m
 You can now load the package via spacy.load('en_core_web_sm')
-isa {'/home/runner/work/gwithva-video-engine/gwithva-video-engine/phone_ad/out/isa_0.wav': True, '/home/runner/work/gwithva-video-engine/gwithva-video-engine/phone_ad/out/isa_1.wav': True, '/home/runner/work/gwithva-video-engine/gwithva-video-engine/phone_ad/out/isa_2.wav': True, '/home/runner/work/gwithva-video-engine/gwithva-video-engine/phone_ad/out/isa_3.wav': True, '/home/runner/work/gwithva-video-engine/gwithva-video-engine/phone_ad/out/isa_4.wav': True}
-isahot {'/home/runner/work/gwithva-video-engine/gwithva-video-engine/phone_ad/out/isahot_0.wav': True, '/home/runner/work/gwithva-video-engine/gwithva-video-engine/phone_ad/out/isahot_1.wav': True, '/home/runner/work/gwithva-video-engine/gwithva-video-engine/phone_ad/out/isahot_2.wav': True, '/home/runner/work/gwithva-video-engine/gwithva-video-engine/phone_ad/out/isahot_3.wav': True, '/home/runner/work/gwithva-video-engine/gwithva-video-engine/phone_ad/out/isahot_4.wav': True}
-emma {'/home/runner/work/gwithva-video-engine/gwithva-video-engine/phone_ad/out/emma_0.wav': True, '/home/runner/work/gwithva-video-engine/gwithva-video-engine/phone_ad/out/emma_1.wav': True, '/home/runner/work/gwithva-video-engine/gwithva-video-engine/phone_ad/out/emma_2.wav': True, '/home/runner/work/gwithva-video-engine/gwithva-video-engine/phone_ad/out/emma_3.wav': True, '/home/runner/work/gwithva-video-engine/gwithva-video-engine/phone_ad/out/emma_4.wav': True}
-lily {'/home/runner/work/gwithva-video-engine/gwithva-video-engine/phone_ad/out/lily_0.wav': True, '/home/runner/work/gwithva-video-engine/gwithva-video-engine/phone_ad/out/lily_1.wav': True, '/home/runner/work/gwithva-video-engine/gwithva-video-engine/phone_ad/out/lily_2.wav': True, '/home/runner/work/gwithva-video-engine/gwithva-video-engine/phone_ad/out/lily_3.wav': True, '/home/runner/work/gwithva-video-engine/gwithva-video-engine/phone_ad/out/lily_4.wav': True}
-[]
+loaded PerthNet (Implicit) at step 250,000
+ok /home/runner/work/gwithva-video-engine/gwithva-video-engine/phone_ad/out2/n0_0.wav
+ok /home/runner/work/gwithva-video-engine/gwithva-video-engine/phone_ad/out2/n0_1.wav
+ok /home/runner/work/gwithva-video-engine/gwithva-video-engine/phone_ad/out2/n0_2.wav
+ok /home/runner/work/gwithva-video-engine/gwithva-video-engine/phone_ad/out2/n1_0.wav
+ok /home/runner/work/gwithva-video-engine/gwithva-video-engine/phone_ad/out2/n1_1.wav
+ok /home/runner/work/gwithva-video-engine/gwithva-video-engine/phone_ad/out2/n1_2.wav
+ok /home/runner/work/gwithva-video-engine/gwithva-video-engine/phone_ad/out2/n2_0.wav
+ok /home/runner/work/gwithva-video-engine/gwithva-video-engine/phone_ad/out2/n2_1.wav
+ok /home/runner/work/gwithva-video-engine/gwithva-video-engine/phone_ad/out2/n2_2.wav
+ok /home/runner/work/gwithva-video-engine/gwithva-video-engine/phone_ad/out2/n3_0.wav
+ok /home/runner/work/gwithva-video-engine/gwithva-video-engine/phone_ad/out2/n3_1.wav
+ok /home/runner/work/gwithva-video-engine/gwithva-video-engine/phone_ad/out2/n3_2.wav
+ok /home/runner/work/gwithva-video-engine/gwithva-video-engine/phone_ad/out2/n4_0.wav
+ok /home/runner/work/gwithva-video-engine/gwithva-video-engine/phone_ad/out2/n4_1.wav
+ok /home/runner/work/gwithva-video-engine/gwithva-video-engine/phone_ad/out2/n4_2.wav
+ok /home/runner/work/gwithva-video-engine/gwithva-video-engine/phone_ad/out2/d_0.wav
+ok /home/runner/work/gwithva-video-engine/gwithva-video-engine/phone_ad/out2/d_1.wav
+ok /home/runner/work/gwithva-video-engine/gwithva-video-engine/phone_ad/out2/d_2.wav
+loaded PerthNet (Implicit) at step 250,000
+vc /home/runner/work/gwithva-video-engine/gwithva-video-engine/phone_ad/out2/v_0.wav
+vc /home/runner/work/gwithva-video-engine/gwithva-video-engine/phone_ad/out2/v_1.wav
+vc /home/runner/work/gwithva-video-engine/gwithva-video-engine/phone_ad/out2/v_2.wav
+
+Loading weights:   0%|          | 0/424 [00:00<?, ?it/s]Loading weights: 100%|██████████| 424/424 [00:00<00:00, 24706.65it/s]

@@ -1,0 +1,146 @@
+{
+"d_0.wav": {
+"dur": 3.22,
+"sd": 5.01,
+"ph": "d aʊ n l oʊ d ɪ t n aʊ ɔ n ð ɪ a p s t oːɹ ɔːɹ ɡ uː ɡ əl p l eɪ",
+"says": "Download it now on the App Store or Google Play."
+},
+"d_1.wav": {
+"dur": 3.18,
+"sd": 5.19,
+"ph": "d aʊ n l oʊ d ɪ t n aʊ ɔ n ð ɪ a p s t oʊ ɔːɹ ɡ uː ɡ əl p l eɪ",
+"says": "Download it now on the App Store or Google Play."
+},
+"d_2.wav": {
+"dur": 2.9,
+"sd": 4.04,
+"ph": "d aʊ n l oʊ d ɪ t n aʊ ɔ n ð ɪ æ k s t oʊ ɔːɹ ɡ uː ɡ əl p l eɪ",
+"says": "Download it now on the App Store or Google Play."
+},
+"k_0.wav": {
+"dur": 2.55,
+"sd": 6.77,
+"ph": "ð æ t s ɡ w ɪ ð v ɚ æ n d ɪ t s f ɹ iː",
+"says": "That's Gwythvar and it's free."
+},
+"k_1.wav": {
+"dur": 2.75,
+"sd": 6.64,
+"ph": "ð æ t s ɡ w ɪ ð v ɚ æ n d ɪ t s f ɹ iː",
+"says": "That's Gwythvar and it's free."
+},
+"k_2.wav": {
+"dur": 2.85,
+"sd": 6.25,
+"ph": "ɪ t s k uː l d ɡ w ɪ ð v ɚ æ n d ɪ t s f ɹ iː",
+"says": "It's called Guithvar and it's free."
+},
+"n0_0.wav": {
+"dur": 2.66,
+"sd": 3.33,
+"ph": "ð æ t s ɡ w ɪ ð v ɑː æ n d ɪ t s f ɹ iː",
+"says": "That's gwith, vah, and it's free."
+},
+"n0_1.wav": {
+"dur": 2.14,
+"sd": 6.93,
+"ph": "ð æ t s ɡ w ɪ ð v ɑː æ n d ɪ t s f ɹ iː",
+"says": "That's Gwiffa, and it's free!"
+},
+"n0_2.wav": {
+"dur": 2.78,
+"sd": 4.09,
+"ph": "ð æ t s ɡ w ɪ ð v aʊ æ n d ɪ t s f ɹ iː",
+"says": "That's with VAR, and it's free."
+},
+"n1_0.wav": {
+"dur": 2.3,
+"sd": 5.18,
+"ph": "ð æ t s ɡ w ɪ ð v ɑː æ n d ɪ s f ɹ iː",
+"says": "That's Guivar, and it's free."
+},
+"n1_1.wav": {
+"dur": 1.9,
+"sd": 6.0,
+"ph": "ð æ t s ɡ w ɪ ð v ɑː æ n d ɪ t s f ɹ iː",
+"says": "That's Gui Fa, and it's free."
+},
+"n1_2.wav": {
+"dur": 2.14,
+"sd": 6.47,
+"ph": "ð æ t s ɡ ɚ w ɪ ð f ɚ æ n d ɪ t s f ɹ iː",
+"says": "That's go with her, and it's free."
+},
+"n2_0.wav": {
+"dur": 2.38,
+"sd": 5.1,
+"ph": "ð æ t s ɡ w ɪ ð v aʊ æ n d ɪ t s f ɹ iː",
+"says": "That's with VAR, and it's free."
+},
+"n2_1.wav": {
+"dur": 2.1,
+"sd": 6.47,
+"ph": "ð æ t s ɡ w ɪ ð f ɑː æ n d ɪ t s f ɹ iː",
+"says": "That's Guithvar, and it's free."
+},
+"n2_2.wav": {
+"dur": 2.34,
+"sd": 4.45,
+"ph": "ð æ t s ɡ uː ɪ d v ɔ æ n d ɪ t s f ɹ iː",
+"says": "That's Guidva, and it's free."
+},
+"n3_0.wav": {
+"dur": 1.98,
+"sd": 5.42,
+"ph": "ð æ t s ɡ ɪ ð v ɚ æ n d ɪ t s f ɹ iː",
+"says": "That's Gwiffa, and it's free!"
+},
+"n3_1.wav": {
+"dur": 2.22,
+"sd": 5.67,
+"ph": "ð æ t s ɡ w ɪ ð v ɚ æ n d ɪ t s f ɹ iː",
+"says": "That's with her, and it's free!"
+},
+"n3_2.wav": {
+"dur": 2.14,
+"sd": 6.47,
+"ph": "ð æ t s ɡ ɚ w ɪ ð f ɚ æ n d ɪ t s f ɹ iː",
+"says": "That's go with her, and it's free."
+},
+"n4_0.wav": {
+"dur": 2.34,
+"sd": 4.14,
+"ph": "ð æ t s ɡ w ɪ ð v ɑː æ n d ɪ t s f ɹ iː",
+"says": "That's Guidvar, and it's free!"
+},
+"n4_1.wav": {
+"dur": 2.74,
+"sd": 5.25,
+"ph": "ð æ t s ɡ w ɪ ð v ɑː æ n d ɪ t s f ɹ iː",
+"says": "That's gwyth, vah, and it's free."
+},
+"n4_2.wav": {
+"dur": 2.26,
+"sd": 4.58,
+"ph": "ð æ t s ɡ w ɪ ð v ɑː æ n d ɪ t s f ɹ iː",
+"says": "That's Guidvar, and it's free."
+},
+"v_0.wav": {
+"dur": 2.54,
+"sd": 7.11,
+"ph": "ð æ t s ɡ w ɪ d v ɚ æ n d ɪ t s f ɹ iː",
+"says": "That's Guidvar and it's free."
+},
+"v_1.wav": {
+"dur": 2.74,
+"sd": 6.79,
+"ph": "d a t s ɡ w ɪ ð v ɚ æ n d ɪ t s f ɹ iː",
+"says": "That's Gwythvar and it's free."
+},
+"v_2.wav": {
+"dur": 2.86,
+"sd": 7.93,
+"ph": "ɪ t s k oʊ l d ɡ w ɪ ð v ɚ æ n d ɪ t s f ɹ iː",
+"says": "It's called Guithvar and it's free."
+}
+}
