@@ -1,35 +1,33 @@
-"""One-off: expressive voice takes and trend-style music clips for the phone ad video."""
+"""One-off: get 'Gwithva' (Gwith-vah, /gwIDvA:/) said right for the phone ad, and check it with a phoneme recogniser."""
 import sys, os, json, glob, subprocess, pathlib
 sys.path.insert(0, '.')
-import render_blocks as R
-OUT = pathlib.Path('phone_ad/out').resolve(); OUT.mkdir(parents=True, exist_ok=True)
-L = [('excited', "Cleaners! You can reach more customers, with one simple click!"),
-     ('friendly', "So, you set up once. Just your prices, and your hours."),
-     ('excited', "Then, click once! And we'll create adverts and listings on other sites, for you."),
-     ('happy', "And every booking? It lands straight in your diary!"),
-     ('upbeat', "That's Gwithva. And it's free! Download it on the App Store, or Google Play.")]
-S = [('isa', 'kokoro:bf_isabella', 0, 0), ('isahot', 'kokoro:bf_isabella', .15, -.08), ('emma', 'kokoro:bf_emma', .08, -.05), ('lily', 'kokoro:bf_lily', .08, -.05)]
-probs = []
-for tag, voice, dx, dc in S:
-    ref = R.ref_clip(voice, '/tmp'); jobs = []
-    for i, (e, t) in enumerate(L):
-        ex, cfg = R.EMOTIONS[e]
-        jobs.append(dict(text=R.cb_text(t), ref=ref, out=str(OUT / f'{tag}_{i}.wav'), exaggeration=min(1, ex + dx), cfg=max(.22, cfg + dc), speed=1.0, turbo=False))
-    print(tag, R.chatterbox_batch(jobs, '/tmp', probs), flush=True)
-print(probs)
-subprocess.run([sys.executable, '-m', 'pip', 'install', '-q', 'faster-whisper', 'librosa'])
-import librosa, numpy as np
+import numpy as np, soundfile as sf, render_blocks as R
+OUT = pathlib.Path('phone_ad/out2').resolve(); OUT.mkdir(parents=True, exist_ok=True)
+ref = R.ref_clip('kokoro:bf_lily', '/tmp'); tts, vc = [], []
+for a, s in enumerate(["Gwith-vah", "Gwithvah", "Gwith vah", "Gwithva", "Gwith-var"]):
+    for k in range(3): tts.append(dict(text=f"That's {s}! And it's free!", seed=11 + k * 7, ex=.75, cfg=.4, out=str(OUT / f'n{a}_{k}.wav')))
+for k in range(3): tts.append(dict(text="Download it now, on the App Store, or Google Play.", seed=5 + k, ex=.72, cfg=.38, out=str(OUT / f'd_{k}.wav')))
+from kokoro import KPipeline
+p = KPipeline(lang_code='b', repo_id='hexgrad/Kokoro-82M')
+for k, (sp, t) in enumerate([(1.0, "That's [Gwithva](/ɡwˈɪðvɑː/)! And it's free!"), (.9, "That's [Gwithva](/ɡwˈɪðvɑː/)! And it's free!"), (.95, "It's called [Gwithva](/ɡwˈɪðvɑː/)! And it's free!")]):
+    x = np.concatenate([np.asarray(r.audio) for r in p(t, voice='bf_lily', speed=sp)]); f = str(OUT / f'k_{k}.wav'); sf.write(f, x, 24000); vc.append(dict(src=f, out=str(OUT / f'v_{k}.wav')))
+json.dump(dict(ref=ref, tts=tts, vc=vc), open('/tmp/j.json', 'w'))
+print(subprocess.run([os.environ['CHATTERBOX_PY'], 'phone_ad/cb.py', '/tmp/j.json'], capture_output=True, text=True).stdout[-3000:])
+subprocess.run([sys.executable, '-m', 'pip', 'install', '-q', 'transformers', 'phonemizer', 'librosa', 'faster-whisper'])
+import torch, librosa
+from transformers import Wav2Vec2FeatureExtractor, Wav2Vec2ForCTC
+from huggingface_hub import hf_hub_download
+N = 'facebook/wav2vec2-lv-60-espeak-cv-ft'; fe = Wav2Vec2FeatureExtractor.from_pretrained(N); mod = Wav2Vec2ForCTC.from_pretrained(N).eval()
+voc = {v: k for k, v in json.load(open(hf_hub_download(N, 'vocab.json'))).items()}
 from faster_whisper import WhisperModel
 w = WhisperModel('small.en', device='cpu', compute_type='int8'); rep = {}
 for f in sorted(glob.glob(str(OUT / '*.wav'))):
-    x, sr = librosa.load(f, sr=16000); p, v, _ = librosa.pyin(x, fmin=80, fmax=500, sr=sr); p = p[~np.isnan(p)]
-    st = 12 * np.log2(p / np.median(p)) if len(p) else np.array([0.])
-    rep[os.path.basename(f)] = dict(dur=round(len(x) / sr, 2), pitch=round(float(np.median(p)), 0), range=round(float(np.percentile(st, 95) - np.percentile(st, 5)), 1), sd=round(float(st.std()), 2), says=' '.join(s.text.strip() for s in w.transcribe(x)[0]))
-json.dump(rep, open('phone_ad/voices.json', 'w'), indent=1); mu = {}
-for t in json.load(open('music/library.json'))['tracks']:
-    f = f"music/files/{t['id']}.wav"
-    if not t.get('trend') or not os.path.exists(f): continue
-    x, sr = librosa.load(f, sr=22050); bpm, b = librosa.beat.beat_track(y=x, sr=sr); r = librosa.feature.rms(y=x, hop_length=sr // 2)[0]
-    mu[t['id']] = dict(dur=round(len(x) / sr, 1), bpm=round(float(np.atleast_1d(bpm)[0]), 1), energy=[round(float(q) * 100) for q in r[:140]])
-    subprocess.run(['ffmpeg', '-y', '-loglevel', 'error', '-i', f, '-t', '75', '-b:a', '192k', str(OUT / f"m_{t['id']}.mp3")])
-json.dump(mu, open('phone_ad/music.json', 'w'))
+    x, _ = librosa.load(f, sr=16000)
+    with torch.no_grad(): ids = mod(fe(x, sampling_rate=16000, return_tensors='pt').input_values).logits[0].argmax(-1).tolist()
+    ph, last = [], None
+    for i in ids:
+        if i != last and voc[i] not in ('<pad>', '<s>', '</s>', '<unk>', '|'): ph.append(voc[i])
+        last = i
+    q, v, _ = librosa.pyin(x, fmin=80, fmax=500, sr=16000); q = q[~np.isnan(q)]
+    rep[os.path.basename(f)] = dict(dur=round(len(x) / 16000, 2), sd=round(float((12 * np.log2(q / np.median(q))).std()), 2), ph=' '.join(ph), says=' '.join(s.text.strip() for s in w.transcribe(x)[0]))
+json.dump(rep, open('phone_ad/names.json', 'w'), indent=0, ensure_ascii=False)
