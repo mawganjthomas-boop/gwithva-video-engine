@@ -1,0 +1,71 @@
+{
+  "ok": true,
+  "engine": "blocks",
+  "problems": [],
+  "notes": [],
+  "total": 41.26,
+  "timeline": [
+    {
+      "type": "hook",
+      "start": 0,
+      "dur": 5.24
+    },
+    {
+      "type": "scene",
+      "start": 4.82,
+      "dur": 4.16
+    },
+    {
+      "type": "scene",
+      "start": 8.56,
+      "dur": 6.96
+    },
+    {
+      "type": "scene",
+      "start": 15.1,
+      "dur": 3.79
+    },
+    {
+      "type": "scene",
+      "start": 18.47,
+      "dur": 5.83
+    },
+    {
+      "type": "scene",
+      "start": 23.88,
+      "dur": 3.38
+    },
+    {
+      "type": "scene",
+      "start": 26.84,
+      "dur": 5.37
+    },
+    {
+      "type": "scene",
+      "start": 31.79,
+      "dur": 4.94
+    },
+    {
+      "type": "cta",
+      "start": 36.31,
+      "dur": 4.9
+    }
+  ],
+  "music": {
+    "track": "sunny-vlog-outro",
+    "title": "Sunny Vlog Outro",
+    "credit": "Music: \"Sunny Vlog Outro\" by BudgetPixel AI (https://budgetpixel.com/background-music/sunny-vlog-outro-72d8a058), CC BY 4.0"
+  },
+  "music_credit": "Music: \"Sunny Vlog Outro\" by BudgetPixel AI (https://budgetpixel.com/background-music/sunny-vlog-outro-72d8a058), CC BY 4.0",
+  "files": [
+    "video.mp4",
+    "video_4x5.mp4",
+    "video_hook2.mp4",
+    "video_hook2_4x5.mp4",
+    "video_hook3.mp4",
+    "video_hook3_4x5.mp4",
+    "video_short.mp4",
+    "video_short_4x5.mp4"
+  ],
+  "bytes": 21293684
+}
