@@ -8,7 +8,7 @@ jobs:
   voice:
     runs-on: ubuntu-latest
     timeout-minutes: 90
-    strategy: {fail-fast: false, matrix: {s: [0,1,2,3,4,5,6,7]}}
+    strategy: {fail-fast: false, matrix: {s: [0,1,2,3,4,5]}}
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
@@ -30,7 +30,7 @@ jobs:
       - run: |
           mkdir -p o/${{ matrix.s }}
           python tax_audio/ref.py
-          ~/cb/bin/python tax_audio/cb.py /tmp/ref.wav ${{ matrix.s }} 8 o/${{ matrix.s }}
+          ~/cb/bin/python tax_audio/cb.py /tmp/ref.wav ${{ matrix.s }} 6 o/${{ matrix.s }}
           python -m pip install -q transformers phonemizer librosa faster-whisper
           python tax_audio/check.py o/${{ matrix.s }} o/${{ matrix.s }}/check.json
       - uses: actions/upload-artifact@v4
