@@ -1,0 +1,34 @@
+{
+  "ok": true,
+  "engine": "blocks",
+  "problems": [],
+  "notes": [],
+  "total": 7.15,
+  "timeline": [
+    {
+      "type": "hook",
+      "start": 0,
+      "dur": 1.6
+    },
+    {
+      "type": "scene",
+      "start": 1.6,
+      "dur": 2.9
+    },
+    {
+      "type": "cta",
+      "start": 4.5,
+      "dur": 2.6
+    }
+  ],
+  "music": {
+    "track": "synth-intro",
+    "title": "Synth Youtube Intro",
+    "credit": "Music: \"Synth Youtube Intro\" by BudgetPixel AI (https://budgetpixel.com/background-music/synth-youtube-intro-7fa396f1), CC BY 4.0"
+  },
+  "music_credit": "Music: \"Synth Youtube Intro\" by BudgetPixel AI (https://budgetpixel.com/background-music/synth-youtube-intro-7fa396f1), CC BY 4.0",
+  "files": [
+    "video.mp4"
+  ],
+  "bytes": 4036249
+}
